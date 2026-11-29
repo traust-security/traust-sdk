@@ -126,16 +126,23 @@ func TestFormatIsAsserted(t *testing.T) {
 	}
 }
 
-func TestValidateComponentTargetExternalProvenanceAndSha256(t *testing.T) {
-	sha256Commit := strings.Repeat("a", 64)
-	validManifest := []byte(`{
+func TestValidateComponentTarget(t *testing.T) {
+	manifest := func(purl, commit, verification string) []byte {
+		return []byte(`{
   "artifact": "run-manifest",
   "component_target": {
-    "purl": "pkg:maven/org.springframework/spring-beans@7.1.0",
-    "repository": "https://github.com/spring-projects/spring-framework",
-    "commit": "` + sha256Commit + `",
+    "purl": "` + purl + `",
+    "repository": "https://forge.example.invalid/example-org/synthetic-repository",
+    "commit": "` + commit + `",
     "module_path": ".",
-    "verification": {
+    "verification": ` + verification + `
+  }
+}`)
+	}
+	const purl = "pkg:maven/org.example/synthetic-component@1.0.0"
+	sha1 := strings.Repeat("a", 40)
+	sha256 := strings.Repeat("a", 64)
+	withProvenance := `{
       "strategy": "external_provenance",
       "manifest_paths": ["pom.xml"],
       "provenance": {
@@ -143,27 +150,28 @@ func TestValidateComponentTargetExternalProvenanceAndSha256(t *testing.T) {
         "ref": "attestation:build-42",
         "digest": "sha256:` + strings.Repeat("b", 64) + `"
       }
-    }
-  }
-}`)
-	if err := Validate("run-manifest", validManifest); err != nil {
-		t.Fatalf("Validate(run-manifest) rejected valid external_provenance target: %v", err)
+    }`
+	withoutProvenance := `{"strategy": "external_provenance", "manifest_paths": ["pom.xml"]}`
+	cases := []struct {
+		name  string
+		doc   []byte
+		valid bool
+	}{
+		{"external provenance at a SHA-256 commit", manifest(purl, sha256, withProvenance), true},
+		{"external provenance at a SHA-1 commit", manifest(purl, sha1, withProvenance), true},
+		{"external provenance without its provenance object", manifest(purl, sha256, withoutProvenance), false},
+		{"a PURL with unencoded whitespace", manifest("pkg:maven/org.example/synthetic component@1.0.0", sha256, withProvenance), false},
+		{"a commit with a trailing newline", manifest(purl, sha1+`\n`, withProvenance), false},
 	}
-
-	missingProvenance := []byte(`{
-  "artifact": "run-manifest",
-  "component_target": {
-    "purl": "pkg:maven/org.springframework/spring-beans@7.1.0",
-    "repository": "https://github.com/spring-projects/spring-framework",
-    "commit": "` + sha256Commit + `",
-    "module_path": ".",
-    "verification": {
-      "strategy": "external_provenance",
-      "manifest_paths": ["pom.xml"]
-    }
-  }
-}`)
-	if err := Validate("run-manifest", missingProvenance); err == nil {
-		t.Fatal("Validate(run-manifest) accepted external_provenance without provenance object")
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Validate("run-manifest", tc.doc)
+			if tc.valid && err != nil {
+				t.Fatalf("Validate(run-manifest) rejected a valid target: %v", err)
+			}
+			if !tc.valid && err == nil {
+				t.Fatal("Validate(run-manifest) accepted an invalid target")
+			}
+		})
 	}
 }
