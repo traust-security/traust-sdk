@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 05e1b0f8f7866d1a12e18770cc79229731c1df1d. DO NOT EDIT.
+// Code generated from traust-contracts 485578cbe584ad224d57b2c7c778174c0b66ba7c. DO NOT EDIT.
 
 package enums
 
@@ -6,8 +6,9 @@ package enums
 type ManifestCoverageReason string
 
 const (
-	ManifestCoverageReasonNoLockfile ManifestCoverageReason = "no-lockfile"
-	ManifestCoverageReasonUnpinned   ManifestCoverageReason = "unpinned"
+	ManifestCoverageReasonNoLockfile          ManifestCoverageReason = "no-lockfile"
+	ManifestCoverageReasonUnpinned            ManifestCoverageReason = "unpinned"
+	ManifestCoverageReasonUnsupportedManifest ManifestCoverageReason = "unsupported-manifest"
 )
 
 // ManifestCoverageReasonValues returns all valid ManifestCoverageReason values.
@@ -15,5 +16,6 @@ func ManifestCoverageReasonValues() []ManifestCoverageReason {
 	return []ManifestCoverageReason{
 		ManifestCoverageReasonNoLockfile,
 		ManifestCoverageReasonUnpinned,
+		ManifestCoverageReasonUnsupportedManifest,
 	}
 }

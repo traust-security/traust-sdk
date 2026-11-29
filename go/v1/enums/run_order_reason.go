@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 05e1b0f8f7866d1a12e18770cc79229731c1df1d. DO NOT EDIT.
+// Code generated from traust-contracts 485578cbe584ad224d57b2c7c778174c0b66ba7c. DO NOT EDIT.
 
 package enums
 
@@ -19,7 +19,6 @@ const (
 	RunOrderReasonLedgerUnconfigured   RunOrderReason = "ledger_unconfigured"
 	RunOrderReasonUpstreamStale        RunOrderReason = "upstream-stale"
 	RunOrderReasonWriteRejected        RunOrderReason = "write-rejected"
-	RunOrderReasonUnresolvedTarget     RunOrderReason = "unresolved-target"
 )
 
 // RunOrderReasonValues returns all valid RunOrderReason values.
@@ -38,6 +37,5 @@ func RunOrderReasonValues() []RunOrderReason {
 		RunOrderReasonLedgerUnconfigured,
 		RunOrderReasonUpstreamStale,
 		RunOrderReasonWriteRejected,
-		RunOrderReasonUnresolvedTarget,
 	}
 }

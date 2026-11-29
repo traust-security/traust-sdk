@@ -1,16 +1,17 @@
-// Code generated from traust-contracts 05e1b0f8f7866d1a12e18770cc79229731c1df1d. DO NOT EDIT.
+// Code generated from traust-contracts 485578cbe584ad224d57b2c7c778174c0b66ba7c. DO NOT EDIT.
 
 package types
 
 type SessionTask struct {
-	Args          []string          `json:"args"`
-	Input         []string          `json:"input"`
-	Mode          string            `json:"mode"`
-	Models        map[string]string `json:"models"`
-	Output        SessionTaskOutput `json:"output"`
-	RunId         interface{}       `json:"run_id"`
-	SchemaVersion interface{}       `json:"schema_version"`
-	Skill         string            `json:"skill"`
+	Args            []string          `json:"args"`
+	Input           []string          `json:"input"`
+	LeaseGeneration interface{}       `json:"lease_generation,omitempty"`
+	Mode            string            `json:"mode"`
+	Models          map[string]string `json:"models"`
+	Output          SessionTaskOutput `json:"output"`
+	RunId           interface{}       `json:"run_id"`
+	SchemaVersion   interface{}       `json:"schema_version"`
+	Skill           string            `json:"skill"`
 }
 
 type SessionTaskOutput struct {
