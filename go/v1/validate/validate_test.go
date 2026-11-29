@@ -1,6 +1,7 @@
 package validate
 
 import (
+	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
@@ -146,7 +147,7 @@ func TestValidateComponentTarget(t *testing.T) {
       "strategy": "external_provenance",
       "manifest_paths": ["pom.xml"],
       "provenance": {
-        "source": "https://slsa.dev/provenance/v1",
+        "source": "https://provenance.example.invalid/v1",
         "ref": "attestation:build-42",
         "digest": "sha256:` + strings.Repeat("b", 64) + `"
       }
@@ -171,6 +172,54 @@ func TestValidateComponentTarget(t *testing.T) {
 			}
 			if !tc.valid && err == nil {
 				t.Fatal("Validate(run-manifest) accepted an invalid target")
+			}
+		})
+	}
+}
+
+func TestValidateReportMetadataTarget(t *testing.T) {
+	report := func(purl string) []byte {
+		var doc map[string]any
+		if err := json.Unmarshal(minimalValidReport(), &doc); err != nil {
+			t.Fatal(err)
+		}
+		commit := strings.Repeat("c", 40)
+		metadata := doc["metadata"].(map[string]any)
+		metadata["repository"] = "https://forge.example.invalid/example-org/synthetic-repository"
+		metadata["commit"] = commit
+		metadata["target"] = map[string]any{
+			"purl":        purl,
+			"repository":  "https://forge.example.invalid/example-org/synthetic-repository",
+			"commit":      commit,
+			"module_path": ".",
+			"verification": map[string]any{
+				"strategy":       "workspace_package",
+				"manifest_paths": []string{"pom.xml"},
+			},
+		}
+		out, err := json.Marshal(doc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	cases := []struct {
+		name  string
+		purl  string
+		valid bool
+	}{
+		{"a versioned PURL", "pkg:maven/org.example/synthetic-component@1.0.0", true},
+		{"a PURL with unencoded whitespace", "pkg:maven/org.example/synthetic component@1.0.0", false},
+		{"a PURL with a trailing newline", "pkg:maven/org.example/synthetic-component@1.0.0\n", false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Validate("report", report(tc.purl))
+			if tc.valid && err != nil {
+				t.Fatalf("Validate(report) rejected a valid metadata.target: %v", err)
+			}
+			if !tc.valid && err == nil {
+				t.Fatal("Validate(report) accepted an invalid metadata.target")
 			}
 		})
 	}

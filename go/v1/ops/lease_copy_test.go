@@ -38,3 +38,15 @@ func TestCopyOrderDeepCopiesEveryPointerField(t *testing.T) {
 		}
 	}
 }
+
+// An absent optional field stays absent: copying never invents a zero value
+// (an unknown component target must stay nil, not become "").
+func TestCopyOrderKeepsAbsentPointerFieldsNil(t *testing.T) {
+	copied := reflect.ValueOf(copyOrder(traust.RunOrder{}))
+	for i := 0; i < copied.NumField(); i++ {
+		field := copied.Field(i)
+		if field.Kind() == reflect.Pointer && !field.IsNil() {
+			t.Errorf("copyOrder invented a value for absent %s", copied.Type().Field(i).Name)
+		}
+	}
+}
