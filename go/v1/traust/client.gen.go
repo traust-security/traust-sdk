@@ -612,6 +612,7 @@ const (
 	RunOrderReasonSessionOutputInvalid RunOrderReason = "session-output-invalid"
 	RunOrderReasonSnapshotUnavailable  RunOrderReason = "snapshot_unavailable"
 	RunOrderReasonSourceUnavailable    RunOrderReason = "source_unavailable"
+	RunOrderReasonUnresolvedTarget     RunOrderReason = "unresolved-target"
 	RunOrderReasonUpstreamStale        RunOrderReason = "upstream-stale"
 	RunOrderReasonWriteRejected        RunOrderReason = "write-rejected"
 )
@@ -913,6 +914,7 @@ type Assessment struct {
 	RepositoryRefId      openapi_types.UUID  `json:"repository_ref_id"`
 	RunOrderId           *openapi_types.UUID `json:"run_order_id"`
 	Status               string              `json:"status"`
+	TargetPurl           *string             `json:"target_purl"`
 }
 
 // AssessmentKind1 defines model for .
@@ -1241,6 +1243,20 @@ type DispositionAssurance string
 // DispositionResolution defines model for DispositionResolution.
 type DispositionResolution string
 
+// DsseEnvelope A DSSE v1 envelope carrying a signed provenance statement (structure only: the
+// verifier checks the payload type, the encoding and the signatures).
+type DsseEnvelope struct {
+	Payload     string          `json:"payload"`
+	PayloadType string          `json:"payloadType"`
+	Signatures  []DsseSignature `json:"signatures"`
+}
+
+// DsseSignature One DSSE signature: the signing key's id and the base64 signature over the PAE.
+type DsseSignature struct {
+	Keyid string `json:"keyid"`
+	Sig   string `json:"sig"`
+}
+
 // Ecosystem defines model for Ecosystem.
 type Ecosystem string
 
@@ -1363,6 +1379,13 @@ type FindingCvss struct {
 // FindingDimension defines model for FindingDimension.
 type FindingDimension string
 
+// FindingEvidence A code block the report quotes for a finding (`findings[].evidence[]`).
+type FindingEvidence struct {
+	Caption  *string `json:"caption"`
+	Code     string  `json:"code"`
+	Language *string `json:"language"`
+}
+
 // FindingExposure The census classification a cross-repository worklist cuts by (see
 // `FindingSetFilter`): the worklist's exposure vocabulary, which is narrower than
 // `FindingState` — the worklist's "closed" merges resolved and risk_accepted, and its
@@ -1426,11 +1449,12 @@ type FindingVerdict struct {
 
 // FindingView defines model for FindingView.
 type FindingView struct {
-	Cvss              *FindingCvss `json:"cvss"`
-	Cwes              *[]string    `json:"cwes,omitempty"`
-	Description       *string      `json:"description"`
-	Disposition       *Disposition `json:"disposition"`
-	EffectiveSeverity *Severity    `json:"effective_severity"`
+	Cvss              *FindingCvss       `json:"cvss"`
+	Cwes              *[]string          `json:"cwes,omitempty"`
+	Description       *string            `json:"description"`
+	Disposition       *Disposition       `json:"disposition"`
+	EffectiveSeverity *Severity          `json:"effective_severity"`
+	Evidence          *[]FindingEvidence `json:"evidence,omitempty"`
 
 	// Finding 3b · one weakness or vulnerability in a repository, identified by fingerprint.
 	Finding         Finding                       `json:"finding"`
@@ -1439,6 +1463,7 @@ type FindingView struct {
 	LastReportedAt  *time.Time                    `json:"last_reported_at"`
 	Locations       *[]FindingView_Locations_Item `json:"locations,omitempty"`
 	Occurrence      *Occurrence                   `json:"occurrence"`
+	Remediation     *string                       `json:"remediation"`
 	SlaDue          *time.Time                    `json:"sla_due"`
 }
 
@@ -1874,14 +1899,19 @@ type OrderQueryRequest struct {
 
 // OrderRequest What admission puts on the queue: one asset for one partition, routed or not.
 type OrderRequest struct {
-	Asset        string              `json:"asset"`
-	EventSource  *string             `json:"event_source"`
-	Lane         *string             `json:"lane"`
-	Priority     int                 `json:"priority"`
-	RepositoryId *openapi_types.UUID `json:"repository_id"`
-	Rule         *string             `json:"rule"`
-	RunBatchId   *openapi_types.UUID `json:"run_batch_id"`
-	WorkItemId   *openapi_types.UUID `json:"work_item_id"`
+	Asset            string              `json:"asset"`
+	EventSource      *string             `json:"event_source"`
+	Lane             *string             `json:"lane"`
+	Priority         int                 `json:"priority"`
+	RepositoryId     *openapi_types.UUID `json:"repository_id"`
+	Rule             *string             `json:"rule"`
+	RunBatchId       *openapi_types.UUID `json:"run_batch_id"`
+	TargetModulePath *string             `json:"target_module_path"`
+	TargetProvenance *DsseEnvelope       `json:"target_provenance"`
+	TargetPurl       *string             `json:"target_purl"`
+	TargetReleaseRef *string             `json:"target_release_ref"`
+	TargetSha        *string             `json:"target_sha"`
+	WorkItemId       *openapi_types.UUID `json:"work_item_id"`
 }
 
 // OrderSortBy defines model for OrderSortBy.
@@ -2376,31 +2406,34 @@ type RoleRouting struct {
 
 // RunOrder 4a · one unit of work; queued, leased by a worker, finished with an outcome.
 type RunOrder struct {
-	ArtifactId      *openapi_types.UUID `json:"artifact_id"`
-	Asset           string              `json:"asset"`
-	CompletedBy     *string             `json:"completed_by"`
-	CreatedAt       *time.Time          `json:"created_at"`
-	EventSource     *string             `json:"event_source"`
-	FinishedAt      *time.Time          `json:"finished_at"`
-	ForkBranch      *string             `json:"fork_branch"`
-	ForkScheduledAt *time.Time          `json:"fork_scheduled_at"`
-	ForkUrl         *string             `json:"fork_url"`
-	Id              *openapi_types.UUID `json:"id"`
-	InputArtifactId *openapi_types.UUID `json:"input_artifact_id"`
-	Lane            *string             `json:"lane"`
-	LeaseExpiresAt  *time.Time          `json:"lease_expires_at"`
-	LeaseGeneration int                 `json:"lease_generation"`
-	LeaseHolder     *string             `json:"lease_holder"`
-	Priority        int                 `json:"priority"`
-	Reason          *string             `json:"reason"`
-	RepositoryId    *openapi_types.UUID `json:"repository_id"`
-	RequestedBy     string              `json:"requested_by"`
-	Rule            *string             `json:"rule"`
-	RunBatchId      *openapi_types.UUID `json:"run_batch_id"`
-	StartedAt       *time.Time          `json:"started_at"`
-	State           RunOrderState       `json:"state"`
-	UpdatedAt       *time.Time          `json:"updated_at"`
-	WorkItemId      *openapi_types.UUID `json:"work_item_id"`
+	ArtifactId       *openapi_types.UUID `json:"artifact_id"`
+	Asset            string              `json:"asset"`
+	CompletedBy      *string             `json:"completed_by"`
+	CreatedAt        *time.Time          `json:"created_at"`
+	EventSource      *string             `json:"event_source"`
+	FinishedAt       *time.Time          `json:"finished_at"`
+	ForkBranch       *string             `json:"fork_branch"`
+	ForkScheduledAt  *time.Time          `json:"fork_scheduled_at"`
+	ForkUrl          *string             `json:"fork_url"`
+	Id               *openapi_types.UUID `json:"id"`
+	InputArtifactId  *openapi_types.UUID `json:"input_artifact_id"`
+	Lane             *string             `json:"lane"`
+	LeaseExpiresAt   *time.Time          `json:"lease_expires_at"`
+	LeaseGeneration  int                 `json:"lease_generation"`
+	LeaseHolder      *string             `json:"lease_holder"`
+	Priority         int                 `json:"priority"`
+	Reason           *string             `json:"reason"`
+	RepositoryId     *openapi_types.UUID `json:"repository_id"`
+	RequestedBy      string              `json:"requested_by"`
+	Rule             *string             `json:"rule"`
+	RunBatchId       *openapi_types.UUID `json:"run_batch_id"`
+	StartedAt        *time.Time          `json:"started_at"`
+	State            RunOrderState       `json:"state"`
+	TargetModulePath *string             `json:"target_module_path"`
+	TargetPurl       *string             `json:"target_purl"`
+	TargetSha        *string             `json:"target_sha"`
+	UpdatedAt        *time.Time          `json:"updated_at"`
+	WorkItemId       *openapi_types.UUID `json:"work_item_id"`
 }
 
 // RunOrderReason defines model for RunOrderReason.
@@ -2824,6 +2857,7 @@ type ListAssessmentsParams struct {
 	RepositoryIds   *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
 	Kind            *AssessmentKind       `form:"kind,omitempty" json:"kind,omitempty"`
 	Status          *string               `form:"status,omitempty" json:"status,omitempty"`
+	TargetPurl      *string               `form:"target_purl,omitempty" json:"target_purl,omitempty"`
 	Limit           *int                  `form:"limit,omitempty" json:"limit,omitempty"`
 	Cursor          *string               `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
@@ -2957,7 +2991,8 @@ type ListRepositoryAssessmentsParams struct {
 
 // GetLatestRecordedAssessmentParams defines parameters for GetLatestRecordedAssessment.
 type GetLatestRecordedAssessmentParams struct {
-	Kind AssessmentKind `form:"kind" json:"kind"`
+	Kind       AssessmentKind `form:"kind" json:"kind"`
+	TargetPurl *string        `form:"target_purl,omitempty" json:"target_purl,omitempty"`
 }
 
 // ListFindingsParams defines parameters for ListFindings.
@@ -6359,6 +6394,22 @@ func NewListAssessmentsRequest(server string, params *ListAssessmentsParams) (*h
 
 		}
 
+		if params.TargetPurl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "target_purl", runtime.ParamLocationQuery, *params.TargetPurl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		if params.Limit != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
@@ -9535,6 +9586,22 @@ func NewGetLatestRecordedAssessmentRequest(server string, repositoryId openapi_t
 					queryValues.Add(k, v2)
 				}
 			}
+		}
+
+		if params.TargetPurl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "target_purl", runtime.ParamLocationQuery, *params.TargetPurl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
 		}
 
 		queryURL.RawQuery = queryValues.Encode()

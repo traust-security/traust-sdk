@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 485578cbe584ad224d57b2c7c778174c0b66ba7c. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package enums
 
@@ -42,6 +42,7 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 	"compliance_target_resolves_via":    {},
 	"compliance_verdict":                {},
 	"compliance_verdict_source":         {},
+	"component_target_strategy":         {},
 	"cross_repo_propagation":            {},
 	"crypto_governance_class":           {},
 	"cve_replay_verdict":                {},

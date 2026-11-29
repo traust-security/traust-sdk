@@ -943,6 +943,9 @@ type CoverageInsightAssessment struct {
 
 	// Status Its outcome (for example completed or degraded; degraded ran without a usable input and is never read as clean). The vocabulary has no contracts registry yet, so any non-empty recorded value is preserved.
 	Status string `json:"status"`
+
+	// TargetPurl The component (package URL) a monorepo audit was scoped to; null for a whole-repository assessment.
+	TargetPurl *string `json:"target_purl"`
 }
 
 // CoverageInsightCount defines model for CoverageInsightCount.
