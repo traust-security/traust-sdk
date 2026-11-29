@@ -178,7 +178,8 @@ func TestValidateComponentTarget(t *testing.T) {
 }
 
 func TestValidateReportMetadataTarget(t *testing.T) {
-	report := func(purl string) []byte {
+	report := func(t *testing.T, purl string) []byte {
+		t.Helper()
 		var doc map[string]any
 		if err := json.Unmarshal(minimalValidReport(), &doc); err != nil {
 			t.Fatal(err)
@@ -214,7 +215,7 @@ func TestValidateReportMetadataTarget(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			err := Validate("report", report(tc.purl))
+			err := Validate("report", report(t, tc.purl))
 			if tc.valid && err != nil {
 				t.Fatalf("Validate(report) rejected a valid metadata.target: %v", err)
 			}
