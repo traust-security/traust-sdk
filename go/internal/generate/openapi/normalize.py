@@ -31,7 +31,13 @@ def _strip_null_branches(node: dict) -> None:
             continue
         if len(kept) == 1 and isinstance(kept[0], dict):
             del node[key]
-            node.update(kept[0])
+            if set(kept[0]) == {"$ref"}:
+                # a bare $ref: 3.0 ignores nullable as its sibling, so the null
+                # would silently vanish (a required nullable enum decoded as its
+                # zero value) — wrap the ref so the flag survives
+                node["allOf"] = [kept[0]]
+            else:
+                node.update(kept[0])
         else:
             node[key] = kept
         node["nullable"] = True
@@ -65,11 +71,52 @@ def normalize_problems(spec: dict) -> None:
                     response["content"] = {"application/json": problem}
 
 
+def normalize_file_downloads(spec: dict) -> None:
+    """Treat multi-format file downloads (e.g. GET /v1/reports/{order_id}/file) as raw bytes:
+    core declares the file's media types side by side (application/json, an object, beside
+    text/* strings) and serves the one the build asked for, so no single generated type fits.
+    The caller decodes the bytes (DecodeReportView decodes a JSON view strictly)."""
+    for path in spec.get("paths", {}).values():
+        for operation in path.values():
+            if not isinstance(operation, dict):
+                continue
+            ok = operation.get("responses", {}).get("200")
+            if not isinstance(ok, dict):
+                continue
+            content = ok.get("content")
+            if (
+                isinstance(content, dict)
+                and len(content) > 1
+                and any(media_type.startswith("text/") for media_type in content)
+                and all(
+                    isinstance(media, dict)
+                    and media.get("schema") in ({"type": "string"}, {"type": "object"})
+                    for media in content.values()
+                )
+            ):
+                ok["content"] = {
+                    "application/octet-stream": {"schema": {"type": "string", "format": "binary"}}
+                }
+
+
 # Enums whose constants carry their type name, so a value shared with another enum never renames
 # existing constants (SourceType beside SourceChannel; RunOrderReason's not_found, bad_request;
-# Validity's confirmed beside ReviewItemStatus and ValidationVerdict, whose naming oapi-codegen
-# flipped when the impact schemas joined the spec).
-NAMESPACED = ("SourceType", "RunOrderReason", "Validity")
+# FindingSort's severity beside the Severity type itself; ExecutivePanel's pqc beside the pqc
+# view name; ReportFormat's bare html and csv, before any other enum takes them; Ecosystem's,
+# which lost their prefix when core's enums stopped sharing a value with it; Validity's
+# confirmed beside ReviewItemStatus and ValidationVerdict, whose naming oapi-codegen flipped
+# when the impact schemas joined the spec).
+NAMESPACED = (
+    "Ecosystem",
+    "SourceType",
+    "RunOrderReason",
+    "FindingSort",
+    "FindingExposure",
+    "SortDirection",
+    "ExecutivePanel",
+    "ReportFormat",
+    "Validity",
+)
 
 
 def _camel(value: str) -> str:
@@ -84,6 +131,7 @@ def main(argv: list[str]) -> int:
         spec = json.load(handle)
     normalize(spec)
     normalize_problems(spec)
+    normalize_file_downloads(spec)
     for name in NAMESPACED:
         schema = spec["components"]["schemas"].get(name)
         if schema is None:

@@ -1,6 +1,7 @@
 package validate
 
 import (
+	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
@@ -123,5 +124,104 @@ func TestFormatIsAsserted(t *testing.T) {
 		if !flagged(body(bad)) {
 			t.Errorf("%q should fail `format: date` — is AssertFormat still set?", bad)
 		}
+	}
+}
+
+func TestValidateComponentTarget(t *testing.T) {
+	manifest := func(purl, commit, verification string) []byte {
+		return []byte(`{
+  "artifact": "run-manifest",
+  "component_target": {
+    "purl": "` + purl + `",
+    "repository": "https://forge.example.invalid/example-org/synthetic-repository",
+    "commit": "` + commit + `",
+    "module_path": ".",
+    "verification": ` + verification + `
+  }
+}`)
+	}
+	const purl = "pkg:maven/org.example/synthetic-component@1.0.0"
+	sha1 := strings.Repeat("a", 40)
+	sha256 := strings.Repeat("a", 64)
+	withProvenance := `{
+      "strategy": "external_provenance",
+      "manifest_paths": ["pom.xml"],
+      "provenance": {
+        "source": "https://provenance.example.invalid/v1",
+        "ref": "attestation:build-42",
+        "digest": "sha256:` + strings.Repeat("b", 64) + `"
+      }
+    }`
+	withoutProvenance := `{"strategy": "external_provenance", "manifest_paths": ["pom.xml"]}`
+	cases := []struct {
+		name  string
+		doc   []byte
+		valid bool
+	}{
+		{"external provenance at a SHA-256 commit", manifest(purl, sha256, withProvenance), true},
+		{"external provenance at a SHA-1 commit", manifest(purl, sha1, withProvenance), true},
+		{"external provenance without its provenance object", manifest(purl, sha256, withoutProvenance), false},
+		{"a PURL with unencoded whitespace", manifest("pkg:maven/org.example/synthetic component@1.0.0", sha256, withProvenance), false},
+		{"a commit with a trailing newline", manifest(purl, sha1+`\n`, withProvenance), false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Validate("run-manifest", tc.doc)
+			if tc.valid && err != nil {
+				t.Fatalf("Validate(run-manifest) rejected a valid target: %v", err)
+			}
+			if !tc.valid && err == nil {
+				t.Fatal("Validate(run-manifest) accepted an invalid target")
+			}
+		})
+	}
+}
+
+func TestValidateReportMetadataTarget(t *testing.T) {
+	report := func(t *testing.T, purl string) []byte {
+		t.Helper()
+		var doc map[string]any
+		if err := json.Unmarshal(minimalValidReport(), &doc); err != nil {
+			t.Fatal(err)
+		}
+		commit := strings.Repeat("c", 40)
+		metadata := doc["metadata"].(map[string]any)
+		metadata["repository"] = "https://forge.example.invalid/example-org/synthetic-repository"
+		metadata["commit"] = commit
+		metadata["target"] = map[string]any{
+			"purl":        purl,
+			"repository":  "https://forge.example.invalid/example-org/synthetic-repository",
+			"commit":      commit,
+			"module_path": ".",
+			"verification": map[string]any{
+				"strategy":       "workspace_package",
+				"manifest_paths": []string{"pom.xml"},
+			},
+		}
+		out, err := json.Marshal(doc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	cases := []struct {
+		name  string
+		purl  string
+		valid bool
+	}{
+		{"a versioned PURL", "pkg:maven/org.example/synthetic-component@1.0.0", true},
+		{"a PURL with unencoded whitespace", "pkg:maven/org.example/synthetic component@1.0.0", false},
+		{"a PURL with a trailing newline", "pkg:maven/org.example/synthetic-component@1.0.0\n", false},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Validate("report", report(t, tc.purl))
+			if tc.valid && err != nil {
+				t.Fatalf("Validate(report) rejected a valid metadata.target: %v", err)
+			}
+			if !tc.valid && err == nil {
+				t.Fatal("Validate(report) accepted an invalid metadata.target")
+			}
+		})
 	}
 }

@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 105cca4f16e2bbf52349156f1971f1dba6f53c22. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package types
 
@@ -160,6 +160,18 @@ func EncodeCorpusRegistryArtifact(value CorpusRegistry) (Artifact[CorpusRegistry
 	return ParseCorpusRegistryArtifact(payload)
 }
 
+func ParseCveReplayArtifact(payload []byte) (Artifact[CveReplay], error) {
+	return ParseArtifact[CveReplay]("cve-replay", payload)
+}
+
+func EncodeCveReplayArtifact(value CveReplay) (Artifact[CveReplay], error) {
+	payload, err := json.Marshal(value)
+	if err != nil {
+		return Artifact[CveReplay]{}, err
+	}
+	return ParseCveReplayArtifact(payload)
+}
+
 func ParseDocVarianceArtifact(payload []byte) (Artifact[DocVariance], error) {
 	return ParseArtifact[DocVariance]("doc-variance", payload)
 }
@@ -170,6 +182,30 @@ func EncodeDocVarianceArtifact(value DocVariance) (Artifact[DocVariance], error)
 		return Artifact[DocVariance]{}, err
 	}
 	return ParseDocVarianceArtifact(payload)
+}
+
+func ParseFindingClaimArtifact(payload []byte) (Artifact[FindingClaim], error) {
+	return ParseArtifact[FindingClaim]("finding-claim", payload)
+}
+
+func EncodeFindingClaimArtifact(value FindingClaim) (Artifact[FindingClaim], error) {
+	payload, err := json.Marshal(value)
+	if err != nil {
+		return Artifact[FindingClaim]{}, err
+	}
+	return ParseFindingClaimArtifact(payload)
+}
+
+func ParseFindingIntakeArtifact(payload []byte) (Artifact[FindingIntake], error) {
+	return ParseArtifact[FindingIntake]("finding-intake", payload)
+}
+
+func EncodeFindingIntakeArtifact(value FindingIntake) (Artifact[FindingIntake], error) {
+	payload, err := json.Marshal(value)
+	if err != nil {
+		return Artifact[FindingIntake]{}, err
+	}
+	return ParseFindingIntakeArtifact(payload)
 }
 
 func ParseFleetFixArtifact(payload []byte) (Artifact[FleetFix], error) {
@@ -218,6 +254,18 @@ func EncodeImpactAnalysisArtifact(value ImpactAnalysis) (Artifact[ImpactAnalysis
 		return Artifact[ImpactAnalysis]{}, err
 	}
 	return ParseImpactAnalysisArtifact(payload)
+}
+
+func ParseInsightBuildsArtifact(payload []byte) (Artifact[InsightBuilds], error) {
+	return ParseArtifact[InsightBuilds]("insight-builds", payload)
+}
+
+func EncodeInsightBuildsArtifact(value InsightBuilds) (Artifact[InsightBuilds], error) {
+	payload, err := json.Marshal(value)
+	if err != nil {
+		return Artifact[InsightBuilds]{}, err
+	}
+	return ParseInsightBuildsArtifact(payload)
 }
 
 func ParseIsolationReviewArtifact(payload []byte) (Artifact[IsolationReview], error) {

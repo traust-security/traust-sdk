@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 105cca4f16e2bbf52349156f1971f1dba6f53c22. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package enums
 
@@ -42,8 +42,10 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 	"compliance_target_resolves_via":    {},
 	"compliance_verdict":                {},
 	"compliance_verdict_source":         {},
+	"component_target_strategy":         {},
 	"cross_repo_propagation":            {},
 	"crypto_governance_class":           {},
+	"cve_replay_verdict":                {},
 	"cvss_attack_vector":                {},
 	"cvss_privileges_required":          {},
 	"cvss_user_interaction":             {},
@@ -90,6 +92,7 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 	"fuzz_gap_reason":                       {},
 	"fuzz_run_outcome":                      {},
 	"fuzz_sanitizer":                        {},
+	"identity_source":                       {},
 	"impact_classification":                 {},
 	"impact_evidence_binary_linked_library": {},
 	"impact_evidence_binary_string_scan":    {},

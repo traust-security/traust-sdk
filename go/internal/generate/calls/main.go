@@ -31,8 +31,10 @@ type call struct {
 	Name, Method, Path string
 	Params             []param
 	Result             string // JSON200 type; empty for a raw-bytes response
+	Accepted           bool   // core also documents 202 Accepted with the same JSON body
 	Item, Cursor       string // set for a paged listing
 	PageParam          string
+	PageValue          bool
 	Empty              bool // core documents 204 No Content: the call returns nil, nil
 }
 
@@ -42,6 +44,54 @@ func (c call) Signature() string {
 		parts = append(parts, p.Name+" "+p.Type)
 	}
 	return strings.Join(parts, ", ")
+}
+
+// PathArgs renders the call's path parameters for an error message: the resource a
+// failed call concerns, so "CorrectRepositoryUrl(3f2a...)" names the repository. Empty
+// when the operation addresses no path parameter.
+func (c call) PathArgs() string {
+	var names []string
+	for _, p := range c.Params {
+		if strings.HasPrefix(p.Type, "*") || strings.Contains(p.Type, "Body") {
+			continue
+		}
+		if !strings.Contains(c.Path, "{"+p.Name+"}") {
+			continue
+		}
+		names = append(names, "%s")
+	}
+	if len(names) == 0 {
+		return ""
+	}
+	return "(" + strings.Join(names, ", ") + ")"
+}
+
+// CallPrefix is the call's name with the path parameters it concerns
+// ("CorrectRepositoryUrl(%s)"), so a failed call names the resource it was for
+// (Qodo #77).
+func (c call) CallPrefix() string {
+	return c.Name + c.PathArgs()
+}
+
+// WrapFormat is the error wrap's format string: CallPrefix with the %w cause.
+func (c call) WrapFormat() string {
+	return c.CallPrefix() + ": %w"
+}
+
+// WrapArgs renders the wrap's format arguments with `last` (the error) last:
+// "repositoryId, err" - the format names the resource before the %w cause.
+func (c call) WrapArgs(last string) string {
+	names := []string{}
+	for _, p := range c.Params {
+		if strings.HasPrefix(p.Type, "*") || strings.Contains(p.Type, "Body") {
+			continue
+		}
+		if !strings.Contains(c.Path, "{"+p.Name+"}") {
+			continue
+		}
+		names = append(names, p.Name)
+	}
+	return strings.Join(append(names, last), ", ")
 }
 
 func (c call) Args() string {
@@ -56,7 +106,11 @@ func (c call) PageArgs() string {
 	names := []string{"ctx"}
 	for _, p := range c.Params {
 		if p.Name == c.PageParam {
-			names = append(names, "&page")
+			if c.PageValue {
+				names = append(names, "page")
+			} else {
+				names = append(names, "&page")
+			}
 		} else {
 			names = append(names, p.Name)
 		}
@@ -70,6 +124,7 @@ package traust
 
 import (
 	"context"
+	"fmt"
 	"iter"
 	"net/http"
 
@@ -86,14 +141,14 @@ var (
 func (c *Client) {{.Name}}({{.Signature}}) ({{.Returns}}, error) {
 	raw, err := c.ClientInterface.{{.Name}}({{.Args}})
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("{{.WrapFormat}}", {{.WrapArgs "err"}})
 	}
 	if err := checkRefusal(raw); err != nil {
-		return nil, err
+		return nil, fmt.Errorf("{{.WrapFormat}}", {{.WrapArgs "err"}})
 	}
 	response, err := Parse{{.Name}}Response(raw)
 	if err != nil {
-		return nil, err
+		return nil, fmt.Errorf("{{.WrapFormat}}", {{.WrapArgs "err"}})
 	}
 {{- if .Empty}}
 	if response.StatusCode() == http.StatusNoContent {
@@ -102,13 +157,32 @@ func (c *Client) {{.Name}}({{.Signature}}) ({{.Returns}}, error) {
 {{- end}}
 {{- if .List}}
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil || found == nil {
-		return nil, err
+	if err != nil {
+		return nil, fmt.Errorf("{{.WrapFormat}}", {{.WrapArgs "err"}})
+	}
+	if found == nil {
+		return nil, nil
 	}
 	return *found, nil
 {{- else if .Result}}
-	return Decode(response.HTTPResponse, response.Body, response.JSON200)
+{{- if .Accepted}}
+	payload := response.JSON200
+	if payload == nil {
+		payload = response.JSON202
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, payload)
 {{- else}}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+{{- end}}
+	if err != nil {
+		return nil, fmt.Errorf("{{.WrapFormat}}", {{.WrapArgs "err"}})
+	}
+	return found, nil
+{{- else}}
+	// the stored bytes come only with 200: another success (204) is no file, never empty bytes
+	if response.StatusCode() != http.StatusOK {
+		return nil, fmt.Errorf("{{.CallPrefix}}: traust-core: HTTP %d, want 200 with the file", {{.WrapArgs "response.StatusCode()"}})
+	}
 	return response.Body, nil
 {{- end}}
 }
@@ -116,10 +190,10 @@ func (c *Client) {{.Name}}({{.Signature}}) ({{.Returns}}, error) {
 // {{.Name}}All iterates every item of {{.Name}}, following the cursor page by page; it stops at
 // the first error.
 func (c *Client) {{.Name}}All({{.Signature}}) iter.Seq2[{{.Item}}, error] {
-	var page {{.PageParamType}}
+	{{if .PageValue}}page := {{.PageParam}}{{else}}var page {{.PageParamType}}
 	if {{.PageParam}} != nil {
 		page = *{{.PageParam}}
-	}
+	}{{end}}
 	return pages(func(cursor *string) ([]{{.Item}}, *string, error) {
 		page.{{.Cursor}} = cursor
 		found, err := c.{{.Name}}({{.PageArgs}})
@@ -127,7 +201,7 @@ func (c *Client) {{.Name}}All({{.Signature}}) iter.Seq2[{{.Item}}, error] {
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.{{.Cursor}})
 }
 {{end}}{{end}}`))
 
@@ -243,6 +317,7 @@ func camel(id string) string {
 
 func index(file *ast.File) (map[string]*ast.StructType, map[string]*ast.FuncDecl) {
 	structs, requests := map[string]*ast.StructType{}, map[string]*ast.FuncDecl{}
+	aliases := map[string]string{}
 	for _, decl := range file.Decls {
 		switch d := decl.(type) {
 		case *ast.GenDecl:
@@ -250,6 +325,9 @@ func index(file *ast.File) (map[string]*ast.StructType, map[string]*ast.FuncDecl
 				if t, ok := spec.(*ast.TypeSpec); ok {
 					if s, ok := t.Type.(*ast.StructType); ok {
 						structs[t.Name.Name] = s
+					}
+					if target, ok := t.Type.(*ast.Ident); ok {
+						aliases[t.Name.Name] = target.Name
 					}
 				}
 			}
@@ -267,6 +345,19 @@ func index(file *ast.File) (map[string]*ast.StructType, map[string]*ast.FuncDecl
 			if _, seen := requests[name]; withBody || !seen {
 				requests[name] = d // the WithBody builder holds the route
 			}
+		}
+	}
+	for len(aliases) > 0 {
+		resolved := false
+		for name, target := range aliases {
+			if s := structs[target]; s != nil {
+				structs[name] = s
+				delete(aliases, name)
+				resolved = true
+			}
+		}
+		if !resolved {
+			break
 		}
 	}
 	return structs, requests
@@ -307,19 +398,32 @@ func build(fset *token.FileSet, source []byte, name string, fn *ast.FuncDecl, st
 	if response == nil {
 		return c, fmt.Errorf("%s: no %sResponse", name, name)
 	}
+	var json202 string
 	for _, f := range response.Fields.List {
 		if len(f.Names) == 1 && f.Names[0].Name == "JSON200" {
 			c.Result = strings.TrimPrefix(render(fset, f.Type), "*")
 		}
+		if len(f.Names) == 1 && f.Names[0].Name == "JSON202" {
+			json202 = strings.TrimPrefix(render(fset, f.Type), "*")
+		}
 	}
+	c.Accepted = c.Result != "" && json202 == c.Result
 	page := structs[c.Result]
-	if !strings.HasPrefix(c.Result, "Page") || page == nil {
+	if page == nil {
 		return c, nil
 	}
+	hasNext := false
 	for _, f := range page.Fields.List {
-		if len(f.Names) == 1 && f.Names[0].Name == "Items" {
+		if len(f.Names) == 1 && f.Names[0].Name == "Items" && strings.HasPrefix(render(fset, f.Type), "[]") {
 			c.Item = strings.TrimPrefix(render(fset, f.Type), "[]")
 		}
+		if len(f.Names) == 1 && f.Names[0].Name == "Next" && render(fset, f.Type) == "*string" {
+			hasNext = true
+		}
+	}
+	if c.Item == "" || !hasNext {
+		c.Item = ""
+		return c, nil
 	}
 	for _, p := range c.Params {
 		params := structs[strings.TrimPrefix(p.Type, "*")]
@@ -327,8 +431,9 @@ func build(fset *token.FileSet, source []byte, name string, fn *ast.FuncDecl, st
 			continue
 		}
 		for _, f := range params.Fields.List {
-			if len(f.Names) == 1 && (f.Names[0].Name == "Cursor" || f.Names[0].Name == "After") {
+			if len(f.Names) == 1 && (f.Names[0].Name == "Cursor" || f.Names[0].Name == "After") && render(fset, f.Type) == "*string" {
 				c.Cursor, c.PageParam = f.Names[0].Name, p.Name
+				c.PageValue = !strings.HasPrefix(p.Type, "*")
 			}
 		}
 	}

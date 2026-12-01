@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 105cca4f16e2bbf52349156f1971f1dba6f53c22. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package enums
 
@@ -7,6 +7,7 @@ type DenyCode string
 
 const (
 	DenyCodeSubjectUnknown      DenyCode = "subject_unknown"
+	DenyCodeSubjectUnreachable  DenyCode = "subject_unreachable"
 	DenyCodeRoleDenied          DenyCode = "role_denied"
 	DenyCodeOrderingViolated    DenyCode = "ordering_violated"
 	DenyCodeBudgetExhausted     DenyCode = "budget_exhausted"
@@ -19,6 +20,7 @@ const (
 func DenyCodeValues() []DenyCode {
 	return []DenyCode{
 		DenyCodeSubjectUnknown,
+		DenyCodeSubjectUnreachable,
 		DenyCodeRoleDenied,
 		DenyCodeOrderingViolated,
 		DenyCodeBudgetExhausted,

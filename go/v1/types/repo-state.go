@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 105cca4f16e2bbf52349156f1971f1dba6f53c22. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package types
 
@@ -8,6 +8,7 @@ import (
 
 type RepoState struct {
 	Comparison *Comparison            `json:"comparison,omitempty"`
+	Fork       *bool                  `json:"fork,omitempty"`
 	ForkOf     *string                `json:"fork_of,omitempty"`
 	ObservedAt string                 `json:"observed_at"`
 	PushedAt   *string                `json:"pushed_at,omitempty"`

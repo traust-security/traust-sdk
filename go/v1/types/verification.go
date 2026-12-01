@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 105cca4f16e2bbf52349156f1971f1dba6f53c22. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package types
 
@@ -49,8 +49,8 @@ type Regression struct {
 }
 
 type RegressionCvss struct {
-	Score  float64 `json:"score"`
-	Vector string  `json:"vector"`
+	Score  *float64 `json:"score,omitempty"`
+	Vector string   `json:"vector"`
 }
 
 type RemediationCommit struct {

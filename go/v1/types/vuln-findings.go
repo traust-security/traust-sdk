@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 105cca4f16e2bbf52349156f1971f1dba6f53c22. DO NOT EDIT.
+// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
 
 package types
 
@@ -7,14 +7,15 @@ import (
 )
 
 type VulnFindings struct {
-	Findings              []VulnFindingsFinding  `json:"findings"`
-	FocusAreas            []string               `json:"focus_areas"`
-	KnownFindings         []KnownFinding         `json:"known_findings,omitempty"`
-	Metadata              VulnFindingsMetadata   `json:"metadata"`
-	ReviewSurfaceCoverage map[string]interface{} `json:"review_surface_coverage,omitempty"`
-	ScannedAt             string                 `json:"scanned_at"`
-	Summary               VulnFindingsSummary    `json:"summary"`
-	Target                string                 `json:"target"`
+	Findings              []VulnFindingsFinding          `json:"findings"`
+	FocusAreas            []string                       `json:"focus_areas"`
+	KnownFindings         []KnownFinding                 `json:"known_findings,omitempty"`
+	Metadata              VulnFindingsMetadata           `json:"metadata"`
+	NotAffected           []VulnFindingsNotAffectedEntry `json:"not_affected,omitempty"`
+	ReviewSurfaceCoverage map[string]interface{}         `json:"review_surface_coverage,omitempty"`
+	ScannedAt             string                         `json:"scanned_at"`
+	Summary               VulnFindingsSummary            `json:"summary"`
+	Target                string                         `json:"target"`
 }
 
 type KnownFinding struct {
@@ -23,21 +24,23 @@ type KnownFinding struct {
 }
 
 type VulnFindingsFinding struct {
-	Category         string         `json:"category"`
-	Confidence       float64        `json:"confidence"`
-	ConfidenceReason *string        `json:"confidence_reason,omitempty"`
-	Cwe              *string        `json:"cwe,omitempty"`
-	Description      string         `json:"description"`
-	ExploitScenario  *string        `json:"exploit_scenario,omitempty"`
-	File             string         `json:"file"`
-	Fingerprint      *string        `json:"fingerprint,omitempty"`
-	FingerprintAlgo  *string        `json:"fingerprint_algo,omitempty"`
-	Id               string         `json:"id"`
-	Line             interface{}    `json:"line"`
-	Recommendation   string         `json:"recommendation"`
-	ScannerRef       *string        `json:"scanner_ref,omitempty"`
-	Severity         enums.Severity `json:"severity"`
-	Title            string         `json:"title"`
+	Category         string                   `json:"category"`
+	Confidence       float64                  `json:"confidence"`
+	ConfidenceReason *string                  `json:"confidence_reason,omitempty"`
+	Cvss             *ReportFindingCvss       `json:"cvss,omitempty"`
+	Cwe              *string                  `json:"cwe,omitempty"`
+	Dependency       *ReportFindingDependency `json:"dependency,omitempty"`
+	Description      string                   `json:"description"`
+	ExploitScenario  *string                  `json:"exploit_scenario,omitempty"`
+	File             string                   `json:"file"`
+	Fingerprint      *string                  `json:"fingerprint,omitempty"`
+	FingerprintAlgo  *string                  `json:"fingerprint_algo,omitempty"`
+	Id               string                   `json:"id"`
+	Line             interface{}              `json:"line"`
+	Recommendation   string                   `json:"recommendation"`
+	ScannerRef       *string                  `json:"scanner_ref,omitempty"`
+	Severity         enums.Severity           `json:"severity"`
+	Title            string                   `json:"title"`
 }
 
 type VulnFindingsMetadata struct {
@@ -61,6 +64,12 @@ type VulnFindingsMetadataAdditionalCoverageDiff struct {
 	ChangedFilesCovered []string `json:"changed_files_covered"`
 	RefusedOrSkipped    []string `json:"refused_or_skipped"`
 	ResolutionSource    string   `json:"resolution_source"`
+}
+
+type VulnFindingsNotAffectedEntry struct {
+	Dependency ReportFindingDependency `json:"dependency"`
+	Rationale  string                  `json:"rationale"`
+	Reference  *string                 `json:"reference,omitempty"`
 }
 
 type VulnFindingsSummary struct {
