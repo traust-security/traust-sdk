@@ -103,7 +103,9 @@ def normalize_file_downloads(spec: dict) -> None:
 # existing constants (SourceType beside SourceChannel; RunOrderReason's not_found, bad_request;
 # FindingSort's severity beside the Severity type itself; ExecutivePanel's pqc beside the pqc
 # view name; ReportFormat's bare html and csv, before any other enum takes them; Ecosystem's,
-# which lost their prefix when core's enums stopped sharing a value with it).
+# which lost their prefix when core's enums stopped sharing a value with it; Validity's
+# confirmed beside ReviewItemStatus and ValidationVerdict, whose naming oapi-codegen flipped
+# when the impact schemas joined the spec).
 NAMESPACED = (
     "Ecosystem",
     "SourceType",
@@ -113,6 +115,7 @@ NAMESPACED = (
     "SortDirection",
     "ExecutivePanel",
     "ReportFormat",
+    "Validity",
 )
 
 
@@ -131,8 +134,11 @@ def main(argv: list[str]) -> int:
     normalize_file_downloads(spec)
     for name in NAMESPACED:
         schema = spec["components"]["schemas"].get(name)
-        if schema is not None:
-            schema["x-enum-varnames"] = [name + _camel(value) for value in schema["enum"]]
+        if schema is None:
+            # A namespaced enum gone from the spec means its pinned constant names silently
+            # revert to oapi-codegen's bare ones — a consumer-breaking rename. Refuse instead.
+            raise SystemExit(f"normalize: namespaced enum {name} is gone from core's spec")
+        schema["x-enum-varnames"] = [name + _camel(value) for value in schema["enum"]]
     spec["openapi"] = "3.0.3"
     with open(argv[2], "w", encoding="utf-8") as handle:
         json.dump(spec, handle, indent=2)

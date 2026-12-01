@@ -39,6 +39,26 @@ func (c *Client) AdvisoriesFor(ctx context.Context, findingId openapi_types.UUID
 	return *found, nil
 }
 
+// AdvisoryImpact is GET /v1/advisories/{identifier}/impact: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) AdvisoryImpact(ctx context.Context, identifier string) (*ImpactAnswer, error) {
+	raw, err := c.ClientInterface.AdvisoryImpact(ctx, identifier)
+	if err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	return found, nil
+}
+
 // Affected is GET /v1/advisories/{advisoryId}/affected: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) Affected(ctx context.Context, advisoryId openapi_types.UUID) ([]AffectedDependency, error) {
 	raw, err := c.ClientInterface.Affected(ctx, advisoryId)
@@ -78,6 +98,26 @@ func (c *Client) Approve(ctx context.Context, orderId openapi_types.UUID) (*RunO
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("Approve(%s): %w", orderId, err)
+	}
+	return found, nil
+}
+
+// AttachBranch is POST /v1/repositories/{repositoryId}/branches: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) AttachBranch(ctx context.Context, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody) (*RepositoryRef, error) {
+	raw, err := c.ClientInterface.AttachBranch(ctx, repositoryId, body)
+	if err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
+	}
+	response, err := ParseAttachBranchResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
 	}
 	return found, nil
 }
@@ -316,6 +356,26 @@ func (c *Client) FeedStatuses(ctx context.Context) ([]FeedStatus, error) {
 		return nil, nil
 	}
 	return *found, nil
+}
+
+// FillAdvisoryImpact is POST /v1/advisories/{identifier}/impact/fill: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) FillAdvisoryImpact(ctx context.Context, identifier string) (*RunBatch, error) {
+	raw, err := c.ClientInterface.FillAdvisoryImpact(ctx, identifier)
+	if err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseFillAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	return found, nil
 }
 
 // FindAdvisory is GET /v1/advisories: the decoded body, or a *ProblemError when core refuses.
