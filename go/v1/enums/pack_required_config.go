@@ -1,4 +1,4 @@
-// Code generated from traust-contracts ca99f81350fdbcf60e685cf26679af327e83a69a. DO NOT EDIT.
+// Code generated from traust-contracts 6fcceecbc15f473c7777c979dfc72b15e97b8add. DO NOT EDIT.
 
 package enums
 
@@ -28,6 +28,7 @@ const (
 	PackRequiredConfigExecution        PackRequiredConfig = "execution"
 	PackRequiredConfigLocations        PackRequiredConfig = "locations"
 	PackRequiredConfigOverrides        PackRequiredConfig = "overrides"
+	PackRequiredConfigImpact           PackRequiredConfig = "impact"
 	PackRequiredConfigModelRegistry    PackRequiredConfig = "model-registry"
 )
 
@@ -56,6 +57,7 @@ func PackRequiredConfigValues() []PackRequiredConfig {
 		PackRequiredConfigExecution,
 		PackRequiredConfigLocations,
 		PackRequiredConfigOverrides,
+		PackRequiredConfigImpact,
 		PackRequiredConfigModelRegistry,
 	}
 }
