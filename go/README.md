@@ -41,6 +41,11 @@ examples.
 `Config` also takes your own `*http.Client`, the retry count and the backoff. Reads (GET)
 retry on 429, 502, 503, 504 and transport errors; writes are never retried.
 
+When core runs by role, pass each role's URL instead of one `BaseURL`:
+`Config{Roles: map[traust.ServingRole]string{traust.ServingRoleQuery: queryURL, traust.ServingRoleCommand: commandURL, traust.ServingRoleOps: opsURL}, …}`.
+Every call then goes to the role that serves it (health and identity to the query URL);
+`Roles` must name all three; set `BaseURL` or `Roles`, never both.
+
 ## Read
 
 ```go

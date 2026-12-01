@@ -13,6 +13,7 @@ import (
 	"io"
 	"iter"
 	"net/http"
+	"net/url"
 	"os"
 	"strings"
 	"time"
@@ -52,10 +53,16 @@ func (t StaticToken) BearerToken(_ context.Context) (string, error) {
 	return string(t), nil
 }
 
-// Config configures a Client. BaseURL and Tokens are required; the rest have defaults.
+// Config configures a Client. Tokens and exactly one of BaseURL or Roles are required;
+// the rest have defaults.
 type Config struct {
 	BaseURL string
 	Tokens  TokenSource
+
+	// Roles sends each call to the URL of the role that serves it, for a core deployed
+	// by role. It must set ServingRoleQuery, ServingRoleCommand and ServingRoleOps;
+	// BaseURL must be empty.
+	Roles map[ServingRole]string
 
 	HTTPClient *http.Client     // optional; default http.DefaultClient wrapped with retries
 	Retries    int              // attempts beyond the first; default 2
@@ -69,10 +76,14 @@ type Client struct {
 	*ClientWithResponses
 }
 
-// NewClient validates cfg and connects to traust-core.
+// NewClient validates cfg and connects to traust-core, one URL for everything (BaseURL)
+// or one URL per serving role (Roles).
 func NewClient(cfg Config) (*Client, error) {
-	if cfg.BaseURL == "" {
-		return nil, errors.New("traust: BaseURL is required")
+	if cfg.BaseURL == "" && len(cfg.Roles) == 0 {
+		return nil, errors.New("traust: BaseURL is required when Roles is not set")
+	}
+	if cfg.BaseURL != "" && len(cfg.Roles) > 0 {
+		return nil, errors.New("traust: set BaseURL or Roles, not both")
 	}
 	if cfg.Tokens == nil {
 		return nil, errors.New("traust: Tokens is required")
@@ -105,7 +116,22 @@ func NewClient(cfg Config) (*Client, error) {
 	wrapped := *httpClient
 	wrapped.Transport = &retryTransport{base: inner, retries: cfg.Retries, backoff: cfg.Backoff, now: now}
 	httpClient = &wrapped
+	server := cfg.BaseURL
+	var router *roleRouter
+	if len(cfg.Roles) > 0 {
+		r, err := newRoleRouter(cfg.Roles)
+		if err != nil {
+			return nil, err
+		}
+		router = r
+		server = r.urls[ServingRoleQuery].String()
+	}
 	editor := func(ctx context.Context, req *http.Request) error {
+		if router != nil {
+			if err := router.route(req); err != nil {
+				return err
+			}
+		}
 		token, err := cfg.Tokens.BearerToken(ctx)
 		if err != nil {
 			return fmt.Errorf("traust: bearer token: %w", err)
@@ -113,11 +139,141 @@ func NewClient(cfg Config) (*Client, error) {
 		req.Header.Set("Authorization", "Bearer "+token)
 		return nil
 	}
-	generated, err := NewClientWithResponses(cfg.BaseURL, WithRequestEditorFn(editor), WithHTTPClient(httpClient))
+	generated, err := NewClientWithResponses(server, WithRequestEditorFn(editor), WithHTTPClient(httpClient))
 	if err != nil {
 		return nil, fmt.Errorf("traust: building client: %w", err)
 	}
 	return &Client{ClientWithResponses: generated}, nil
+}
+
+// roleRouter rewrites each request onto the URL of the role that serves it, resolved from
+// the generated table (roles.gen.go). The client builds every request from the query
+// role's URL, so its path prefix is stripped before matching and the target's is applied.
+type roleRouter struct {
+	prefix string                   // the query role URL's path prefix, without a trailing slash
+	urls   map[ServingRole]*url.URL // one absolute URL per serving role
+}
+
+// newRoleRouter validates a Roles map: every serving role named, no unknown role, each URL
+// absolute like BaseURL.
+func newRoleRouter(roles map[ServingRole]string) (*roleRouter, error) {
+	urls := make(map[ServingRole]*url.URL, len(roles))
+	for role, raw := range roles {
+		switch role {
+		case ServingRoleQuery, ServingRoleCommand, ServingRoleOps:
+		default:
+			return nil, fmt.Errorf("traust: Roles names %q, a role core does not serve", string(role))
+		}
+		parsed, err := parseURL(raw)
+		if err != nil {
+			return nil, fmt.Errorf("traust: Roles[%s]: %w", role, err)
+		}
+		urls[role] = parsed
+	}
+	for _, role := range []ServingRole{ServingRoleQuery, ServingRoleCommand, ServingRoleOps} {
+		if _, ok := urls[role]; !ok {
+			return nil, fmt.Errorf("traust: Roles must set %s when set at all", role)
+		}
+	}
+	return &roleRouter{prefix: strings.TrimSuffix(urls[ServingRoleQuery].EscapedPath(), "/"), urls: urls}, nil
+}
+
+// parseURL parses one configured URL, rejecting what cannot carry a request.
+func parseURL(raw string) (*url.URL, error) {
+	if raw == "" {
+		return nil, errors.New("URL is empty")
+	}
+	parsed, err := url.Parse(raw)
+	if err != nil {
+		return nil, err
+	}
+	if parsed.Scheme == "" || parsed.Host == "" {
+		return nil, fmt.Errorf("%s is not an absolute URL", raw)
+	}
+	return parsed, nil
+}
+
+// route rewrites req's scheme, host and path prefix onto its role's URL. A route the
+// table doesn't know is refused, never sent to a guess; `every` (health, identity) goes
+// to the query URL.
+func (r *roleRouter) route(req *http.Request) error {
+	rest := strings.TrimPrefix(req.URL.EscapedPath(), r.prefix)
+	matched, ok := routeRoleFor(routeRoles, req.Method, rest)
+	if !ok {
+		return fmt.Errorf("traust: no serving role for %s %s", req.Method, rest)
+	}
+	role := matched.Role
+	if role == roleEvery {
+		role = ServingRoleQuery
+	}
+	target, ok := r.urls[role]
+	if !ok {
+		return fmt.Errorf("traust: no URL configured for role %s", role)
+	}
+	// Escaped forms in and out, so a percent-escaped path parameter survives untouched.
+	path := strings.TrimSuffix(target.EscapedPath(), "/") + rest
+	decoded, err := url.PathUnescape(path)
+	if err != nil {
+		return fmt.Errorf("traust: routing %s %s: %w", req.Method, rest, err)
+	}
+	req.URL.Scheme = target.Scheme
+	req.URL.Host = target.Host
+	req.URL.Path = decoded
+	req.URL.RawPath = ""
+	if req.URL.EscapedPath() != path {
+		req.URL.RawPath = path
+	}
+	return nil
+}
+
+// routeRoleFor finds the operation that serves a method and path: templates are matched
+// segment by segment, a {param} matching one segment, and the most specific match — the
+// one with the most literal segments — wins. Two equally specific matches that disagree
+// on the role are refused rather than guessed.
+func routeRoleFor(table []routeRole, method, path string) (routeRole, bool) {
+	var best routeRole
+	literals := -1
+	for _, r := range table {
+		if r.Method != method || !matchPath(r.Path, path) {
+			continue
+		}
+		specific := literalSegments(r.Path)
+		switch {
+		case specific > literals:
+			best, literals = r, specific
+		case specific == literals && r.Role != best.Role:
+			return routeRole{}, false
+		}
+	}
+	return best, literals >= 0
+}
+
+// literalSegments counts a template's literal (non-{param}) segments.
+func literalSegments(template string) int {
+	count := 0
+	for _, segment := range strings.Split(template, "/") {
+		if !strings.HasPrefix(segment, "{") {
+			count++
+		}
+	}
+	return count
+}
+
+func matchPath(template, path string) bool {
+	segments, given := strings.Split(template, "/"), strings.Split(path, "/")
+	if len(segments) != len(given) {
+		return false
+	}
+	for i, want := range segments {
+		if want == given[i] {
+			continue
+		}
+		if len(want) > 2 && strings.HasPrefix(want, "{") && strings.HasSuffix(want, "}") && given[i] != "" {
+			continue
+		}
+		return false
+	}
+	return true
 }
 
 // ProblemError reports a non-retryable failed response. Problem carries the
