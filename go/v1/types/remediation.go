@@ -7,7 +7,7 @@ import (
 )
 
 type Remediation struct {
-	Checks         []RemediationCheck  `json:"checks"`
+	Checks         []Check             `json:"checks"`
 	Evidence       []PatchEvidence     `json:"evidence,omitempty"`
 	Footer         *string             `json:"footer,omitempty"`
 	Fork           Fork                `json:"fork"`
@@ -19,6 +19,15 @@ type Remediation struct {
 	SourceFindings []SourceFinding     `json:"source_findings"`
 	Summary        RemediationSummary  `json:"summary"`
 	Title          string              `json:"title"`
+}
+
+type Check struct {
+	Command         string                        `json:"command"`
+	DurationSeconds *float64                      `json:"duration_seconds,omitempty"`
+	LogPath         *string                       `json:"log_path,omitempty"`
+	Name            string                        `json:"name"`
+	Outcome         enums.RemediationCheckOutcome `json:"outcome"`
+	Summary         *string                       `json:"summary,omitempty"`
 }
 
 type Fork struct {
@@ -77,15 +86,6 @@ type PullRequest struct {
 	State      *enums.PullRequestState `json:"state,omitempty"`
 	Target     enums.PullRequestTarget `json:"target"`
 	Url        string                  `json:"url"`
-}
-
-type RemediationCheck struct {
-	Command         string                        `json:"command"`
-	DurationSeconds *float64                      `json:"duration_seconds,omitempty"`
-	LogPath         *string                       `json:"log_path,omitempty"`
-	Name            string                        `json:"name"`
-	Outcome         enums.RemediationCheckOutcome `json:"outcome"`
-	Summary         *string                       `json:"summary,omitempty"`
 }
 
 type RemediationMetadata struct {

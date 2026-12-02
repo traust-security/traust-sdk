@@ -27,6 +27,15 @@ type BackportMetadata struct {
 	Repository     string                 `json:"repository"`
 }
 
+type BackportReportCheck struct {
+	Command         *string                       `json:"command,omitempty"`
+	DurationSeconds *float64                      `json:"duration_seconds,omitempty"`
+	LogPath         *string                       `json:"log_path,omitempty"`
+	Name            string                        `json:"name"`
+	Outcome         enums.RemediationCheckOutcome `json:"outcome"`
+	Summary         *string                       `json:"summary,omitempty"`
+}
+
 type BackportReportSummary struct {
 	Failed               int      `json:"failed"`
 	Skipped              *int     `json:"skipped,omitempty"`
@@ -40,7 +49,7 @@ type BranchResult struct {
 	BackportBranch    *string                   `json:"backport_branch,omitempty"`
 	BackportCommit    *string                   `json:"backport_commit,omitempty"`
 	Branch            string                    `json:"branch"`
-	Checks            []Check                   `json:"checks,omitempty"`
+	Checks            []BackportReportCheck     `json:"checks,omitempty"`
 	CostUsd           *float64                  `json:"cost_usd,omitempty"`
 	DurationSeconds   *float64                  `json:"duration_seconds,omitempty"`
 	Error             *string                   `json:"error,omitempty"`
@@ -52,15 +61,6 @@ type BranchResult struct {
 	Status            enums.BackportStatus      `json:"status"`
 	StopReason        *enums.BackportStopReason `json:"stop_reason,omitempty"`
 	TokensUsed        *int                      `json:"tokens_used,omitempty"`
-}
-
-type Check struct {
-	Command         *string                       `json:"command,omitempty"`
-	DurationSeconds *float64                      `json:"duration_seconds,omitempty"`
-	LogPath         *string                       `json:"log_path,omitempty"`
-	Name            string                        `json:"name"`
-	Outcome         enums.RemediationCheckOutcome `json:"outcome"`
-	Summary         *string                       `json:"summary,omitempty"`
 }
 
 type SourceFix struct {
