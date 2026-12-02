@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 6fcceecbc15f473c7777c979dfc72b15e97b8add. DO NOT EDIT.
+// Code generated from traust-contracts 07580be5dfd580190058a844d4d4269fa6825e35. DO NOT EDIT.
 
 package types
 
@@ -7,7 +7,7 @@ import (
 )
 
 type Remediation struct {
-	Checks         []Check             `json:"checks"`
+	Checks         []RemediationCheck  `json:"checks"`
 	Evidence       []PatchEvidence     `json:"evidence,omitempty"`
 	Footer         *string             `json:"footer,omitempty"`
 	Fork           Fork                `json:"fork"`
@@ -19,15 +19,6 @@ type Remediation struct {
 	SourceFindings []SourceFinding     `json:"source_findings"`
 	Summary        RemediationSummary  `json:"summary"`
 	Title          string              `json:"title"`
-}
-
-type Check struct {
-	Command         string                        `json:"command"`
-	DurationSeconds *float64                      `json:"duration_seconds,omitempty"`
-	LogPath         *string                       `json:"log_path,omitempty"`
-	Name            string                        `json:"name"`
-	Outcome         enums.RemediationCheckOutcome `json:"outcome"`
-	Summary         *string                       `json:"summary,omitempty"`
 }
 
 type Fork struct {
@@ -86,6 +77,15 @@ type PullRequest struct {
 	State      *enums.PullRequestState `json:"state,omitempty"`
 	Target     enums.PullRequestTarget `json:"target"`
 	Url        string                  `json:"url"`
+}
+
+type RemediationCheck struct {
+	Command         string                        `json:"command"`
+	DurationSeconds *float64                      `json:"duration_seconds,omitempty"`
+	LogPath         *string                       `json:"log_path,omitempty"`
+	Name            string                        `json:"name"`
+	Outcome         enums.RemediationCheckOutcome `json:"outcome"`
+	Summary         *string                       `json:"summary,omitempty"`
 }
 
 type RemediationMetadata struct {

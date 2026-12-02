@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 6fcceecbc15f473c7777c979dfc72b15e97b8add. DO NOT EDIT.
+// Code generated from traust-contracts 07580be5dfd580190058a844d4d4269fa6825e35. DO NOT EDIT.
 
 package types
 
@@ -70,6 +70,7 @@ type TriageSummary struct {
 	Hardening       int                     `json:"hardening"`
 	InputCount      int                     `json:"input_count"`
 	NeedsManualTest *int                    `json:"needs_manual_test,omitempty"`
+	NotAffected     *int                    `json:"not_affected,omitempty"`
 	TruePositives   int                     `json:"true_positives"`
 	Undetermined    int                     `json:"undetermined"`
 }
@@ -83,8 +84,9 @@ type TriageSummaryBySeverity struct {
 }
 
 type VoteBreakdown struct {
-	CannotVerify  int `json:"cannot_verify"`
-	FalsePositive int `json:"false_positive"`
-	Hardening     int `json:"hardening"`
-	TruePositive  int `json:"true_positive"`
+	CannotVerify  int  `json:"cannot_verify"`
+	FalsePositive int  `json:"false_positive"`
+	Hardening     int  `json:"hardening"`
+	NotAffected   *int `json:"not_affected,omitempty"`
+	TruePositive  int  `json:"true_positive"`
 }

@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 6fcceecbc15f473c7777c979dfc72b15e97b8add. DO NOT EDIT.
+// Code generated from traust-contracts 07580be5dfd580190058a844d4d4269fa6825e35. DO NOT EDIT.
 
 package enums
 
@@ -17,6 +17,8 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 		"vuln-scan":        {replacements: []EnumValue{{Enum: "assessment_kind", Value: "vuln_scan"}}, count: 1},
 	},
 	"audit_profile":                     {},
+	"backport_status":                   {},
+	"backport_stop_reason":              {},
 	"below_range_candidate_kind":        {},
 	"below_range_gap_reason":            {},
 	"below_range_status":                {},

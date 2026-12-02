@@ -877,7 +877,7 @@ type ContainerFindingsInsight struct {
 	// RepositoryUrl Raw registered URL.
 	RepositoryUrl string `json:"repository_url"`
 
-	// Total Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted and false_positive say why a finding is not.
+	// Total Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted, false_positive and not_affected say why a finding is not.
 	Total FindingsRollupInsightTally `json:"total"`
 }
 
@@ -1598,7 +1598,7 @@ type FindingsRollupInsight struct {
 	// Top Every open critical or high finding in scope, critical first, then highest CVSS score, with every unscored finding after every scored one (a score of 0 still ranks above an unscored finding), then repository URL. Empty when none is open.
 	Top []FindingsRollupInsightTopFinding `json:"top"`
 
-	// Total Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted and false_positive say why a finding is not.
+	// Total Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted, false_positive and not_affected say why a finding is not.
 	Total FindingsRollupInsightTally `json:"total"`
 }
 
@@ -1625,8 +1625,9 @@ type FindingsRollupInsightCategory struct {
 	Hardening      FindingsRollupInsightCount `json:"hardening"`
 
 	// Key The category label, raw; null groups the findings without one.
-	Key  *string                    `json:"key"`
-	Open FindingsRollupInsightCount `json:"open"`
+	Key         *string                    `json:"key"`
+	NotAffected FindingsRollupInsightCount `json:"not_affected"`
+	Open        FindingsRollupInsightCount `json:"open"`
 
 	// OpenBySeverity Open findings by effective severity. The five rated keys are always present; unrated appears only when at least one open finding has no severity.
 	OpenBySeverity struct {
@@ -1650,7 +1651,7 @@ type FindingsRollupInsightProduct struct {
 	Repositories FindingsRollupInsightCount `json:"repositories"`
 	Slug         string                     `json:"slug"`
 
-	// Tally Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted and false_positive say why a finding is not.
+	// Tally Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted, false_positive and not_affected say why a finding is not.
 	Tally FindingsRollupInsightTally `json:"tally"`
 }
 
@@ -1663,7 +1664,7 @@ type FindingsRollupInsightRepository struct {
 	// RepositoryUrl Raw registered URL, preserved as data.
 	RepositoryUrl string `json:"repository_url"`
 
-	// Tally Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted and false_positive say why a finding is not.
+	// Tally Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted, false_positive and not_affected say why a finding is not.
 	Tally FindingsRollupInsightTally `json:"tally"`
 }
 
@@ -1677,12 +1678,13 @@ type FindingsRollupInsightSeverityCounts struct {
 	Unrated       FindingsRollupInsightCount `json:"unrated"`
 }
 
-// FindingsRollupInsightTally Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted and false_positive say why a finding is not.
+// FindingsRollupInsightTally Disposition-aware counts. Only open is exposure; hardening, resolved, risk_accepted, false_positive and not_affected say why a finding is not.
 type FindingsRollupInsightTally struct {
 	Decided         FindingsRollupInsightCount `json:"decided"`
 	ExecutionProven FindingsRollupInsightCount `json:"execution_proven"`
 	FalsePositive   FindingsRollupInsightCount `json:"false_positive"`
 	Hardening       FindingsRollupInsightCount `json:"hardening"`
+	NotAffected     FindingsRollupInsightCount `json:"not_affected"`
 
 	// Open Counts by effective severity; unrated counts findings with no severity. Every key is always present.
 	Open FindingsRollupInsightSeverityCounts `json:"open"`
