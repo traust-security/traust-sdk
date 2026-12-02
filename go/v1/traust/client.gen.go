@@ -182,6 +182,7 @@ const (
 	DimensionState         Dimension = "state"
 	DimensionStatus        Dimension = "status"
 	DimensionTeam          Dimension = "team"
+	DimensionValidity      Dimension = "validity"
 )
 
 // Defines values for DispositionAssurance.
