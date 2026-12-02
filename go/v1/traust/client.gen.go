@@ -1408,8 +1408,10 @@ type FindingEvidence struct {
 
 // FindingExposure The census classification a cross-repository worklist cuts by (see
 // `FindingSetFilter`): the worklist's exposure vocabulary, which is narrower than
-// `FindingState` — the worklist's "closed" merges resolved and risk_accepted, and its
-// "open" keeps everything not affirmatively closed, including `not_affected`.
+// `FindingState` — the worklist's "closed" merges resolved and risk_accepted, its
+// "false_positive" holds both refutations (false_positive and not_affected, whose
+// validities stay distinct), and its "open" keeps everything not closed by a
+// judgement.
 type FindingExposure string
 
 // FindingKind defines model for FindingKind.
@@ -1432,6 +1434,7 @@ type FindingRollup struct {
 	Findings       int            `json:"findings"`
 	Hardening      int            `json:"hardening"`
 	Key            *string        `json:"key"`
+	NotAffected    *int           `json:"not_affected,omitempty"`
 	Open           int            `json:"open"`
 	OpenBySeverity map[string]int `json:"open_by_severity"`
 	Resolved       int            `json:"resolved"`
