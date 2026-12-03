@@ -104,6 +104,12 @@ const (
 	Secret CredentialSource = "secret"
 )
 
+// Defines values for CvssChallengeStatus.
+const (
+	CvssChallengeStatusApplied         CvssChallengeStatus = "applied"
+	CvssChallengeStatusAwaitingSignoff CvssChallengeStatus = "awaiting_signoff"
+)
+
 // Defines values for CvssSource.
 const (
 	CvssSourceAdp     CvssSource = "adp"
@@ -560,11 +566,11 @@ const (
 
 // Defines values for ReviewCaseKind.
 const (
-	AwaitingSignoff      ReviewCaseKind = "awaiting_signoff"
-	Conflict             ReviewCaseKind = "conflict"
-	FpOverridden         ReviewCaseKind = "fp_overridden"
-	FpReassertionBlocked ReviewCaseKind = "fp_reassertion_blocked"
-	NeedsReview          ReviewCaseKind = "needs_review"
+	ReviewCaseKindAwaitingSignoff      ReviewCaseKind = "awaiting_signoff"
+	ReviewCaseKindConflict             ReviewCaseKind = "conflict"
+	ReviewCaseKindFpOverridden         ReviewCaseKind = "fp_overridden"
+	ReviewCaseKindFpReassertionBlocked ReviewCaseKind = "fp_reassertion_blocked"
+	ReviewCaseKindNeedsReview          ReviewCaseKind = "needs_review"
 )
 
 // Defines values for ReviewItemStatus.
@@ -674,11 +680,13 @@ const (
 
 // Defines values for SeverityBasis.
 const (
-	Authority SeverityBasis = "authority"
-	Computed  SeverityBasis = "computed"
-	Judgement SeverityBasis = "judgement"
-	Scanner   SeverityBasis = "scanner"
-	Unrated   SeverityBasis = "unrated"
+	Authority     SeverityBasis = "authority"
+	Computed      SeverityBasis = "computed"
+	CorrectedBase SeverityBasis = "corrected_base"
+	Environmental SeverityBasis = "environmental"
+	Judgement     SeverityBasis = "judgement"
+	Scanner       SeverityBasis = "scanner"
+	Unrated       SeverityBasis = "unrated"
 )
 
 // Defines values for Signing.
@@ -1060,6 +1068,24 @@ type CredentialConfig struct {
 // Secret referenced onto its Job.
 type CredentialSource string
 
+// CvssChallenge An admitted challenged vector as consumers render it (contracts `cvss_challenge`): the
+// calculator's score and band, whether it applies or awaits a countersign (D17), and what a
+// re-application dropped (D18).
+type CvssChallenge struct {
+	// Basis Which source won a finding's severity label: the CVSS band the vector computes, the
+	// scanner's word for an unscored finding, a judgement's re-rating, or nothing.
+	Basis      SeverityBasis        `json:"basis"`
+	DecisionId *openapi_types.UUID  `json:"decision_id"`
+	Dropped    *[]map[string]string `json:"dropped,omitempty"`
+	Score      *string              `json:"score"`
+	Severity   Severity             `json:"severity"`
+	Status     CvssChallengeStatus  `json:"status"`
+	Vector     string               `json:"vector"`
+}
+
+// CvssChallengeStatus defines model for CvssChallenge.Status.
+type CvssChallengeStatus string
+
 // CvssSource Who stated a score, in ranking order.
 type CvssSource string
 
@@ -1128,6 +1154,7 @@ type Decision struct {
 	ArtifactId           *openapi_types.UUID     `json:"artifact_id"`
 	AssessmentId         *openapi_types.UUID     `json:"assessment_id"`
 	AutoAcceptTier       *bool                   `json:"auto_accept_tier,omitempty"`
+	ChallengedCvssVector *string                 `json:"challenged_cvss_vector"`
 	CreatedAt            *time.Time              `json:"created_at"`
 	EvidenceGrade        *Decision_EvidenceGrade `json:"evidence_grade"`
 	FindingId            openapi_types.UUID      `json:"finding_id"`
@@ -1197,6 +1224,7 @@ type Decision_Validity struct {
 // DecisionBody A countersign or re-rating; the finding is the path, never the body (no id confusion).
 type DecisionBody struct {
 	ArtifactId           *openapi_types.UUID    `json:"artifact_id"`
+	ChallengedCvssVector *string                `json:"challenged_cvss_vector"`
 	EvidenceGrade        *EvidenceGrade         `json:"evidence_grade"`
 	FixedRepositoryRefId *openapi_types.UUID    `json:"fixed_repository_ref_id"`
 	OccurredAt           *time.Time             `json:"occurred_at"`
@@ -1389,12 +1417,13 @@ type FindingCvss struct {
 
 	// Basis Which source won a finding's severity label: the CVSS band the vector computes, the
 	// scanner's word for an unscored finding, a judgement's re-rating, or nothing.
-	Basis    SeverityBasis `json:"basis"`
-	Conflict *bool         `json:"conflict,omitempty"`
-	Score    *string       `json:"score"`
-	Selected *SelectedCvss `json:"selected"`
-	Severity *Severity     `json:"severity"`
-	Vector   *string       `json:"vector"`
+	Basis     SeverityBasis  `json:"basis"`
+	Challenge *CvssChallenge `json:"challenge"`
+	Conflict  *bool          `json:"conflict,omitempty"`
+	Score     *string        `json:"score"`
+	Selected  *SelectedCvss  `json:"selected"`
+	Severity  *Severity      `json:"severity"`
+	Vector    *string        `json:"vector"`
 }
 
 // FindingDimension defines model for FindingDimension.

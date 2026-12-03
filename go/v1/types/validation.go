@@ -1,4 +1,4 @@
-// Code generated from traust-contracts b2fadbc6fd6481f0844d95e1e523870c33404988. DO NOT EDIT.
+// Code generated from traust-contracts 5aa48a99b822e5daf73a1b6ba52fd6bae6c906fa. DO NOT EDIT.
 
 package types
 
@@ -124,6 +124,7 @@ type StepResult struct {
 
 type ValidatedFinding struct {
 	ChainContext       interface{}               `json:"chain_context,omitempty"`
+	ChallengedVector   *ChallengedVector         `json:"challenged_vector,omitempty"`
 	ClaimedSeverity    *enums.Severity           `json:"claimed_severity,omitempty"`
 	DeviationFromClaim *string                   `json:"deviation_from_claim,omitempty"`
 	Evidence           []EvidenceArtifact        `json:"evidence,omitempty"`

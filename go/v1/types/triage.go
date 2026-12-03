@@ -1,4 +1,4 @@
-// Code generated from traust-contracts b2fadbc6fd6481f0844d95e1e523870c33404988. DO NOT EDIT.
+// Code generated from traust-contracts 5aa48a99b822e5daf73a1b6ba52fd6bae6c906fa. DO NOT EDIT.
 
 package types
 
@@ -11,6 +11,26 @@ type Triage struct {
 	Summary         TriageSummary   `json:"summary"`
 	TriageCompleted string          `json:"triage_completed"`
 	TriageContext   TriageContext   `json:"triage_context"`
+}
+
+type ChallengedMetric struct {
+	Evidence  []map[string]interface{} `json:"evidence"`
+	Metric    string                   `json:"metric"`
+	Rationale string                   `json:"rationale"`
+	Value     string                   `json:"value"`
+}
+
+type ChallengedVector struct {
+	Metrics []ChallengedMetric `json:"metrics"`
+	Vector  string             `json:"vector"`
+}
+
+type FuzzChallengedVector struct {
+	Metrics interface{} `json:"metrics,omitempty"`
+}
+
+type TriageChallengedVector struct {
+	Metrics interface{} `json:"metrics,omitempty"`
 }
 
 type TriageContext struct {
@@ -33,6 +53,7 @@ type TriageFinding struct {
 	Absorbed          []string                   `json:"absorbed,omitempty"`
 	AccessLevel       interface{}                `json:"access_level,omitempty"`
 	Category          interface{}                `json:"category,omitempty"`
+	ChallengedVector  *ChallengedVector          `json:"challenged_vector,omitempty"`
 	ClaimedSeverity   interface{}                `json:"claimed_severity,omitempty"`
 	Component         interface{}                `json:"component,omitempty"`
 	Confidence        interface{}                `json:"confidence,omitempty"`
@@ -81,6 +102,10 @@ type TriageSummaryBySeverity struct {
 	Informational *int `json:"informational,omitempty"`
 	Low           int  `json:"low"`
 	Medium        int  `json:"medium"`
+}
+
+type ValidationChallengedVector struct {
+	Metrics interface{} `json:"metrics,omitempty"`
 }
 
 type VoteBreakdown struct {
