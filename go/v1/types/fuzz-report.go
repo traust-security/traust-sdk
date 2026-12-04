@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
 
 package types
 
@@ -26,6 +26,7 @@ type Coverage struct {
 
 type Crasher struct {
 	Analysis         *CrasherAnalysis   `json:"analysis,omitempty"`
+	ChallengedVector *ChallengedVector  `json:"challenged_vector,omitempty"`
 	Cvss             *ReportFindingCvss `json:"cvss,omitempty"`
 	Cwes             []string           `json:"cwes"`
 	FindingId        *string            `json:"finding_id,omitempty"`
@@ -34,7 +35,7 @@ type Crasher struct {
 	Location         *ReportLocation    `json:"location,omitempty"`
 	Reproducer       Reproducer         `json:"reproducer"`
 	Sanitizer        interface{}        `json:"sanitizer"`
-	SeverityProposal enums.Severity     `json:"severity_proposal"`
+	SeverityProposal *enums.Severity    `json:"severity_proposal,omitempty"`
 	Signature        Signature          `json:"signature"`
 	Title            string             `json:"title"`
 }

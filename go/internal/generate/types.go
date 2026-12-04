@@ -28,7 +28,26 @@ func newTypeRegistry() *typeRegistry {
 	}
 }
 
+// publishedDefNames keeps a $defs struct on the exported name it was first
+// generated under. Names are otherwise claimed in sorted schema-filename order,
+// so a schema added later that sorts first (backport-report.schema.json) would
+// take a name an existing struct already had (remediation's Check), rename that
+// struct, and break every consumer of the old name. A pinned name is claimed
+// before allocation; the newcomer gets its schema-prefixed name.
+var publishedDefNames = map[string]string{
+	"remediation.schema.json#check": "Check",
+}
+
 func (r *typeRegistry) build(schemas map[string]*SchemaFile) {
+	for _, filename := range sortedSchemaFilenames(schemas) {
+		for defKey, node := range schemas[filename].Defs {
+			fk := filename + "#" + defKey
+			if name, ok := publishedDefNames[fk]; ok && shouldGenerateDefStruct(node) {
+				r.defNames[fk] = name
+				r.owner[name] = filename
+			}
+		}
+	}
 	for _, filename := range sortedSchemaFilenames(schemas) {
 		sf := schemas[filename]
 		topLevel := schemaStructName(filename)

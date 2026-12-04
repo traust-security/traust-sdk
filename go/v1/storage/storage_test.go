@@ -519,3 +519,43 @@ func TestErrorStringDoesNotExposeProviderCause(t *testing.T) {
 		t.Fatal("wrapped cause is unavailable")
 	}
 }
+
+// A not_affected verdict is a real issue judged inapplicable: the triage
+// projection keeps it as its own verdict, never refusing the row or folding it
+// into false_positive.
+func TestSaveTriageKeepsANotAffectedVerdict(t *testing.T) {
+	client := openTestStorage(t)
+	assertNotAffectedTriageSaved(t, client, sqlDB(client))
+}
+
+func TestPostgresSaveTriageKeepsANotAffectedVerdict(t *testing.T) {
+	client, db := openPostgresStorage(t)
+	assertNotAffectedTriageSaved(t, client, db)
+}
+
+func assertNotAffectedTriageSaved(t *testing.T, client *Client, db *sql.DB) {
+	t.Helper()
+	payload := replaceJSONField(t, sampleArtifacts(t)["triage"], func(document map[string]any) {
+		finding := document["findings"].([]any)[0].(map[string]any)
+		finding["verdict"] = "not_affected"
+		finding["severity"] = nil
+		finding["rationale"] = "The advisory's code is real but this build never runs it."
+		finding["vote_breakdown"] = map[string]any{
+			"cannot_verify": 0, "false_positive": 0, "hardening": 0, "not_affected": 1, "true_positive": 0,
+		}
+		summary := document["summary"].(map[string]any)
+		summary["true_positives"] = 0
+		summary["not_affected"] = 1
+		summary["by_severity"] = map[string]any{"critical": 0, "high": 0, "low": 0, "medium": 0}
+	})
+	triage := mustParseArtifact(t, payload, types.ParseTriageArtifact)
+	if _, err := client.SaveTriage(context.Background(), SaveTriageInput{
+		Binding: runBinding("local", nil), Artifact: triage,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	var verdict string
+	if err := db.QueryRow("SELECT verdict FROM triage_verdict").Scan(&verdict); err != nil || verdict != "not_affected" {
+		t.Fatalf("verdict = %q, %v", verdict, err)
+	}
+}

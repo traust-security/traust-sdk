@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
 
 package enums
 
@@ -9,6 +9,7 @@ const (
 	PackRequiredConfigHome             PackRequiredConfig = "home"
 	PackRequiredConfigDatabase         PackRequiredConfig = "database"
 	PackRequiredConfigArtifacts        PackRequiredConfig = "artifacts"
+	PackRequiredConfigRetention        PackRequiredConfig = "retention"
 	PackRequiredConfigProcess          PackRequiredConfig = "process"
 	PackRequiredConfigHttp             PackRequiredConfig = "http"
 	PackRequiredConfigLogging          PackRequiredConfig = "logging"
@@ -28,6 +29,7 @@ const (
 	PackRequiredConfigExecution        PackRequiredConfig = "execution"
 	PackRequiredConfigLocations        PackRequiredConfig = "locations"
 	PackRequiredConfigOverrides        PackRequiredConfig = "overrides"
+	PackRequiredConfigImpact           PackRequiredConfig = "impact"
 	PackRequiredConfigModelRegistry    PackRequiredConfig = "model-registry"
 )
 
@@ -37,6 +39,7 @@ func PackRequiredConfigValues() []PackRequiredConfig {
 		PackRequiredConfigHome,
 		PackRequiredConfigDatabase,
 		PackRequiredConfigArtifacts,
+		PackRequiredConfigRetention,
 		PackRequiredConfigProcess,
 		PackRequiredConfigHttp,
 		PackRequiredConfigLogging,
@@ -56,6 +59,7 @@ func PackRequiredConfigValues() []PackRequiredConfig {
 		PackRequiredConfigExecution,
 		PackRequiredConfigLocations,
 		PackRequiredConfigOverrides,
+		PackRequiredConfigImpact,
 		PackRequiredConfigModelRegistry,
 	}
 }

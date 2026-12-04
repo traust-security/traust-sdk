@@ -39,6 +39,26 @@ func (c *Client) AdvisoriesFor(ctx context.Context, findingId openapi_types.UUID
 	return *found, nil
 }
 
+// AdvisoryImpact is GET /v1/advisories/{identifier}/impact: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) AdvisoryImpact(ctx context.Context, identifier string) (*ImpactAnswer, error) {
+	raw, err := c.ClientInterface.AdvisoryImpact(ctx, identifier)
+	if err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
+	}
+	return found, nil
+}
+
 // Affected is GET /v1/advisories/{advisoryId}/affected: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) Affected(ctx context.Context, advisoryId openapi_types.UUID) ([]AffectedDependency, error) {
 	raw, err := c.ClientInterface.Affected(ctx, advisoryId)
@@ -78,6 +98,26 @@ func (c *Client) Approve(ctx context.Context, orderId openapi_types.UUID) (*RunO
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("Approve(%s): %w", orderId, err)
+	}
+	return found, nil
+}
+
+// AttachBranch is POST /v1/repositories/{repositoryId}/branches: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) AttachBranch(ctx context.Context, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody) (*RepositoryRef, error) {
+	raw, err := c.ClientInterface.AttachBranch(ctx, repositoryId, body)
+	if err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
+	}
+	response, err := ParseAttachBranchResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("AttachBranch(%s): %w", repositoryId, err)
 	}
 	return found, nil
 }
@@ -162,26 +202,6 @@ func (c *Client) CorrectRepositoryUrl(ctx context.Context, repositoryId openapi_
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("CorrectRepositoryUrl(%s): %w", repositoryId, err)
-	}
-	return found, nil
-}
-
-// CountFindingsIn is GET /v1/findings/count: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) CountFindingsIn(ctx context.Context, params *CountFindingsInParams) (*FindingCount, error) {
-	raw, err := c.ClientInterface.CountFindingsIn(ctx, params)
-	if err != nil {
-		return nil, fmt.Errorf("CountFindingsIn: %w", err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("CountFindingsIn: %w", err)
-	}
-	response, err := ParseCountFindingsInResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("CountFindingsIn: %w", err)
-	}
-	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil {
-		return nil, fmt.Errorf("CountFindingsIn: %w", err)
 	}
 	return found, nil
 }
@@ -336,6 +356,26 @@ func (c *Client) FeedStatuses(ctx context.Context) ([]FeedStatus, error) {
 		return nil, nil
 	}
 	return *found, nil
+}
+
+// FillAdvisoryImpact is POST /v1/advisories/{identifier}/impact/fill: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) FillAdvisoryImpact(ctx context.Context, identifier string) (*RunBatch, error) {
+	raw, err := c.ClientInterface.FillAdvisoryImpact(ctx, identifier)
+	if err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseFillAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
+	}
+	return found, nil
 }
 
 // FindAdvisory is GET /v1/advisories: the decoded body, or a *ProblemError when core refuses.
@@ -581,46 +621,6 @@ func (c *Client) GetFindingByFingerprint(ctx context.Context, repositoryId opena
 	return found, nil
 }
 
-// GetInsight is GET /v1/insights/{name}: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) GetInsight(ctx context.Context, name ViewName, params *GetInsightParams) (*ViewModel, error) {
-	raw, err := c.ClientInterface.GetInsight(ctx, name, params)
-	if err != nil {
-		return nil, fmt.Errorf("GetInsight(%s): %w", name, err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("GetInsight(%s): %w", name, err)
-	}
-	response, err := ParseGetInsightResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("GetInsight(%s): %w", name, err)
-	}
-	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil {
-		return nil, fmt.Errorf("GetInsight(%s): %w", name, err)
-	}
-	return found, nil
-}
-
-// GetInsightReport is GET /v1/insights/{name}/report: the exact stored bytes, or a *ProblemError.
-func (c *Client) GetInsightReport(ctx context.Context, name ViewName, params *GetInsightReportParams) ([]byte, error) {
-	raw, err := c.ClientInterface.GetInsightReport(ctx, name, params)
-	if err != nil {
-		return nil, fmt.Errorf("GetInsightReport(%s): %w", name, err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("GetInsightReport(%s): %w", name, err)
-	}
-	response, err := ParseGetInsightReportResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("GetInsightReport(%s): %w", name, err)
-	}
-	// the stored bytes come only with 200: another success (204) is no file, never empty bytes
-	if response.StatusCode() != http.StatusOK {
-		return nil, fmt.Errorf("GetInsightReport(%s): traust-core: HTTP %d, want 200 with the file", name, response.StatusCode())
-	}
-	return response.Body, nil
-}
-
 // GetLatestRecordedAssessment is GET /v1/repositories/{repositoryId}/assessments/latest: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) GetLatestRecordedAssessment(ctx context.Context, repositoryId openapi_types.UUID, params *GetLatestRecordedAssessmentParams) (*Assessment, error) {
 	raw, err := c.ClientInterface.GetLatestRecordedAssessment(ctx, repositoryId, params)
@@ -761,6 +761,46 @@ func (c *Client) GetRemediation(ctx context.Context, workItemId openapi_types.UU
 	return found, nil
 }
 
+// GetReport is GET /v1/reports/{orderId}: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) GetReport(ctx context.Context, orderId openapi_types.UUID) (*Report, error) {
+	raw, err := c.ClientInterface.GetReport(ctx, orderId)
+	if err != nil {
+		return nil, fmt.Errorf("GetReport(%s): %w", orderId, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("GetReport(%s): %w", orderId, err)
+	}
+	response, err := ParseGetReportResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("GetReport(%s): %w", orderId, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("GetReport(%s): %w", orderId, err)
+	}
+	return found, nil
+}
+
+// GetReportFile is GET /v1/reports/{orderId}/file: the exact stored bytes, or a *ProblemError.
+func (c *Client) GetReportFile(ctx context.Context, orderId openapi_types.UUID) ([]byte, error) {
+	raw, err := c.ClientInterface.GetReportFile(ctx, orderId)
+	if err != nil {
+		return nil, fmt.Errorf("GetReportFile(%s): %w", orderId, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("GetReportFile(%s): %w", orderId, err)
+	}
+	response, err := ParseGetReportFileResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("GetReportFile(%s): %w", orderId, err)
+	}
+	// the stored bytes come only with 200: another success (204) is no file, never empty bytes
+	if response.StatusCode() != http.StatusOK {
+		return nil, fmt.Errorf("GetReportFile(%s): traust-core: HTTP %d, want 200 with the file", orderId, response.StatusCode())
+	}
+	return response.Body, nil
+}
+
 // GetRepository is GET /v1/repositories/{repositoryId}: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) GetRepository(ctx context.Context, repositoryId openapi_types.UUID) (*Repository, error) {
 	raw, err := c.ClientInterface.GetRepository(ctx, repositoryId)
@@ -878,7 +918,7 @@ func (c *Client) ListAssessmentsAll(ctx context.Context, params *ListAssessments
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListDecisions is GET /v1/findings/{findingId}/decisions: the decoded body, or a *ProblemError when core refuses.
@@ -938,7 +978,7 @@ func (c *Client) ListEventsAll(ctx context.Context, layerId openapi_types.UUID, 
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListFindings is GET /v1/repositories/{repositoryId}/findings: the decoded body, or a *ProblemError when core refuses.
@@ -975,7 +1015,7 @@ func (c *Client) ListFindingsAll(ctx context.Context, repositoryId openapi_types
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListFindingsIn is GET /v1/findings: the decoded body, or a *ProblemError when core refuses.
@@ -1012,7 +1052,7 @@ func (c *Client) ListFindingsInAll(ctx context.Context, params *ListFindingsInPa
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListImpacts is GET /v1/impacts: the decoded body, or a *ProblemError when core refuses.
@@ -1049,7 +1089,7 @@ func (c *Client) ListImpactsAll(ctx context.Context, params *ListImpactsParams) 
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListLayers is GET /v1/repositories/{repositoryId}/ledger/layers: the decoded body, or a *ProblemError when core refuses.
@@ -1132,7 +1172,7 @@ func (c *Client) ListOrdersAll(ctx context.Context, params *ListOrdersParams) it
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListOwnedRepositories is GET /v1/teams/{teamId}/repositories: the decoded body, or a *ProblemError when core refuses.
@@ -1238,7 +1278,7 @@ func (c *Client) ListProductsAll(ctx context.Context, params *ListProductsParams
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListProductsOf is GET /v1/repositories/{repositoryId}/products: the decoded body, or a *ProblemError when core refuses.
@@ -1344,7 +1384,7 @@ func (c *Client) ListRemediationsAll(ctx context.Context, params *ListRemediatio
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListRepositories is GET /v1/repositories: the decoded body, or a *ProblemError when core refuses.
@@ -1381,7 +1421,7 @@ func (c *Client) ListRepositoriesAll(ctx context.Context, params *ListRepositori
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListRepositoryAssessments is GET /v1/repositories/{repositoryId}/assessments: the decoded body, or a *ProblemError when core refuses.
@@ -1464,7 +1504,7 @@ func (c *Client) ListValidationAttemptsAll(ctx context.Context, params *ListVali
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListVerifications is GET /v1/repositories/{repositoryId}/verifications: the decoded body, or a *ProblemError when core refuses.
@@ -1501,7 +1541,7 @@ func (c *Client) ListVerificationsAll(ctx context.Context, repositoryId openapi_
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // ListWorkItems is GET /v1/repositories/{repositoryId}/work-items: the decoded body, or a *ProblemError when core refuses.
@@ -1538,7 +1578,27 @@ func (c *Client) ListWorkItemsAll(ctx context.Context, repositoryId openapi_type
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
+}
+
+// MarkDefaultBranch is POST /v1/repositories/{repositoryId}/refs/default: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) MarkDefaultBranch(ctx context.Context, repositoryId openapi_types.UUID, body MarkDefaultBranchJSONRequestBody) (*RepositoryRef, error) {
+	raw, err := c.ClientInterface.MarkDefaultBranch(ctx, repositoryId, body)
+	if err != nil {
+		return nil, fmt.Errorf("MarkDefaultBranch(%s): %w", repositoryId, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("MarkDefaultBranch(%s): %w", repositoryId, err)
+	}
+	response, err := ParseMarkDefaultBranchResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("MarkDefaultBranch(%s): %w", repositoryId, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("MarkDefaultBranch(%s): %w", repositoryId, err)
+	}
+	return found, nil
 }
 
 // Onboard is POST /v1/onboarding: the decoded body, or a *ProblemError when core refuses.
@@ -1707,6 +1767,26 @@ func (c *Client) PrepareVerification(ctx context.Context, workItemId openapi_typ
 	return found, nil
 }
 
+// QueryDashboard is POST /v1/dashboards:query: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) QueryDashboard(ctx context.Context, body QueryDashboardJSONRequestBody) (*DashboardResults, error) {
+	raw, err := c.ClientInterface.QueryDashboard(ctx, body)
+	if err != nil {
+		return nil, fmt.Errorf("QueryDashboard: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("QueryDashboard: %w", err)
+	}
+	response, err := ParseQueryDashboardResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("QueryDashboard: %w", err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("QueryDashboard: %w", err)
+	}
+	return found, nil
+}
+
 // QueryOrders is POST /v1/orders/query: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) QueryOrders(ctx context.Context, body QueryOrdersJSONRequestBody) (*OrderQueryPage, error) {
 	raw, err := c.ClientInterface.QueryOrders(ctx, body)
@@ -1725,6 +1805,20 @@ func (c *Client) QueryOrders(ctx context.Context, body QueryOrdersJSONRequestBod
 		return nil, fmt.Errorf("QueryOrders: %w", err)
 	}
 	return found, nil
+}
+
+// QueryOrdersAll iterates every item of QueryOrders, following the cursor page by page; it stops at
+// the first error.
+func (c *Client) QueryOrdersAll(ctx context.Context, body QueryOrdersJSONRequestBody) iter.Seq2[OrderQueryItem, error] {
+	page := body
+	return pages(func(cursor *string) ([]OrderQueryItem, *string, error) {
+		page.Cursor = cursor
+		found, err := c.QueryOrders(ctx, page)
+		if err != nil {
+			return nil, nil, err
+		}
+		return found.Items, found.Next, nil
+	}, page.Cursor)
 }
 
 // ReadFeed is GET /v1/feed: the decoded body, or a *ProblemError when core refuses.
@@ -1761,7 +1855,27 @@ func (c *Client) ReadFeedAll(ctx context.Context, params *ReadFeedParams) iter.S
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.After)
+}
+
+// Readyz is GET /v1/readyz: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) Readyz(ctx context.Context) (*interface{}, error) {
+	raw, err := c.ClientInterface.Readyz(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	response, err := ParseReadyzResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	return found, nil
 }
 
 // RecordAssessment is POST /v1/assessment-records: the decoded body, or a *ProblemError when core refuses.
@@ -1780,6 +1894,26 @@ func (c *Client) RecordAssessment(ctx context.Context, body RecordAssessmentJSON
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("RecordAssessment: %w", err)
+	}
+	return found, nil
+}
+
+// RecordOccurrenceClaims is POST /v1/occurrence-claims: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) RecordOccurrenceClaims(ctx context.Context, body RecordOccurrenceClaimsJSONRequestBody) (*OccurrenceClaimReport, error) {
+	raw, err := c.ClientInterface.RecordOccurrenceClaims(ctx, body)
+	if err != nil {
+		return nil, fmt.Errorf("RecordOccurrenceClaims: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("RecordOccurrenceClaims: %w", err)
+	}
+	response, err := ParseRecordOccurrenceClaimsResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("RecordOccurrenceClaims: %w", err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("RecordOccurrenceClaims: %w", err)
 	}
 	return found, nil
 }
@@ -1924,6 +2058,53 @@ func (c *Client) RegisterRef(ctx context.Context, repositoryId openapi_types.UUI
 	return found, nil
 }
 
+// RequestReport is POST /v1/reports: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) RequestReport(ctx context.Context, body RequestReportJSONRequestBody) (*Report, error) {
+	raw, err := c.ClientInterface.RequestReport(ctx, body)
+	if err != nil {
+		return nil, fmt.Errorf("RequestReport: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("RequestReport: %w", err)
+	}
+	response, err := ParseRequestReportResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("RequestReport: %w", err)
+	}
+	payload := response.JSON200
+	if payload == nil {
+		payload = response.JSON202
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, payload)
+	if err != nil {
+		return nil, fmt.Errorf("RequestReport: %w", err)
+	}
+	return found, nil
+}
+
+// ResolveRepositories is POST /v1/repositories:resolve: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) ResolveRepositories(ctx context.Context, body ResolveRepositoriesJSONRequestBody) ([]RepositoryResolution, error) {
+	raw, err := c.ClientInterface.ResolveRepositories(ctx, body)
+	if err != nil {
+		return nil, fmt.Errorf("ResolveRepositories: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("ResolveRepositories: %w", err)
+	}
+	response, err := ParseResolveRepositoriesResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("ResolveRepositories: %w", err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("ResolveRepositories: %w", err)
+	}
+	if found == nil {
+		return nil, nil
+	}
+	return *found, nil
+}
+
 // ResolveRole is GET /v1/registry/resolve: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) ResolveRole(ctx context.Context, params *ResolveRoleParams) (*RoleRouting, error) {
 	raw, err := c.ClientInterface.ResolveRole(ctx, params)
@@ -1998,7 +2179,7 @@ func (c *Client) ReviewQueueAll(ctx context.Context, params *ReviewQueueParams) 
 			return nil, nil, err
 		}
 		return found.Items, found.Next, nil
-	})
+	}, page.Cursor)
 }
 
 // SetOwners is PUT /v1/repositories/{repositoryId}/owners: the decoded body, or a *ProblemError when core refuses.
@@ -2100,29 +2281,6 @@ func (c *Client) SummarizeFindings(ctx context.Context, repositoryId openapi_typ
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("SummarizeFindings(%s): %w", repositoryId, err)
-	}
-	if found == nil {
-		return nil, nil
-	}
-	return *found, nil
-}
-
-// SummarizeFindingsIn is GET /v1/findings/summaries: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) SummarizeFindingsIn(ctx context.Context, params *SummarizeFindingsInParams) ([]FindingRollup, error) {
-	raw, err := c.ClientInterface.SummarizeFindingsIn(ctx, params)
-	if err != nil {
-		return nil, fmt.Errorf("SummarizeFindingsIn: %w", err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("SummarizeFindingsIn: %w", err)
-	}
-	response, err := ParseSummarizeFindingsInResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("SummarizeFindingsIn: %w", err)
-	}
-	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil {
-		return nil, fmt.Errorf("SummarizeFindingsIn: %w", err)
 	}
 	if found == nil {
 		return nil, nil

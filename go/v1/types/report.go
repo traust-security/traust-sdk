@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
 
 package types
 
@@ -16,6 +16,7 @@ type Report struct {
 	Footer                *string                       `json:"footer,omitempty"`
 	Metadata              ReportMetadata                `json:"metadata"`
 	NegativeResults       []NegativeResult              `json:"negative_results,omitempty"`
+	NotAffected           []NotAffectedEntry            `json:"not_affected,omitempty"`
 	PeachIsolationReview  *PeachIsolationReview         `json:"peach_isolation_review,omitempty"`
 	RemediationRoadmap    []RoadmapItem                 `json:"remediation_roadmap"`
 	ReviewSurfaceCoverage map[string]ReviewSurfaceEntry `json:"review_surface_coverage,omitempty"`
@@ -30,6 +31,28 @@ type AsvsChapter struct {
 	HighestSeverity      *enums.Severity `json:"highest_severity,omitempty"`
 	RequirementsAssessed *int            `json:"requirements_assessed,omitempty"`
 	Violations           *int            `json:"violations,omitempty"`
+}
+
+type ComponentTarget struct {
+	Commit       string                      `json:"commit"`
+	ModulePath   string                      `json:"module_path"`
+	Purl         string                      `json:"purl"`
+	ReleaseRef   *string                     `json:"release_ref,omitempty"`
+	Repository   string                      `json:"repository"`
+	Verification ComponentTargetVerification `json:"verification"`
+}
+
+type ComponentTargetVerification struct {
+	ManifestPaths []string                               `json:"manifest_paths"`
+	Provenance    *ComponentTargetVerificationProvenance `json:"provenance,omitempty"`
+	Strategy      enums.ComponentTargetStrategy          `json:"strategy"`
+}
+
+type ComponentTargetVerificationProvenance struct {
+	Digest          string  `json:"digest"`
+	ManifestVersion *string `json:"manifest_version,omitempty"`
+	Ref             string  `json:"ref"`
+	Source          string  `json:"source"`
 }
 
 type DependencyAudit struct {
@@ -109,6 +132,12 @@ type NegativeResult struct {
 	Result string  `json:"result"`
 }
 
+type NotAffectedEntry struct {
+	Dependency ReportFindingDependency `json:"dependency"`
+	Rationale  string                  `json:"rationale"`
+	Reference  *string                 `json:"reference,omitempty"`
+}
+
 type PeachIsolationReview struct {
 	Applicable bool                                 `json:"applicable"`
 	Interfaces []PeachIsolationReviewInterfacesItem `json:"interfaces,omitempty"`
@@ -180,8 +209,8 @@ type ReportFinding struct {
 }
 
 type ReportFindingCvss struct {
-	Score  float64 `json:"score"`
-	Vector string  `json:"vector"`
+	Score  *float64 `json:"score,omitempty"`
+	Vector string   `json:"vector"`
 }
 
 type ReportFindingDependency struct {
@@ -217,6 +246,7 @@ type ReportMetadata struct {
 	RefKind      *enums.RefKind              `json:"ref_kind,omitempty"`
 	Repository   *string                     `json:"repository,omitempty"`
 	Scope        string                      `json:"scope"`
+	Target       *ComponentTarget            `json:"target,omitempty"`
 	Tools        []string                    `json:"tools,omitempty"`
 }
 

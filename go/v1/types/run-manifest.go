@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
 
 package types
 
@@ -7,13 +7,15 @@ import (
 )
 
 type RunManifest struct {
-	Approval *RunManifestApproval    `json:"approval,omitempty"`
-	Artifact interface{}             `json:"artifact"`
-	Budget   *RunManifestBudget      `json:"budget,omitempty"`
-	Config   []RunManifestConfigItem `json:"config,omitempty"`
-	Degraded map[string]int          `json:"degraded,omitempty"`
-	Progress *RunManifestProgress    `json:"progress,omitempty"`
-	Sessions []Session               `json:"sessions,omitempty"`
+	Approval        *RunManifestApproval    `json:"approval,omitempty"`
+	Artifact        interface{}             `json:"artifact"`
+	Budget          *RunManifestBudget      `json:"budget,omitempty"`
+	ComponentTarget *ComponentTarget        `json:"component_target,omitempty"`
+	Config          []RunManifestConfigItem `json:"config,omitempty"`
+	Degraded        map[string]int          `json:"degraded,omitempty"`
+	Outputs         []string                `json:"outputs,omitempty"`
+	Progress        *RunManifestProgress    `json:"progress,omitempty"`
+	Sessions        []Session               `json:"sessions,omitempty"`
 }
 
 type RunManifestApproval struct {
@@ -45,6 +47,7 @@ type RunManifestProgress struct {
 type Session struct {
 	ExecutorSession interface{}         `json:"executor_session"`
 	Inputs          []SessionInputsItem `json:"inputs"`
+	LeaseGeneration *int                `json:"lease_generation,omitempty"`
 	Mode            string              `json:"mode"`
 	Models          map[string]string   `json:"models"`
 	Output          SessionOutput       `json:"output"`

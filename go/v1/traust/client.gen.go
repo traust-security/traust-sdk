@@ -104,6 +104,29 @@ const (
 	Secret CredentialSource = "secret"
 )
 
+// Defines values for CvssChallengeStatus.
+const (
+	CvssChallengeStatusApplied         CvssChallengeStatus = "applied"
+	CvssChallengeStatusAwaitingSignoff CvssChallengeStatus = "awaiting_signoff"
+)
+
+// Defines values for CvssSource.
+const (
+	CvssSourceAdp     CvssSource = "adp"
+	CvssSourceCna     CvssSource = "cna"
+	CvssSourceGhsa    CvssSource = "ghsa"
+	CvssSourceNist    CvssSource = "nist"
+	CvssSourceRedHat  CvssSource = "red-hat"
+	CvssSourceScanner CvssSource = "scanner"
+)
+
+// Defines values for CvssStatementVersion.
+const (
+	CvssStatementVersionN30 CvssStatementVersion = "3.0"
+	CvssStatementVersionN31 CvssStatementVersion = "3.1"
+	CvssStatementVersionN40 CvssStatementVersion = "4.0"
+)
+
 // Defines values for DecisionReason.
 const (
 	DecisionReasonAbandoned                  DecisionReason = "abandoned"
@@ -148,6 +171,24 @@ const (
 	None        DependencyEvidenceLevel = "none"
 	Symbol      DependencyEvidenceLevel = "symbol"
 	SymbolUsage DependencyEvidenceLevel = "symbol-usage"
+)
+
+// Defines values for Dimension.
+const (
+	DimensionAgeBucket     Dimension = "age_bucket"
+	DimensionCategory      Dimension = "category"
+	DimensionChangedWeek   Dimension = "changed_week"
+	DimensionDecided       Dimension = "decided"
+	DimensionFirstSeenWeek Dimension = "first_seen_week"
+	DimensionProduct       Dimension = "product"
+	DimensionReason        Dimension = "reason"
+	DimensionRepository    Dimension = "repository"
+	DimensionSeverity      Dimension = "severity"
+	DimensionSlaStatus     Dimension = "sla_status"
+	DimensionState         Dimension = "state"
+	DimensionStatus        Dimension = "status"
+	DimensionTeam          Dimension = "team"
+	DimensionValidity      Dimension = "validity"
 )
 
 // Defines values for DispositionAssurance.
@@ -367,6 +408,21 @@ const (
 	SymbolsUsed     ImpactEvidenceSymbolUsageScan = "symbols_used"
 )
 
+// Defines values for ImpactState.
+const (
+	ImpactStateAffected           ImpactState = "affected"
+	ImpactStateCoverageUnknown    ImpactState = "coverage_unknown"
+	ImpactStateLikelyAffected     ImpactState = "likely_affected"
+	ImpactStateNoSbom             ImpactState = "no_sbom"
+	ImpactStateNotImported        ImpactState = "not_imported"
+	ImpactStateNotInEcosystem     ImpactState = "not_in_ecosystem"
+	ImpactStateNotObserved        ImpactState = "not_observed"
+	ImpactStateStale              ImpactState = "stale"
+	ImpactStateUndetermined       ImpactState = "undetermined"
+	ImpactStateUnresolvedManifest ImpactState = "unresolved_manifest"
+	ImpactStateVersionNotInRange  ImpactState = "version_not_in_range"
+)
+
 // Defines values for ImpactTier.
 const (
 	BinaryScan     ImpactTier = "binary_scan"
@@ -387,6 +443,28 @@ const (
 	Missing  LivenessStatus = "missing"
 	Moved    LivenessStatus = "moved"
 	Unknown  LivenessStatus = "unknown"
+)
+
+// Defines values for Measure.
+const (
+	MeasureCvssSum        Measure = "cvss_sum"
+	MeasureFindings       Measure = "findings"
+	MeasureMedianOpenDays Measure = "median_open_days"
+	MeasureOldestOpenAge  Measure = "oldest_open_age"
+	MeasureRepositories   Measure = "repositories"
+	MeasureReviewItems    Measure = "review_items"
+	MeasureWorkItems      Measure = "work_items"
+)
+
+// Defines values for OccurrenceClaimOutcome.
+const (
+	AlreadyCarried  OccurrenceClaimOutcome = "already_carried"
+	AlreadyRecorded OccurrenceClaimOutcome = "already_recorded"
+	Conflicting     OccurrenceClaimOutcome = "conflicting"
+	Invalid         OccurrenceClaimOutcome = "invalid"
+	Recorded        OccurrenceClaimOutcome = "recorded"
+	UnknownFinding  OccurrenceClaimOutcome = "unknown_finding"
+	Unreported      OccurrenceClaimOutcome = "unreported"
 )
 
 // Defines values for OrderSortBy.
@@ -463,7 +541,16 @@ const (
 const (
 	ReportFormatCsv      ReportFormat = "csv"
 	ReportFormatHtml     ReportFormat = "html"
+	ReportFormatJson     ReportFormat = "json"
 	ReportFormatMarkdown ReportFormat = "markdown"
+)
+
+// Defines values for ReportStatus.
+const (
+	ReportStatusBuilding ReportStatus = "building"
+	ReportStatusFailed   ReportStatus = "failed"
+	ReportStatusQueued   ReportStatus = "queued"
+	ReportStatusReady    ReportStatus = "ready"
 )
 
 // Defines values for RepositoryDisposition.
@@ -549,6 +636,7 @@ const (
 	RunOrderReasonSessionOutputInvalid RunOrderReason = "session-output-invalid"
 	RunOrderReasonSnapshotUnavailable  RunOrderReason = "snapshot_unavailable"
 	RunOrderReasonSourceUnavailable    RunOrderReason = "source_unavailable"
+	RunOrderReasonUnresolvedTarget     RunOrderReason = "unresolved-target"
 	RunOrderReasonUpstreamStale        RunOrderReason = "upstream-stale"
 	RunOrderReasonWriteRejected        RunOrderReason = "write-rejected"
 )
@@ -576,6 +664,13 @@ const (
 	ScannerSeverityUnrated       ScannerSeverity = "unrated"
 )
 
+// Defines values for SelectedCvssVersion.
+const (
+	SelectedCvssVersionN30 SelectedCvssVersion = "3.0"
+	SelectedCvssVersionN31 SelectedCvssVersion = "3.1"
+	SelectedCvssVersionN40 SelectedCvssVersion = "4.0"
+)
+
 // Defines values for Severity.
 const (
 	SeverityCritical      Severity = "critical"
@@ -585,11 +680,22 @@ const (
 	SeverityMedium        Severity = "medium"
 )
 
+// Defines values for SeverityBasis.
+const (
+	Authority     SeverityBasis = "authority"
+	Computed      SeverityBasis = "computed"
+	CorrectedBase SeverityBasis = "corrected_base"
+	Environmental SeverityBasis = "environmental"
+	Judgement     SeverityBasis = "judgement"
+	Scanner       SeverityBasis = "scanner"
+	Unrated       SeverityBasis = "unrated"
+)
+
 // Defines values for Signing.
 const (
-	Failed       Signing = "failed"
-	Signed       Signing = "signed"
-	Unconfigured Signing = "unconfigured"
+	SigningFailed       Signing = "failed"
+	SigningSigned       Signing = "signed"
+	SigningUnconfigured Signing = "unconfigured"
 )
 
 // Defines values for SortDirection.
@@ -620,6 +726,14 @@ const (
 	SourceTypeValidationReport   SourceType = "validation_report"
 	SourceTypeVerificationReport SourceType = "verification_report"
 	SourceTypeVulnScanReport     SourceType = "vuln_scan_report"
+)
+
+// Defines values for Subject.
+const (
+	SubjectFindings     Subject = "findings"
+	SubjectRepositories Subject = "repositories"
+	SubjectReviewItems  Subject = "review_items"
+	SubjectWorkItems    Subject = "work_items"
 )
 
 // Defines values for SymbolConfidence.
@@ -827,6 +941,7 @@ type Assessment struct {
 	RepositoryRefId      openapi_types.UUID  `json:"repository_ref_id"`
 	RunOrderId           *openapi_types.UUID `json:"run_order_id"`
 	Status               string              `json:"status"`
+	TargetPurl           *string             `json:"target_purl"`
 }
 
 // AssessmentKind1 defines model for .
@@ -848,6 +963,7 @@ type AssessmentKind string
 // AssessmentRecordRequest defines model for AssessmentRecordRequest.
 type AssessmentRecordRequest struct {
 	AssessorVersion string             `json:"assessor_version"`
+	LeaseGeneration int                `json:"lease_generation"`
 	Payload         string             `json:"payload"`
 	Provenance      Provenance         `json:"provenance"`
 	RepositoryRefId openapi_types.UUID `json:"repository_ref_id"`
@@ -861,6 +977,11 @@ type AssessmentRecordResult struct {
 
 	// Intake Each candidate's finding by its report label, and the findings this intake created.
 	Intake IntakeResult `json:"intake"`
+}
+
+// BranchAttachment defines model for BranchAttachment.
+type BranchAttachment struct {
+	Branch string `json:"branch"`
 }
 
 // Checkpoint A layer after restamping its root; `warning` is what the caller must surface.
@@ -900,7 +1021,8 @@ type ComparisonStatus string
 
 // CompleteRequest defines model for CompleteRequest.
 type CompleteRequest struct {
-	Result JobResult `json:"result"`
+	LeaseGeneration int       `json:"lease_generation"`
+	Result          JobResult `json:"result"`
 }
 
 // ComplianceFramework defines model for ComplianceFramework.
@@ -922,10 +1044,8 @@ type ConnectionConfig struct {
 	// Credential A connection's credential reference: the environment (`env`), or the Kubernetes Secret
 	// named `name` and the credential's `key` within it (`secret`).
 	Credential CredentialConfig `json:"credential"`
-
-	// Harness The harness a gateway connection fronts its wire with.
-	Harness   *Harness `json:"harness,omitempty"`
-	Supported *bool    `json:"supported,omitempty"`
+	Harness    *Harness         `json:"harness"`
+	Supported  *bool            `json:"supported,omitempty"`
 
 	// Type The wire a provider speaks and the credential format it takes. The type names the wire,
 	// not the model family: a gateway serving both wires appears as two providers.
@@ -951,12 +1071,93 @@ type CredentialConfig struct {
 // Secret referenced onto its Job.
 type CredentialSource string
 
+// CvssChallenge An admitted challenged vector as consumers render it (contracts `cvss_challenge`): the
+// calculator's score and band, whether it applies or awaits a countersign (D17), and what a
+// re-application dropped (D18).
+type CvssChallenge struct {
+	// Basis Which source won a finding's severity label: the CVSS band the vector computes, the
+	// scanner's word for an unscored finding, a judgement's re-rating, or nothing.
+	Basis      SeverityBasis        `json:"basis"`
+	DecisionId *openapi_types.UUID  `json:"decision_id"`
+	Dropped    *[]map[string]string `json:"dropped,omitempty"`
+	Score      *string              `json:"score"`
+	Severity   Severity             `json:"severity"`
+	Status     CvssChallengeStatus  `json:"status"`
+	Vector     string               `json:"vector"`
+}
+
+// CvssChallengeStatus defines model for CvssChallenge.Status.
+type CvssChallengeStatus string
+
+// CvssSource Who stated a score, in ranking order.
+type CvssSource string
+
+// CvssStatement One source's statement as a view shows it: its score with FIRST's band beside it.
+type CvssStatement struct {
+	AcquiredAt *time.Time `json:"acquired_at"`
+	Band       *Severity  `json:"band"`
+	Document   string     `json:"document"`
+	Score      *string    `json:"score"`
+	ScoredBy   *string    `json:"scored_by"`
+
+	// Source Who stated a score, in ranking order.
+	Source  CvssSource           `json:"source"`
+	Vector  string               `json:"vector"`
+	Version CvssStatementVersion `json:"version"`
+}
+
+// CvssStatementVersion defines model for CvssStatement.Version.
+type CvssStatementVersion string
+
+// DashboardOrder defines model for DashboardOrder.
+type DashboardOrder struct {
+	By   DashboardOrder_By `json:"by"`
+	Desc *bool             `json:"desc,omitempty"`
+}
+
+// DashboardOrder_By defines model for DashboardOrder.By.
+type DashboardOrder_By struct {
+	union json.RawMessage
+}
+
+// DashboardQuery One metrics query: a subject, the repository filter that trims the answer
+// to a caller's access, and an allow-listed combination of measures and
+// dimensions. Empty ids with no other filter is the whole estate.
+type DashboardQuery struct {
+	GroupBy       *[]Dimension          `json:"group_by,omitempty"`
+	Limit         *int                  `json:"limit,omitempty"`
+	Measures      []Measure             `json:"measures"`
+	Order         *[]DashboardOrder     `json:"order,omitempty"`
+	ProductIds    *[]openapi_types.UUID `json:"product_ids,omitempty"`
+	RepositoryIds *[]openapi_types.UUID `json:"repository_ids,omitempty"`
+
+	// Subject What a query counts; each subject carries its own dimensions and measures.
+	Subject Subject               `json:"subject"`
+	TeamIds *[]openapi_types.UUID `json:"team_ids,omitempty"`
+	Where   *map[string][]string  `json:"where,omitempty"`
+}
+
+// DashboardResults defines model for DashboardResults.
+type DashboardResults struct {
+	Rows []DashboardRow `json:"rows"`
+
+	// Subject What a query counts; each subject carries its own dimensions and measures.
+	Subject Subject `json:"subject"`
+}
+
+// DashboardRow defines model for DashboardRow.
+type DashboardRow struct {
+	Groups   map[string]*string  `json:"groups"`
+	Measures map[string]*float32 `json:"measures"`
+}
+
 // Decision A judgement on a finding; corrections are new decisions (restates_id).
 type Decision struct {
 	Actor                *string                 `json:"actor"`
 	ArtifactId           *openapi_types.UUID     `json:"artifact_id"`
 	AssessmentId         *openapi_types.UUID     `json:"assessment_id"`
 	AutoAcceptTier       *bool                   `json:"auto_accept_tier,omitempty"`
+	ChallengedCvssVector *string                 `json:"challenged_cvss_vector"`
 	CreatedAt            *time.Time              `json:"created_at"`
 	EvidenceGrade        *Decision_EvidenceGrade `json:"evidence_grade"`
 	FindingId            openapi_types.UUID      `json:"finding_id"`
@@ -1026,20 +1227,27 @@ type Decision_Validity struct {
 // DecisionBody A countersign or re-rating; the finding is the path, never the body (no id confusion).
 type DecisionBody struct {
 	ArtifactId           *openapi_types.UUID    `json:"artifact_id"`
-	EvidenceGrade        *EvidenceGrade         `json:"evidence_grade,omitempty"`
+	ChallengedCvssVector *string                `json:"challenged_cvss_vector"`
+	EvidenceGrade        *EvidenceGrade         `json:"evidence_grade"`
 	FixedRepositoryRefId *openapi_types.UUID    `json:"fixed_repository_ref_id"`
 	OccurredAt           *time.Time             `json:"occurred_at"`
 	Rationale            string                 `json:"rationale"`
-	Reason               *DecisionReason        `json:"reason,omitempty"`
+	Reason               *DecisionReason        `json:"reason"`
 	RepositoryRefId      *openapi_types.UUID    `json:"repository_ref_id"`
-	Resolution           *DispositionResolution `json:"resolution,omitempty"`
-	Severity             *Severity              `json:"severity,omitempty"`
-	SourceChannel        *SourceChannel         `json:"source_channel,omitempty"`
-	Validity             *Validity              `json:"validity,omitempty"`
+	Resolution           *DispositionResolution `json:"resolution"`
+	Severity             *Severity              `json:"severity"`
+	SourceChannel        *SourceChannel         `json:"source_channel"`
+	Validity             *Validity              `json:"validity"`
 }
 
 // DecisionReason defines model for DecisionReason.
 type DecisionReason string
+
+// DefaultRefNaming The forge's default-branch answer for a repository: the branch and its head.
+type DefaultRefNaming struct {
+	Branch string `json:"branch"`
+	Sha    string `json:"sha"`
+}
 
 // DenyCode defines model for DenyCode.
 type DenyCode string
@@ -1063,6 +1271,9 @@ type Dependency struct {
 // DependencyEvidenceLevel defines model for DependencyEvidenceLevel.
 type DependencyEvidenceLevel string
 
+// Dimension The axes a query breaks its answer down by; the catalog serves a subset.
+type Dimension string
+
 // Disposition A finding's merged judgement, ordered only by explicit E0-E3 evidence strength.
 type Disposition struct {
 	Assurance            DispositionAssurance   `json:"assurance"`
@@ -1073,9 +1284,9 @@ type Disposition struct {
 	FpReassertionBlocked *bool                  `json:"fp_reassertion_blocked,omitempty"`
 	LastDecisionAt       *time.Time             `json:"last_decision_at"`
 	Line                 *string                `json:"line"`
-	Resolution           *DispositionResolution `json:"resolution,omitempty"`
-	Severity             *Severity              `json:"severity,omitempty"`
-	Validity             *Validity              `json:"validity,omitempty"`
+	Resolution           *DispositionResolution `json:"resolution"`
+	Severity             *Severity              `json:"severity"`
+	Validity             *Validity              `json:"validity"`
 }
 
 // DispositionAssurance defines model for DispositionAssurance.
@@ -1083,6 +1294,20 @@ type DispositionAssurance string
 
 // DispositionResolution defines model for DispositionResolution.
 type DispositionResolution string
+
+// DsseEnvelope A DSSE v1 envelope carrying a signed provenance statement (structure only: the
+// verifier checks the payload type, the encoding and the signatures).
+type DsseEnvelope struct {
+	Payload     string          `json:"payload"`
+	PayloadType string          `json:"payloadType"`
+	Signatures  []DsseSignature `json:"signatures"`
+}
+
+// DsseSignature One DSSE signature: the signing key's id and the base64 signature over the PAE.
+type DsseSignature struct {
+	Keyid string `json:"keyid"`
+	Sig   string `json:"sig"`
+}
 
 // Ecosystem defines model for Ecosystem.
 type Ecosystem string
@@ -1146,12 +1371,9 @@ type ExternalRef struct {
 // FeedEvent One change on the ops feed: an order reaching a `FEED_ORDER_STATES` state (with its
 // reason), a new assessment, or a recorded release. Exactly one is set.
 type FeedEvent struct {
-	// Assessment 3a · what was examined: a ref (and image), by an assessor, with what outcome.
-	Assessment *Assessment `json:"assessment,omitempty"`
-
-	// Order 4a · one unit of work; queued, leased by a worker, finished with an outcome.
-	Order   *RunOrder `json:"order,omitempty"`
-	Release *Release  `json:"release,omitempty"`
+	Assessment *Assessment `json:"assessment"`
+	Order      *RunOrder   `json:"order"`
+	Release    *Release    `json:"release"`
 }
 
 // FeedStatus defines model for FeedStatus.
@@ -1160,6 +1382,7 @@ type FeedStatus struct {
 	LastError *string    `json:"last_error"`
 	MaxAge    string     `json:"max_age"`
 	Name      string     `json:"name"`
+	Refresh   *string    `json:"refresh"`
 }
 
 // Finding 3b · one weakness or vulnerability in a repository, identified by fingerprint.
@@ -1190,19 +1413,38 @@ type FindingContext struct {
 	Precedents *[]Precedent   `json:"precedents,omitempty"`
 }
 
-// FindingCount The filtered total a paged listing's pager reads: one number, from one bounded
-// fold that holds no views.
-type FindingCount struct {
-	Total int `json:"total"`
+// FindingCvss A finding's CVSS as consumers render it: the occurrence's score and vector, the severity
+// the vector computes, which source won the effective severity, and every authority's say.
+type FindingCvss struct {
+	AuthorityScores *[]CvssStatement `json:"authority_scores,omitempty"`
+
+	// Basis Which source won a finding's severity label: the CVSS band the vector computes, the
+	// scanner's word for an unscored finding, a judgement's re-rating, or nothing.
+	Basis     SeverityBasis  `json:"basis"`
+	Challenge *CvssChallenge `json:"challenge"`
+	Conflict  *bool          `json:"conflict,omitempty"`
+	Score     *string        `json:"score"`
+	Selected  *SelectedCvss  `json:"selected"`
+	Severity  *Severity      `json:"severity"`
+	Vector    *string        `json:"vector"`
 }
 
 // FindingDimension defines model for FindingDimension.
 type FindingDimension string
 
+// FindingEvidence A code block the report quotes for a finding (`findings[].evidence[]`).
+type FindingEvidence struct {
+	Caption  *string `json:"caption"`
+	Code     string  `json:"code"`
+	Language *string `json:"language"`
+}
+
 // FindingExposure The census classification a cross-repository worklist cuts by (see
 // `FindingSetFilter`): the worklist's exposure vocabulary, which is narrower than
-// `FindingState` — the worklist's "closed" merges resolved and risk_accepted, and its
-// "open" keeps everything not affirmatively closed, including `not_affected`.
+// `FindingState` — the worklist's "closed" merges resolved and risk_accepted, its
+// "false_positive" holds both refutations (false_positive and not_affected, whose
+// validities stay distinct), and its "open" keeps everything not closed by a
+// judgement.
 type FindingExposure string
 
 // FindingKind defines model for FindingKind.
@@ -1225,6 +1467,7 @@ type FindingRollup struct {
 	Findings       int            `json:"findings"`
 	Hardening      int            `json:"hardening"`
 	Key            *string        `json:"key"`
+	NotAffected    *int           `json:"not_affected,omitempty"`
 	Open           int            `json:"open"`
 	OpenBySeverity map[string]int `json:"open_by_severity"`
 	Resolved       int            `json:"resolved"`
@@ -1262,12 +1505,12 @@ type FindingVerdict struct {
 
 // FindingView defines model for FindingView.
 type FindingView struct {
-	Cwes        *[]string `json:"cwes,omitempty"`
-	Description *string   `json:"description"`
-
-	// Disposition A finding's merged judgement, ordered only by explicit E0-E3 evidence strength.
-	Disposition       *Disposition `json:"disposition,omitempty"`
-	EffectiveSeverity *Severity    `json:"effective_severity,omitempty"`
+	Cvss              *FindingCvss       `json:"cvss"`
+	Cwes              *[]string          `json:"cwes,omitempty"`
+	Description       *string            `json:"description"`
+	Disposition       *Disposition       `json:"disposition"`
+	EffectiveSeverity *Severity          `json:"effective_severity"`
+	Evidence          *[]FindingEvidence `json:"evidence,omitempty"`
 
 	// Finding 3b · one weakness or vulnerability in a repository, identified by fingerprint.
 	Finding         Finding                       `json:"finding"`
@@ -1275,10 +1518,9 @@ type FindingView struct {
 	Labels          *[]FindingLabel               `json:"labels,omitempty"`
 	LastReportedAt  *time.Time                    `json:"last_reported_at"`
 	Locations       *[]FindingView_Locations_Item `json:"locations,omitempty"`
-
-	// Occurrence A finding as one assessment reported it.
-	Occurrence *Occurrence `json:"occurrence,omitempty"`
-	SlaDue     *time.Time  `json:"sla_due"`
+	Occurrence      *Occurrence                   `json:"occurrence"`
+	Remediation     *string                       `json:"remediation"`
+	SlaDue          *time.Time                    `json:"sla_due"`
 }
 
 // FindingView_Locations_Item defines model for FindingView.locations.Item.
@@ -1291,24 +1533,20 @@ type FixStrategy string
 
 // ForgeFacts defines model for ForgeFacts.
 type ForgeFacts struct {
-	AheadBy             *int    `json:"ahead_by"`
-	Archived            *bool   `json:"archived"`
-	AuditDate           *string `json:"audit_date"`
-	AuditedSha          *string `json:"audited_sha"`
-	AvailabilityQueried *bool   `json:"availability_queried,omitempty"`
-	CanonicalUrl        *string `json:"canonical_url"`
-	ChangedLines        *int    `json:"changed_lines"`
-	CompareTruncated    *bool   `json:"compare_truncated"`
-	DefaultBranch       *string `json:"default_branch"`
-	DepsOnly            *bool   `json:"deps_only"`
-	Error               *string `json:"error"`
-	FirstPartyFiles     *int    `json:"first_party_files"`
-	Fork                *bool   `json:"fork"`
-
-	// GoneReason Why a repository left: the gone-class taxonomy. The remediation differs - update the
-	// URL (gone), wait (empty), check the network or token (unreachable) - so the UI carries
-	// the reason, not just the disposition.
-	GoneReason          *GoneReason        `json:"gone_reason,omitempty"`
+	AheadBy             *int               `json:"ahead_by"`
+	Archived            *bool              `json:"archived"`
+	AuditDate           *string            `json:"audit_date"`
+	AuditedSha          *string            `json:"audited_sha"`
+	AvailabilityQueried *bool              `json:"availability_queried,omitempty"`
+	CanonicalUrl        *string            `json:"canonical_url"`
+	ChangedLines        *int               `json:"changed_lines"`
+	CompareTruncated    *bool              `json:"compare_truncated"`
+	DefaultBranch       *string            `json:"default_branch"`
+	DepsOnly            *bool              `json:"deps_only"`
+	Error               *string            `json:"error"`
+	FirstPartyFiles     *int               `json:"first_party_files"`
+	Fork                *bool              `json:"fork"`
+	GoneReason          *GoneReason        `json:"gone_reason"`
 	HasAudit            bool               `json:"has_audit"`
 	Head                *string            `json:"head"`
 	IacFiles            *int               `json:"iac_files"`
@@ -1364,6 +1602,15 @@ type Health struct {
 	Status string `json:"status"`
 }
 
+// HeldPackage One of the advisory's packages a commit's SBOM holds, at its installed version.
+type HeldPackage struct {
+	Carried   *bool     `json:"carried,omitempty"`
+	Ecosystem Ecosystem `json:"ecosystem"`
+	InRange   *bool     `json:"in_range"`
+	Name      string    `json:"name"`
+	Version   string    `json:"version"`
+}
+
 // IdentitySource defines model for IdentitySource.
 type IdentitySource string
 
@@ -1377,31 +1624,46 @@ type ImpactAnalysis struct {
 	RepositoryRefId openapi_types.UUID   `json:"repository_ref_id"`
 }
 
+// ImpactAnswer The whole-fleet answer for one advisory. Rows carry the refs whose SBOM uses the
+// advisory's ecosystems; the judged rest and every gap are counts by state.
+type ImpactAnswer struct {
+	AdvisoryId          *openapi_types.UUID `json:"advisory_id"`
+	AsOf                *time.Time          `json:"as_of"`
+	Caveats             *[]string           `json:"caveats,omitempty"`
+	Complete            *bool               `json:"complete,omitempty"`
+	Counts              *map[string]int     `json:"counts,omitempty"`
+	Ecosystems          *[]Ecosystem        `json:"ecosystems,omitempty"`
+	Fixable             *int                `json:"fixable,omitempty"`
+	Identifier          string              `json:"identifier"`
+	Rows                *[]RefImpact        `json:"rows,omitempty"`
+	UnmodeledEcosystems *[]string           `json:"unmodeled_ecosystems,omitempty"`
+}
+
 // ImpactClassification defines model for ImpactClassification.
 type ImpactClassification string
 
 // ImpactEvidence What each tier observed for one commit, unobserved is None; the impact-analysis
 // schema's evidence block.
 type ImpactEvidence struct {
-	BinaryLinkedLibrary   *ImpactEvidenceBinaryLinkedLibrary `json:"binary_linked_library,omitempty"`
-	BinaryStringScan      *ImpactEvidenceBinaryStringScan    `json:"binary_string_scan,omitempty"`
-	BinarySymbolScan      *ImpactEvidenceBinarySymbolScan    `json:"binary_symbol_scan,omitempty"`
-	EvidenceLevel         *DependencyEvidenceLevel           `json:"evidence_level,omitempty"`
+	BinaryLinkedLibrary   *ImpactEvidenceBinaryLinkedLibrary `json:"binary_linked_library"`
+	BinaryStringScan      *ImpactEvidenceBinaryStringScan    `json:"binary_string_scan"`
+	BinarySymbolScan      *ImpactEvidenceBinarySymbolScan    `json:"binary_symbol_scan"`
+	EvidenceLevel         *DependencyEvidenceLevel           `json:"evidence_level"`
 	FeaturePatternMatches *int                               `json:"feature_pattern_matches"`
-	Govulncheck           *ImpactEvidenceGovulncheck         `json:"govulncheck,omitempty"`
+	Govulncheck           *ImpactEvidenceGovulncheck         `json:"govulncheck"`
 	GovulncheckTrace      *[]string                          `json:"govulncheck_trace"`
 	L1DependsOn           *bool                              `json:"l1_depends_on"`
 	L1VersionInRange      *bool                              `json:"l1_version_in_range"`
 	L4PackageImported     *bool                              `json:"l4_package_imported"`
 	L4PackagesFound       *[]string                          `json:"l4_packages_found"`
-	ManifestScan          *ImpactEvidenceManifestScan        `json:"manifest_scan,omitempty"`
+	ManifestScan          *ImpactEvidenceManifestScan        `json:"manifest_scan"`
 	ManifestVersion       *string                            `json:"manifest_version"`
 	NeedsManualTrace      *bool                              `json:"needs_manual_trace"`
 	Notes                 *string                            `json:"notes"`
-	SbomScan              *ImpactEvidenceSbomScan            `json:"sbom_scan,omitempty"`
+	SbomScan              *ImpactEvidenceSbomScan            `json:"sbom_scan"`
 	SbomShippedVersion    *string                            `json:"sbom_shipped_version"`
-	SourceImportScan      *ImpactEvidenceSourceImportScan    `json:"source_import_scan,omitempty"`
-	SymbolUsageScan       *ImpactEvidenceSymbolUsageScan     `json:"symbol_usage_scan,omitempty"`
+	SourceImportScan      *ImpactEvidenceSourceImportScan    `json:"source_import_scan"`
+	SymbolUsageScan       *ImpactEvidenceSymbolUsageScan     `json:"symbol_usage_scan"`
 }
 
 // ImpactEvidenceBinaryLinkedLibrary defines model for ImpactEvidenceBinaryLinkedLibrary.
@@ -1447,7 +1709,7 @@ type ImpactExportRepo struct {
 	AssessmentId   openapi_types.UUID   `json:"assessment_id"`
 	Classification ImpactClassification `json:"classification"`
 	Document       map[string]JsonValue `json:"document"`
-	Ecosystem      Ecosystem            `json:"ecosystem"`
+	Ecosystem      *Ecosystem           `json:"ecosystem"`
 
 	// Evidence What each tier observed for one commit, unobserved is None; the impact-analysis
 	// schema's evidence block.
@@ -1475,19 +1737,14 @@ type ImpactInput struct {
 	Findings FindingContext `json:"findings"`
 
 	// Package What an advisory says about one package: its affected spans and listed versions.
-	Package AffectedPackage `json:"package"`
-
-	// PreparationScope The complete package/version set prepared together from one dependency snapshot.
-	PreparationScope *ImpactPreparationScope `json:"preparation_scope,omitempty"`
+	Package          AffectedPackage         `json:"package"`
+	PreparationScope *ImpactPreparationScope `json:"preparation_scope"`
 	PreparedAt       time.Time               `json:"prepared_at"`
 	Products         *[]string               `json:"products,omitempty"`
 
 	// Subject What a skill works on: a commit of a repository, and the assessment when there is one.
-	Subject SubjectRef `json:"subject"`
-
-	// Symbols An empty result means unresolved, never "no vulnerable symbol": a data-shaped fix
-	// (deny-list, validation table, dependency bump) changes no function.
-	Symbols *SymbolResolution `json:"symbols,omitempty"`
+	Subject SubjectRef        `json:"subject"`
+	Symbols *SymbolResolution `json:"symbols"`
 	Tiers   *[]ImpactTier     `json:"tiers,omitempty"`
 }
 
@@ -1504,6 +1761,11 @@ type ImpactScopeMember struct {
 	Version   *string   `json:"version"`
 }
 
+// ImpactState One tracked ref's outcome for an advisory. The judged states reuse the contracts
+// impact-classification values (affected through not_imported) plus not_in_ecosystem; every
+// other state is a gap that says why it can't be judged (never read as "not affected").
+type ImpactState string
+
 // ImpactTier defines model for ImpactTier.
 type ImpactTier string
 
@@ -1515,11 +1777,12 @@ type IntakeResult struct {
 
 // JobResult defines model for JobResult.
 type JobResult struct {
-	Degraded *map[string]int `json:"degraded,omitempty"`
-	Outcome  Outcome         `json:"outcome"`
-	Reason   *RunOrderReason `json:"reason,omitempty"`
-	Usage    *[]ModelUsage   `json:"usage,omitempty"`
-	Written  *[]string       `json:"written,omitempty"`
+	Degraded *map[string]int       `json:"degraded,omitempty"`
+	Outcome  Outcome               `json:"outcome"`
+	Outputs  *[]openapi_types.UUID `json:"outputs,omitempty"`
+	Reason   *RunOrderReason       `json:"reason"`
+	Usage    *[]ModelUsage         `json:"usage,omitempty"`
+	Written  *[]string             `json:"written,omitempty"`
 }
 
 // JsonValue defines model for JsonValue.
@@ -1543,7 +1806,8 @@ type Layer struct {
 
 // LeaseRequest defines model for LeaseRequest.
 type LeaseRequest struct {
-	LeaseSeconds int `json:"lease_seconds"`
+	LeaseGeneration int `json:"lease_generation"`
+	LeaseSeconds    int `json:"lease_seconds"`
 }
 
 // LivenessStatus defines model for LivenessStatus.
@@ -1560,6 +1824,9 @@ type Location struct {
 	Path         string              `json:"path"`
 	Symbol       *string             `json:"symbol"`
 }
+
+// Measure What a query counts or sums; the catalog serves a subset.
+type Measure string
 
 // ModelUsage One model request's token usage, and the skill running then, as a transcript reader
 // parsed them.
@@ -1587,6 +1854,74 @@ type Occurrence struct {
 	Severity     ScannerSeverity     `json:"severity"`
 }
 
+// OccurrenceClaimInput A CVSS claim one occurrence's report stated, declared for recording: the finding
+// by its fingerprint, the assessment whose report stated the claim, and the claim
+// itself — the vector and the score, both present.
+type OccurrenceClaimInput struct {
+	AssessmentId    openapi_types.UUID             `json:"assessment_id"`
+	CvssScore       OccurrenceClaimInput_CvssScore `json:"cvss_score"`
+	CvssVector      string                         `json:"cvss_vector"`
+	Fingerprint     string                         `json:"fingerprint"`
+	FingerprintAlgo string                         `json:"fingerprint_algo"`
+	RepositoryId    openapi_types.UUID             `json:"repository_id"`
+}
+
+// OccurrenceClaimInputCvssScore0 defines model for .
+type OccurrenceClaimInputCvssScore0 = float32
+
+// OccurrenceClaimInputCvssScore1 defines model for .
+type OccurrenceClaimInputCvssScore1 = string
+
+// OccurrenceClaimInput_CvssScore defines model for OccurrenceClaimInput.CvssScore.
+type OccurrenceClaimInput_CvssScore struct {
+	union json.RawMessage
+}
+
+// OccurrenceClaimOutput A CVSS claim one occurrence's report stated, declared for recording: the finding
+// by its fingerprint, the assessment whose report stated the claim, and the claim
+// itself — the vector and the score, both present.
+type OccurrenceClaimOutput struct {
+	AssessmentId    openapi_types.UUID `json:"assessment_id"`
+	CvssScore       string             `json:"cvss_score"`
+	CvssVector      string             `json:"cvss_vector"`
+	Fingerprint     string             `json:"fingerprint"`
+	FingerprintAlgo string             `json:"fingerprint_algo"`
+	RepositoryId    openapi_types.UUID `json:"repository_id"`
+}
+
+// OccurrenceClaimOutcome What the claim door did with one declared claim.
+type OccurrenceClaimOutcome string
+
+// OccurrenceClaimReport The batch's answers, one row per declared claim in declaration order, with the
+// count per outcome.
+type OccurrenceClaimReport struct {
+	Counts  map[string]int          `json:"counts"`
+	Results []OccurrenceClaimResult `json:"results"`
+}
+
+// OccurrenceClaimResult One declared claim's answer: the outcome, the finding and occurrence it bound to,
+// and the decision that recorded it (the audit trail, none when nothing was written).
+type OccurrenceClaimResult struct {
+	// Claim A CVSS claim one occurrence's report stated, declared for recording: the finding
+	// by its fingerprint, the assessment whose report stated the claim, and the claim
+	// itself — the vector and the score, both present.
+	Claim        OccurrenceClaimOutput `json:"claim"`
+	DecisionId   *openapi_types.UUID   `json:"decision_id"`
+	FindingId    *openapi_types.UUID   `json:"finding_id"`
+	OccurrenceId *openapi_types.UUID   `json:"occurrence_id"`
+
+	// Outcome What the claim door did with one declared claim.
+	Outcome OccurrenceClaimOutcome `json:"outcome"`
+}
+
+// OccurrenceClaimsBody A batch of declared CVSS claims under one authority: a verified person's
+// ticket and rationale.
+type OccurrenceClaimsBody struct {
+	Claims    []OccurrenceClaimInput `json:"claims"`
+	Rationale string                 `json:"rationale"`
+	Ticket    string                 `json:"ticket"`
+}
+
 // OnboardingPlan defines model for OnboardingPlan.
 type OnboardingPlan struct {
 	ExistingRepositoryIds *[]openapi_types.UUID `json:"existing_repository_ids,omitempty"`
@@ -1606,12 +1941,11 @@ type OnboardingRequest struct {
 	Repositories *[]RepositorySpec `json:"repositories,omitempty"`
 }
 
-// OnboardingResult `skipped`: what onboarding couldn't refresh (a forge outage), each with its reason.
+// OnboardingResult defines model for OnboardingResult.
 type OnboardingResult struct {
 	OrderIds      *[]openapi_types.UUID `json:"order_ids,omitempty"`
 	ProductId     openapi_types.UUID    `json:"product_id"`
 	RepositoryIds *[]openapi_types.UUID `json:"repository_ids,omitempty"`
-	Skipped       *[]string             `json:"skipped,omitempty"`
 }
 
 // OrderManifest defines model for OrderManifest.
@@ -1650,14 +1984,19 @@ type OrderQueryRequest struct {
 
 // OrderRequest What admission puts on the queue: one asset for one partition, routed or not.
 type OrderRequest struct {
-	Asset        string              `json:"asset"`
-	EventSource  *string             `json:"event_source"`
-	Lane         *string             `json:"lane"`
-	Priority     int                 `json:"priority"`
-	RepositoryId *openapi_types.UUID `json:"repository_id"`
-	Rule         *string             `json:"rule"`
-	RunBatchId   *openapi_types.UUID `json:"run_batch_id"`
-	WorkItemId   *openapi_types.UUID `json:"work_item_id"`
+	Asset            string              `json:"asset"`
+	EventSource      *string             `json:"event_source"`
+	Lane             *string             `json:"lane"`
+	Priority         int                 `json:"priority"`
+	RepositoryId     *openapi_types.UUID `json:"repository_id"`
+	Rule             *string             `json:"rule"`
+	RunBatchId       *openapi_types.UUID `json:"run_batch_id"`
+	TargetModulePath *string             `json:"target_module_path"`
+	TargetProvenance *DsseEnvelope       `json:"target_provenance"`
+	TargetPurl       *string             `json:"target_purl"`
+	TargetReleaseRef *string             `json:"target_release_ref"`
+	TargetSha        *string             `json:"target_sha"`
+	WorkItemId       *openapi_types.UUID `json:"work_item_id"`
 }
 
 // OrderSortBy defines model for OrderSortBy.
@@ -1794,7 +2133,7 @@ type PrecedentReason struct {
 	// Strength What a precedent may save: a person's verdict earns fewer votes; a machine's annotates.
 	Strength          PrecedentStrength `json:"strength"`
 	Symbol            string            `json:"symbol"`
-	UnavailableReason *HashUnavailable  `json:"unavailable_reason,omitempty"`
+	UnavailableReason *HashUnavailable  `json:"unavailable_reason"`
 }
 
 // PrecedentStrength What a precedent may save: a person's verdict earns fewer votes; a machine's annotates.
@@ -1823,12 +2162,12 @@ type Principal struct {
 	Identity   string          `json:"identity"`
 	Kind       ActorKind       `json:"kind"`
 	Roles      *[]Role         `json:"roles,omitempty"`
-	VerifiedBy *IdentitySource `json:"verified_by,omitempty"`
+	VerifiedBy *IdentitySource `json:"verified_by"`
 }
 
 // Problem The error body every route returns (RFC 9457 problem details).
 type Problem struct {
-	Code      *DenyCode    `json:"code,omitempty"`
+	Code      *DenyCode    `json:"code"`
 	Detail    string       `json:"detail"`
 	Instance  string       `json:"instance"`
 	Issues    *[]DenyIssue `json:"issues,omitempty"`
@@ -1857,7 +2196,7 @@ type ProgressReport struct {
 
 // Provenance defines model for Provenance.
 type Provenance struct {
-	Artifact   *ArtifactRef       `json:"artifact,omitempty"`
+	Artifact   *ArtifactRef       `json:"artifact"`
 	OccurredAt time.Time          `json:"occurred_at"`
 	RunId      openapi_types.UUID `json:"run_id"`
 	Source     SourceType         `json:"source"`
@@ -1865,10 +2204,11 @@ type Provenance struct {
 
 // RecordValidation defines model for RecordValidation.
 type RecordValidation struct {
-	Bindings   ValidationRecordInput `json:"bindings"`
-	Payload    string                `json:"payload"`
-	Provenance Provenance            `json:"provenance"`
-	RunOrderId openapi_types.UUID    `json:"run_order_id"`
+	Bindings        ValidationRecordInput `json:"bindings"`
+	LeaseGeneration int                   `json:"lease_generation"`
+	Payload         string                `json:"payload"`
+	Provenance      Provenance            `json:"provenance"`
+	RunOrderId      openapi_types.UUID    `json:"run_order_id"`
 }
 
 // RefDependency A package at one version in an SBOM: a commit's manifest or an image's.
@@ -1877,12 +2217,30 @@ type RefDependency struct {
 	Package    Package    `json:"package"`
 }
 
+// RefImpact One tracked ref's answer for one advisory: its state, why if it can't be judged, what
+// it holds of the advisory's packages, and the products shipping the commit.
+type RefImpact struct {
+	Branch          *string                  `json:"branch"`
+	Evidence        *DependencyEvidenceLevel `json:"evidence"`
+	Held            *[]HeldPackage           `json:"held,omitempty"`
+	ProductSlugs    *[]string                `json:"product_slugs,omitempty"`
+	Reason          *string                  `json:"reason"`
+	RepositoryId    openapi_types.UUID       `json:"repository_id"`
+	RepositoryRefId openapi_types.UUID       `json:"repository_ref_id"`
+	Sha             string                   `json:"sha"`
+
+	// State One tracked ref's outcome for an advisory. The judged states reuse the contracts
+	// impact-classification values (affected through not_imported) plus not_in_ecosystem; every
+	// other state is a gap that says why it can't be judged (never read as "not affected").
+	State ImpactState `json:"state"`
+}
+
 // RefKind defines model for RefKind.
 type RefKind string
 
 // RefRegistration defines model for RefRegistration.
 type RefRegistration struct {
-	Kind *RefKind `json:"kind,omitempty"`
+	Kind *RefKind `json:"kind"`
 	Name *string  `json:"name"`
 	Sha  string   `json:"sha"`
 }
@@ -1902,8 +2260,10 @@ type RemediationFindingRequest struct {
 	RepositoryId openapi_types.UUID `json:"repository_id"`
 }
 
-// RemediationInput What the skill patches: the work item, its findings, where to push.
+// RemediationInput What the skill patches: the work item, its findings, where to push, and the machine
+// identity the fix commit is authored under.
 type RemediationInput struct {
+	Committer string         `json:"committer"`
 	Findings  FindingContext `json:"findings"`
 	FixBranch string         `json:"fix_branch"`
 
@@ -1924,21 +2284,20 @@ type RemediationInput struct {
 // among them), the preferred strategy for its class, its latest recorded validation and the
 // audit's `remediation` suggestion.
 type RemediationItem struct {
-	Decisions       *[]Decision  `json:"decisions,omitempty"`
-	Finding         FindingView  `json:"finding"`
-	RemediationHint *string      `json:"remediation_hint"`
-	Strategy        *FixStrategy `json:"strategy,omitempty"`
-
-	// Validation One recorded validation run's outcome for one finding, as `record` stored it.
-	Validation *ValidationAttempt `json:"validation,omitempty"`
+	Decisions       *[]Decision        `json:"decisions,omitempty"`
+	Finding         FindingView        `json:"finding"`
+	RemediationHint *string            `json:"remediation_hint"`
+	Strategy        *FixStrategy       `json:"strategy"`
+	Validation      *ValidationAttempt `json:"validation"`
 }
 
 // RemediationRecordBody defines model for RemediationRecordBody.
 type RemediationRecordBody struct {
-	Diff       *string            `json:"diff"`
-	Payload    string             `json:"payload"`
-	Provenance Provenance         `json:"provenance"`
-	RunOrderId openapi_types.UUID `json:"run_order_id"`
+	Diff            *string            `json:"diff"`
+	LeaseGeneration int                `json:"lease_generation"`
+	Payload         string             `json:"payload"`
+	Provenance      Provenance         `json:"provenance"`
+	RunOrderId      openapi_types.UUID `json:"run_order_id"`
 }
 
 // RemediationRequest What the scheduling door takes: the fork the fix lands on and the findings to fix.
@@ -1951,32 +2310,63 @@ type RemediationRequest struct {
 // RemediationStatus defines model for RemediationStatus.
 type RemediationStatus string
 
+// Report One build of a report: the order that runs it and, once ready, the file it produced.
+type Report struct {
+	ArtifactId *openapi_types.UUID `json:"artifact_id"`
+	BuiltAt    *time.Time          `json:"built_at"`
+
+	// Format A rendered report's format: markdown and html for every insight, csv for one with an
+	// export table, json for the view itself (the contract-checked model a page renders). Each
+	// format carries its media type and file suffix.
+	Format      ReportFormat       `json:"format"`
+	OrderId     openapi_types.UUID `json:"order_id"`
+	Reason      *string            `json:"reason"`
+	Report      ViewName           `json:"report"`
+	RequestedAt time.Time          `json:"requested_at"`
+
+	// Scope Scope (products, teams, category labels), the point in time, and for series a window and
+	// bucket; `artifact_id` or `repository_id` names what a single-item view renders.
+	Scope  ViewFilterOutput `json:"scope"`
+	Status ReportStatus     `json:"status"`
+}
+
 // ReportFormat A rendered report's format: markdown and html for every insight, csv for one with an
-// export table. Each format carries its media type and file suffix.
+// export table, json for the view itself (the contract-checked model a page renders). Each
+// format carries its media type and file suffix.
 type ReportFormat string
+
+// ReportRequest Which report, in which format, over which scope; `refresh` builds anew even when a
+// ready build of the same request exists (a build already in flight is shared).
+type ReportRequest struct {
+	// Format A rendered report's format: markdown and html for every insight, csv for one with an
+	// export table, json for the view itself (the contract-checked model a page renders). Each
+	// format carries its media type and file suffix.
+	Format  *ReportFormat `json:"format,omitempty"`
+	Refresh *bool         `json:"refresh,omitempty"`
+	Report  ViewName      `json:"report"`
+
+	// Scope Scope (products, teams, category labels), the point in time, and for series a window and
+	// bucket; `artifact_id` or `repository_id` names what a single-item view renders.
+	Scope *ViewFilterInput `json:"scope,omitempty"`
+}
+
+// ReportStatus defines model for ReportStatus.
+type ReportStatus string
 
 // Repository defines model for Repository.
 type Repository struct {
-	Archived  *bool      `json:"archived"`
-	CreatedAt *time.Time `json:"created_at"`
-
-	// Disposition A repository's standing in the planner's universe. The unreachable disposition is
-	// user-removable only: no automatic recovery, ever - the re-verification is a deliberate
-	// act (the verify door, the operator's record path).
-	Disposition         *RepositoryDisposition `json:"disposition,omitempty"`
+	Archived            *bool                  `json:"archived"`
+	CreatedAt           *time.Time             `json:"created_at"`
+	Disposition         *RepositoryDisposition `json:"disposition"`
 	DispositionAt       *time.Time             `json:"disposition_at"`
 	DispositionEvidence *string                `json:"disposition_evidence"`
-
-	// DispositionReason Why a repository left: the gone-class taxonomy. The remediation differs - update the
-	// URL (gone), wait (empty), check the network or token (unreachable) - so the UI carries
-	// the reason, not just the disposition.
-	DispositionReason *GoneReason         `json:"disposition_reason,omitempty"`
-	GoneStreak        *int                `json:"gone_streak,omitempty"`
-	Id                *openapi_types.UUID `json:"id"`
-	Public            bool                `json:"public"`
-	UpdatedAt         *time.Time          `json:"updated_at"`
-	UpstreamId        *openapi_types.UUID `json:"upstream_id"`
-	Url               string              `json:"url"`
+	DispositionReason   *GoneReason            `json:"disposition_reason"`
+	GoneStreak          *int                   `json:"gone_streak,omitempty"`
+	Id                  *openapi_types.UUID    `json:"id"`
+	Public              bool                   `json:"public"`
+	UpdatedAt           *time.Time             `json:"updated_at"`
+	UpstreamId          *openapi_types.UUID    `json:"upstream_id"`
+	Url                 string                 `json:"url"`
 }
 
 // RepositoryDisposition A repository's standing in the planner's universe. The unreachable disposition is
@@ -1999,6 +2389,23 @@ type RepositoryRef struct {
 	UpdatedAt                *time.Time          `json:"updated_at"`
 }
 
+// RepositoryResolution One asked-for URL spelling's answer: the repository core knows under it, plus
+// the upstream edge as the hint when the matched row carries one (a fork or mirror:
+// the caller's to judge). A URL correction's vacated spelling follows its edge to
+// the repository that moved. Several rows under one case-folded spelling answer as
+// candidates, oldest first; no row at all is the honest absence.
+type RepositoryResolution struct {
+	AliasOf    *openapi_types.UUID `json:"alias_of"`
+	Candidates *[]Repository       `json:"candidates,omitempty"`
+	Repository *Repository         `json:"repository"`
+	Url        string              `json:"url"`
+}
+
+// RepositoryResolutionRequest A set of repository URL spellings, any fold core's canonicalizer performs.
+type RepositoryResolutionRequest struct {
+	Urls []string `json:"urls"`
+}
+
 // RepositorySpec defines model for RepositorySpec.
 type RepositorySpec struct {
 	Refs *[]string `json:"refs,omitempty"`
@@ -2018,14 +2425,14 @@ type RepositoryVerification struct {
 // RestatementBody An administrator's correction; the decision is the path, never the body.
 type RestatementBody struct {
 	Approvers            *[]string              `json:"approvers,omitempty"`
-	EvidenceGrade        *EvidenceGrade         `json:"evidence_grade,omitempty"`
+	EvidenceGrade        *EvidenceGrade         `json:"evidence_grade"`
 	FixedRepositoryRefId *openapi_types.UUID    `json:"fixed_repository_ref_id"`
 	Rationale            string                 `json:"rationale"`
 	Reason               RestatementReason      `json:"reason"`
-	Resolution           *DispositionResolution `json:"resolution,omitempty"`
-	Severity             *Severity              `json:"severity,omitempty"`
+	Resolution           *DispositionResolution `json:"resolution"`
+	Severity             *Severity              `json:"severity"`
 	Ticket               string                 `json:"ticket"`
-	Validity             *Validity              `json:"validity,omitempty"`
+	Validity             *Validity              `json:"validity"`
 }
 
 // RestatementReason defines model for RestatementReason.
@@ -2038,16 +2445,15 @@ type RestatementReason string
 // queue without one finding-detail call per case. Absent on cases a fold could not
 // assemble a view for; the case itself is still the actionable datum.
 type ReviewCase struct {
-	// Disposition A finding's merged judgement, ordered only by explicit E0-E3 evidence strength.
-	Disposition *Disposition       `json:"disposition,omitempty"`
+	Disposition *Disposition       `json:"disposition"`
 	FindingId   openapi_types.UUID `json:"finding_id"`
 
 	// Kind Why a person must look, worst first: the fold's states, then a pending review item.
 	Kind         ReviewCaseKind     `json:"kind"`
 	RepositoryId openapi_types.UUID `json:"repository_id"`
-	ReviewItem   *ReviewItem        `json:"review_item,omitempty"`
+	ReviewItem   *ReviewItem        `json:"review_item"`
 	Since        time.Time          `json:"since"`
-	View         *FindingView       `json:"view,omitempty"`
+	View         *FindingView       `json:"view"`
 }
 
 // ReviewCaseKind Why a person must look, worst first: the fold's states, then a pending review item.
@@ -2101,30 +2507,45 @@ type RoleRouting struct {
 	Provider   string           `json:"provider"`
 }
 
+// RunBatch 4a · a tranche: one per (kind, period), e.g. drain_tranche / 2026-W31.
+type RunBatch struct {
+	CreatedAt *time.Time          `json:"created_at"`
+	Id        *openapi_types.UUID `json:"id"`
+	Kind      string              `json:"kind"`
+	Period    string              `json:"period"`
+	UpdatedAt *time.Time          `json:"updated_at"`
+}
+
 // RunOrder 4a · one unit of work; queued, leased by a worker, finished with an outcome.
 type RunOrder struct {
-	ArtifactId      *openapi_types.UUID `json:"artifact_id"`
-	Asset           string              `json:"asset"`
-	CreatedAt       *time.Time          `json:"created_at"`
-	EventSource     *string             `json:"event_source"`
-	FinishedAt      *time.Time          `json:"finished_at"`
-	ForkBranch      *string             `json:"fork_branch"`
-	ForkScheduledAt *time.Time          `json:"fork_scheduled_at"`
-	ForkUrl         *string             `json:"fork_url"`
-	Id              *openapi_types.UUID `json:"id"`
-	Lane            *string             `json:"lane"`
-	LeaseExpiresAt  *time.Time          `json:"lease_expires_at"`
-	LeaseHolder     *string             `json:"lease_holder"`
-	Priority        int                 `json:"priority"`
-	Reason          *string             `json:"reason"`
-	RepositoryId    *openapi_types.UUID `json:"repository_id"`
-	RequestedBy     string              `json:"requested_by"`
-	Rule            *string             `json:"rule"`
-	RunBatchId      *openapi_types.UUID `json:"run_batch_id"`
-	StartedAt       *time.Time          `json:"started_at"`
-	State           RunOrderState       `json:"state"`
-	UpdatedAt       *time.Time          `json:"updated_at"`
-	WorkItemId      *openapi_types.UUID `json:"work_item_id"`
+	ArtifactId       *openapi_types.UUID `json:"artifact_id"`
+	Asset            string              `json:"asset"`
+	CompletedBy      *string             `json:"completed_by"`
+	CreatedAt        *time.Time          `json:"created_at"`
+	EventSource      *string             `json:"event_source"`
+	FinishedAt       *time.Time          `json:"finished_at"`
+	ForkBranch       *string             `json:"fork_branch"`
+	ForkScheduledAt  *time.Time          `json:"fork_scheduled_at"`
+	ForkUrl          *string             `json:"fork_url"`
+	Id               *openapi_types.UUID `json:"id"`
+	InputArtifactId  *openapi_types.UUID `json:"input_artifact_id"`
+	Lane             *string             `json:"lane"`
+	LeaseExpiresAt   *time.Time          `json:"lease_expires_at"`
+	LeaseGeneration  int                 `json:"lease_generation"`
+	LeaseHolder      *string             `json:"lease_holder"`
+	Priority         int                 `json:"priority"`
+	Reason           *string             `json:"reason"`
+	RepositoryId     *openapi_types.UUID `json:"repository_id"`
+	RequestedBy      string              `json:"requested_by"`
+	Rule             *string             `json:"rule"`
+	RunBatchId       *openapi_types.UUID `json:"run_batch_id"`
+	StartedAt        *time.Time          `json:"started_at"`
+	State            RunOrderState       `json:"state"`
+	TargetModulePath *string             `json:"target_module_path"`
+	TargetPurl       *string             `json:"target_purl"`
+	TargetSha        *string             `json:"target_sha"`
+	UpdatedAt        *time.Time          `json:"updated_at"`
+	WorkItemId       *openapi_types.UUID `json:"work_item_id"`
 }
 
 // RunOrderReason defines model for RunOrderReason.
@@ -2158,8 +2579,30 @@ type ScheduledEffort struct {
 	WorkItem WorkItem `json:"work_item"`
 }
 
+// SelectedCvss The statement a finding's score follows, chosen by precedence: never an unscored one.
+type SelectedCvss struct {
+	AcquiredAt *time.Time `json:"acquired_at"`
+	Band       Severity   `json:"band"`
+	Document   string     `json:"document"`
+	Reason     *string    `json:"reason,omitempty"`
+	Score      *string    `json:"score"`
+	ScoredBy   *string    `json:"scored_by"`
+
+	// Source Who stated a score, in ranking order.
+	Source  CvssSource          `json:"source"`
+	Vector  string              `json:"vector"`
+	Version SelectedCvssVersion `json:"version"`
+}
+
+// SelectedCvssVersion defines model for SelectedCvss.Version.
+type SelectedCvssVersion string
+
 // Severity defines model for Severity.
 type Severity string
+
+// SeverityBasis Which source won a finding's severity label: the CVSS band the vector computes, the
+// scanner's word for an unscored finding, a judgement's re-rating, or nothing.
+type SeverityBasis string
 
 // Signing How signing a layer's root went (traust-ledger `SignAttempt.status`).
 type Signing string
@@ -2180,6 +2623,9 @@ type StartRecordingRequest struct {
 	// Order What admission puts on the queue: one asset for one partition, routed or not.
 	Order OrderRequest `json:"order"`
 }
+
+// Subject What a query counts; each subject carries its own dimensions and measures.
+type Subject string
 
 // SubjectRef What a skill works on: a commit of a repository, and the assessment when there is one.
 type SubjectRef struct {
@@ -2241,6 +2687,12 @@ type Team struct {
 // TimeBucket defines model for TimeBucket.
 type TimeBucket string
 
+// TimeWindow defines model for TimeWindow.
+type TimeWindow struct {
+	End   time.Time `json:"end"`
+	Start time.Time `json:"start"`
+}
+
 // TriageInput defines model for TriageInput.
 type TriageInput struct {
 	Assessor   string         `json:"assessor"`
@@ -2265,9 +2717,10 @@ type TriageItem struct {
 
 // TriageRecordBody defines model for TriageRecordBody.
 type TriageRecordBody struct {
-	Payload    string             `json:"payload"`
-	Provenance Provenance         `json:"provenance"`
-	RunOrderId openapi_types.UUID `json:"run_order_id"`
+	LeaseGeneration int                `json:"lease_generation"`
+	Payload         string             `json:"payload"`
+	Provenance      Provenance         `json:"provenance"`
+	RunOrderId      openapi_types.UUID `json:"run_order_id"`
 }
 
 // TriageRecordResult defines model for TriageRecordResult.
@@ -2289,7 +2742,7 @@ type ValidationAttempt struct {
 	AttemptId          openapi_types.UUID  `json:"attempt_id"`
 	DecisionId         *openapi_types.UUID `json:"decision_id"`
 	EvidenceArtifactId openapi_types.UUID  `json:"evidence_artifact_id"`
-	EvidenceGrade      *EvidenceGrade      `json:"evidence_grade,omitempty"`
+	EvidenceGrade      *EvidenceGrade      `json:"evidence_grade"`
 	FindingId          openapi_types.UUID  `json:"finding_id"`
 	OccurredAt         time.Time           `json:"occurred_at"`
 	Rationale          *string             `json:"rationale"`
@@ -2313,7 +2766,7 @@ type ValidationFindingResult struct {
 	ArtifactId    openapi_types.UUID    `json:"artifact_id"`
 	AssessmentId  openapi_types.UUID    `json:"assessment_id"`
 	DecisionId    *openapi_types.UUID   `json:"decision_id"`
-	EvidenceGrade *EvidenceGrade        `json:"evidence_grade,omitempty"`
+	EvidenceGrade *EvidenceGrade        `json:"evidence_grade"`
 	FindingId     openapi_types.UUID    `json:"finding_id"`
 	Rationale     *string               `json:"rationale"`
 	ReviewItemIds *[]openapi_types.UUID `json:"review_item_ids,omitempty"`
@@ -2330,7 +2783,7 @@ type ValidationRecordInput struct {
 	InstallFailure    *string                    `json:"install_failure"`
 	Policy            *ValidationRecordingPolicy `json:"policy,omitempty"`
 	Sources           []ValidationSourceBinding  `json:"sources"`
-	TargetAttestation *TargetAttestation         `json:"target_attestation,omitempty"`
+	TargetAttestation *TargetAttestation         `json:"target_attestation"`
 }
 
 // ValidationRecordResult defines model for ValidationRecordResult.
@@ -2393,9 +2846,10 @@ type VerificationItem struct {
 
 // VerificationRecordBody defines model for VerificationRecordBody.
 type VerificationRecordBody struct {
-	Payload    string             `json:"payload"`
-	Provenance Provenance         `json:"provenance"`
-	RunOrderId openapi_types.UUID `json:"run_order_id"`
+	LeaseGeneration int                `json:"lease_generation"`
+	Payload         string             `json:"payload"`
+	Provenance      Provenance         `json:"provenance"`
+	RunOrderId      openapi_types.UUID `json:"run_order_id"`
 }
 
 // VerificationVerdict defines model for VerificationVerdict.
@@ -2409,8 +2863,60 @@ type VerifyResult struct {
 	Warnings *[]string          `json:"warnings,omitempty"`
 }
 
-// ViewModel defines model for ViewModel.
-type ViewModel = map[string]interface{}
+// ViewFilterInput Scope (products, teams, category labels), the point in time, and for series a window and
+// bucket; `artifact_id` or `repository_id` names what a single-item view renders.
+type ViewFilterInput struct {
+	ArtifactId        *openapi_types.UUID                `json:"artifact_id"`
+	AsOf              *time.Time                         `json:"as_of"`
+	AssessmentId      *openapi_types.UUID                `json:"assessment_id"`
+	Bucket            *TimeBucket                        `json:"bucket,omitempty"`
+	Categories        *[]string                          `json:"categories,omitempty"`
+	CompareAsOf       *time.Time                         `json:"compare_as_of"`
+	ExecutivePanels   *[]ExecutivePanel                  `json:"executive_panels,omitempty"`
+	FirstPartyDivisor *ViewFilterInput_FirstPartyDivisor `json:"first_party_divisor"`
+	Framework         *ComplianceFramework               `json:"framework"`
+	PqcChokepoints    *[]string                          `json:"pqc_chokepoints,omitempty"`
+	PrecisionGate     *float32                           `json:"precision_gate"`
+	ProductIds        *[]openapi_types.UUID              `json:"product_ids,omitempty"`
+	ReportStem        *string                            `json:"report_stem"`
+	RepositoryId      *openapi_types.UUID                `json:"repository_id"`
+	RepositoryRefIds  *[]openapi_types.UUID              `json:"repository_ref_ids"`
+	TeamIds           *[]openapi_types.UUID              `json:"team_ids,omitempty"`
+	Window            *TimeWindow                        `json:"window"`
+}
+
+// ViewFilterInputFirstPartyDivisor0 defines model for .
+type ViewFilterInputFirstPartyDivisor0 = float32
+
+// ViewFilterInputFirstPartyDivisor1 defines model for .
+type ViewFilterInputFirstPartyDivisor1 = string
+
+// ViewFilterInput_FirstPartyDivisor defines model for ViewFilterInput.FirstPartyDivisor.
+type ViewFilterInput_FirstPartyDivisor struct {
+	union json.RawMessage
+}
+
+// ViewFilterOutput Scope (products, teams, category labels), the point in time, and for series a window and
+// bucket; `artifact_id` or `repository_id` names what a single-item view renders.
+type ViewFilterOutput struct {
+	ArtifactId        *openapi_types.UUID   `json:"artifact_id"`
+	AsOf              *time.Time            `json:"as_of"`
+	AssessmentId      *openapi_types.UUID   `json:"assessment_id"`
+	Bucket            *TimeBucket           `json:"bucket,omitempty"`
+	Categories        *[]string             `json:"categories,omitempty"`
+	CompareAsOf       *time.Time            `json:"compare_as_of"`
+	ExecutivePanels   *[]ExecutivePanel     `json:"executive_panels,omitempty"`
+	FirstPartyDivisor *string               `json:"first_party_divisor"`
+	Framework         *ComplianceFramework  `json:"framework"`
+	PqcChokepoints    *[]string             `json:"pqc_chokepoints,omitempty"`
+	PrecisionGate     *float32              `json:"precision_gate"`
+	ProductIds        *[]openapi_types.UUID `json:"product_ids,omitempty"`
+	ReportStem        *string               `json:"report_stem"`
+	RepositoryId      *openapi_types.UUID   `json:"repository_id"`
+	RepositoryRefIds  *[]openapi_types.UUID `json:"repository_ref_ids"`
+	TeamIds           *[]openapi_types.UUID `json:"team_ids,omitempty"`
+	Window            *TimeWindow           `json:"window"`
+}
 
 // ViewName defines model for ViewName.
 type ViewName string
@@ -2432,23 +2938,19 @@ type WorkItem struct {
 	FindingIds []openapi_types.UUID `json:"finding_ids"`
 	FixBranch  *string              `json:"fix_branch"`
 	FixCommit  *string              `json:"fix_commit"`
-
-	// Fork Where a fix is pushed: a private mirror of the upstream, or the repository itself.
-	Fork     *Fork        `json:"fork,omitempty"`
-	OpenedAt time.Time    `json:"opened_at"`
-	Patch    *ArtifactRef `json:"patch,omitempty"`
+	Fork       *Fork                `json:"fork"`
+	OpenedAt   time.Time            `json:"opened_at"`
+	Patch      *ArtifactRef         `json:"patch"`
 
 	// PatchRefusal Secret categories when recording withholds a patch for removed/context-line secrets; null on report-only calls and subsequent reads. Not persisted.
 	PatchRefusal    *string             `json:"patch_refusal"`
-	Report          *ArtifactRef        `json:"report,omitempty"`
+	Report          *ArtifactRef        `json:"report"`
 	ReportedBy      *openapi_types.UUID `json:"reported_by"`
 	RepositoryRefId openapi_types.UUID  `json:"repository_ref_id"`
 	Status          RemediationStatus   `json:"status"`
-	Strategy        *FixStrategy        `json:"strategy,omitempty"`
-
-	// Tracker A thing in another system: a merge request, a commit or a ticket, by URL or key.
-	Tracker    *ExternalRef       `json:"tracker,omitempty"`
-	WorkItemId openapi_types.UUID `json:"work_item_id"`
+	Strategy        *FixStrategy        `json:"strategy"`
+	Tracker         *ExternalRef        `json:"tracker"`
+	WorkItemId      openapi_types.UUID  `json:"work_item_id"`
 }
 
 // FindAdvisoryParams defines parameters for FindAdvisory.
@@ -2467,6 +2969,7 @@ type ListAssessmentsParams struct {
 	RepositoryIds   *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
 	Kind            *AssessmentKind       `form:"kind,omitempty" json:"kind,omitempty"`
 	Status          *string               `form:"status,omitempty" json:"status,omitempty"`
+	TargetPurl      *string               `form:"target_purl,omitempty" json:"target_purl,omitempty"`
 	Limit           *int                  `form:"limit,omitempty" json:"limit,omitempty"`
 	Cursor          *string               `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
@@ -2510,14 +3013,6 @@ type ListFindingsInParams struct {
 	Cursor        *string               `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
-// CountFindingsInParams defines parameters for CountFindingsIn.
-type CountFindingsInParams struct {
-	RepositoryIds *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
-	AsOf          *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
-	Exposure      *FindingExposure      `form:"exposure,omitempty" json:"exposure,omitempty"`
-	Severity      *[]string             `form:"severity,omitempty" json:"severity,omitempty"`
-}
-
 // ReviewQueueParams defines parameters for ReviewQueue.
 type ReviewQueueParams struct {
 	Status        *ReviewItemStatus     `form:"status,omitempty" json:"status,omitempty"`
@@ -2530,12 +3025,6 @@ type ReviewQueueParams struct {
 	Cursor        *string               `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
 
-// SummarizeFindingsInParams defines parameters for SummarizeFindingsIn.
-type SummarizeFindingsInParams struct {
-	RepositoryIds *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
-	AsOf          *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
-}
-
 // ListImpactsParams defines parameters for ListImpacts.
 type ListImpactsParams struct {
 	AdvisoryId      *openapi_types.UUID   `form:"advisory_id,omitempty" json:"advisory_id,omitempty"`
@@ -2543,50 +3032,6 @@ type ListImpactsParams struct {
 	Classification  *ImpactClassification `form:"classification,omitempty" json:"classification,omitempty"`
 	Limit           *int                  `form:"limit,omitempty" json:"limit,omitempty"`
 	Cursor          *string               `form:"cursor,omitempty" json:"cursor,omitempty"`
-}
-
-// GetInsightParams defines parameters for GetInsight.
-type GetInsightParams struct {
-	// Refresh Fold the view on demand, ignoring any stored census build.
-	Refresh         *bool                 `form:"refresh,omitempty" json:"refresh,omitempty"`
-	ProductId       *[]openapi_types.UUID `form:"product_id,omitempty" json:"product_id,omitempty"`
-	TeamId          *[]openapi_types.UUID `form:"team_id,omitempty" json:"team_id,omitempty"`
-	AsOf            *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
-	Bucket          *TimeBucket           `form:"bucket,omitempty" json:"bucket,omitempty"`
-	ArtifactId      *openapi_types.UUID   `form:"artifact_id,omitempty" json:"artifact_id,omitempty"`
-	RepositoryId    *openapi_types.UUID   `form:"repository_id,omitempty" json:"repository_id,omitempty"`
-	Category        *[]string             `form:"category,omitempty" json:"category,omitempty"`
-	WindowStart     *time.Time            `form:"window_start,omitempty" json:"window_start,omitempty"`
-	WindowEnd       *time.Time            `form:"window_end,omitempty" json:"window_end,omitempty"`
-	RepositoryRefId *[]openapi_types.UUID `form:"repository_ref_id,omitempty" json:"repository_ref_id,omitempty"`
-	Chokepoint      *[]string             `form:"chokepoint,omitempty" json:"chokepoint,omitempty"`
-	Framework       *ComplianceFramework  `form:"framework,omitempty" json:"framework,omitempty"`
-	PrecisionGate   *float32              `form:"precision_gate,omitempty" json:"precision_gate,omitempty"`
-
-	// ExecutivePanel executive-summary only: its optional panels (repeatable).
-	ExecutivePanel *[]ExecutivePanel `form:"executive_panel,omitempty" json:"executive_panel,omitempty"`
-}
-
-// GetInsightReportParams defines parameters for GetInsightReport.
-type GetInsightReportParams struct {
-	// Format markdown or html for every insight; csv for one with an export table.
-	Format          *ReportFormat         `form:"format,omitempty" json:"format,omitempty"`
-	ProductId       *[]openapi_types.UUID `form:"product_id,omitempty" json:"product_id,omitempty"`
-	TeamId          *[]openapi_types.UUID `form:"team_id,omitempty" json:"team_id,omitempty"`
-	AsOf            *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
-	Bucket          *TimeBucket           `form:"bucket,omitempty" json:"bucket,omitempty"`
-	ArtifactId      *openapi_types.UUID   `form:"artifact_id,omitempty" json:"artifact_id,omitempty"`
-	RepositoryId    *openapi_types.UUID   `form:"repository_id,omitempty" json:"repository_id,omitempty"`
-	Category        *[]string             `form:"category,omitempty" json:"category,omitempty"`
-	WindowStart     *time.Time            `form:"window_start,omitempty" json:"window_start,omitempty"`
-	WindowEnd       *time.Time            `form:"window_end,omitempty" json:"window_end,omitempty"`
-	RepositoryRefId *[]openapi_types.UUID `form:"repository_ref_id,omitempty" json:"repository_ref_id,omitempty"`
-	Chokepoint      *[]string             `form:"chokepoint,omitempty" json:"chokepoint,omitempty"`
-	Framework       *ComplianceFramework  `form:"framework,omitempty" json:"framework,omitempty"`
-	PrecisionGate   *float32              `form:"precision_gate,omitempty" json:"precision_gate,omitempty"`
-
-	// ExecutivePanel executive-summary only: its optional panels (repeatable).
-	ExecutivePanel *[]ExecutivePanel `form:"executive_panel,omitempty" json:"executive_panel,omitempty"`
 }
 
 // ListEventsParams defines parameters for ListEvents.
@@ -2658,7 +3103,8 @@ type ListRepositoryAssessmentsParams struct {
 
 // GetLatestRecordedAssessmentParams defines parameters for GetLatestRecordedAssessment.
 type GetLatestRecordedAssessmentParams struct {
-	Kind AssessmentKind `form:"kind" json:"kind"`
+	Kind       AssessmentKind `form:"kind" json:"kind"`
+	TargetPurl *string        `form:"target_purl,omitempty" json:"target_purl,omitempty"`
 }
 
 // ListFindingsParams defines parameters for ListFindings.
@@ -2732,11 +3178,17 @@ type RecordAssessmentJSONRequestBody = AssessmentRecordRequest
 // RecordTriageJSONRequestBody defines body for RecordTriage for application/json ContentType.
 type RecordTriageJSONRequestBody = TriageRecordBody
 
+// QueryDashboardJSONRequestBody defines body for QueryDashboard for application/json ContentType.
+type QueryDashboardJSONRequestBody = DashboardQuery
+
 // RestateJSONRequestBody defines body for Restate for application/json ContentType.
 type RestateJSONRequestBody = RestatementBody
 
 // DecideJSONRequestBody defines body for Decide for application/json ContentType.
 type DecideJSONRequestBody = DecisionBody
+
+// RecordOccurrenceClaimsJSONRequestBody defines body for RecordOccurrenceClaims for application/json ContentType.
+type RecordOccurrenceClaimsJSONRequestBody = OccurrenceClaimsBody
 
 // OnboardJSONRequestBody defines body for Onboard for application/json ContentType.
 type OnboardJSONRequestBody = OnboardingRequest
@@ -2777,14 +3229,26 @@ type RecordRemediationProgressJSONRequestBody = ProgressReport
 // RecordRemediationPullRequestJSONRequestBody defines body for RecordRemediationPullRequest for application/json ContentType.
 type RecordRemediationPullRequestJSONRequestBody = ExternalRef
 
+// RequestReportJSONRequestBody defines body for RequestReport for application/json ContentType.
+type RequestReportJSONRequestBody = ReportRequest
+
+// AttachBranchJSONRequestBody defines body for AttachBranch for application/json ContentType.
+type AttachBranchJSONRequestBody = BranchAttachment
+
 // SetOwnersJSONRequestBody defines body for SetOwners for application/json ContentType.
 type SetOwnersJSONRequestBody = Owners
 
 // RegisterRefJSONRequestBody defines body for RegisterRef for application/json ContentType.
 type RegisterRefJSONRequestBody = RefRegistration
 
+// MarkDefaultBranchJSONRequestBody defines body for MarkDefaultBranch for application/json ContentType.
+type MarkDefaultBranchJSONRequestBody = DefaultRefNaming
+
 // CorrectRepositoryUrlJSONRequestBody defines body for CorrectRepositoryUrl for application/json ContentType.
 type CorrectRepositoryUrlJSONRequestBody = UrlCorrection
+
+// ResolveRepositoriesJSONRequestBody defines body for ResolveRepositories for application/json ContentType.
+type ResolveRepositoriesJSONRequestBody = RepositoryResolutionRequest
 
 // RecordValidationJSONRequestBody defines body for RecordValidation for application/json ContentType.
 type RecordValidationJSONRequestBody = RecordValidation
@@ -2916,6 +3380,68 @@ func (t Assessment_Kind) MarshalJSON() ([]byte, error) {
 }
 
 func (t *Assessment_Kind) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
+// AsMeasure returns the union data inside the DashboardOrder_By as a Measure
+func (t DashboardOrder_By) AsMeasure() (Measure, error) {
+	var body Measure
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromMeasure overwrites any union data inside the DashboardOrder_By as the provided Measure
+func (t *DashboardOrder_By) FromMeasure(v Measure) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeMeasure performs a merge with any union data inside the DashboardOrder_By, using the provided Measure
+func (t *DashboardOrder_By) MergeMeasure(v Measure) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsDimension returns the union data inside the DashboardOrder_By as a Dimension
+func (t DashboardOrder_By) AsDimension() (Dimension, error) {
+	var body Dimension
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromDimension overwrites any union data inside the DashboardOrder_By as the provided Dimension
+func (t *DashboardOrder_By) FromDimension(v Dimension) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeDimension performs a merge with any union data inside the DashboardOrder_By, using the provided Dimension
+func (t *DashboardOrder_By) MergeDimension(v Dimension) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t DashboardOrder_By) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *DashboardOrder_By) UnmarshalJSON(b []byte) error {
 	err := t.union.UnmarshalJSON(b)
 	return err
 }
@@ -3416,6 +3942,68 @@ func (t *FindingView_Locations_Item) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsOccurrenceClaimInputCvssScore0 returns the union data inside the OccurrenceClaimInput_CvssScore as a OccurrenceClaimInputCvssScore0
+func (t OccurrenceClaimInput_CvssScore) AsOccurrenceClaimInputCvssScore0() (OccurrenceClaimInputCvssScore0, error) {
+	var body OccurrenceClaimInputCvssScore0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOccurrenceClaimInputCvssScore0 overwrites any union data inside the OccurrenceClaimInput_CvssScore as the provided OccurrenceClaimInputCvssScore0
+func (t *OccurrenceClaimInput_CvssScore) FromOccurrenceClaimInputCvssScore0(v OccurrenceClaimInputCvssScore0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOccurrenceClaimInputCvssScore0 performs a merge with any union data inside the OccurrenceClaimInput_CvssScore, using the provided OccurrenceClaimInputCvssScore0
+func (t *OccurrenceClaimInput_CvssScore) MergeOccurrenceClaimInputCvssScore0(v OccurrenceClaimInputCvssScore0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsOccurrenceClaimInputCvssScore1 returns the union data inside the OccurrenceClaimInput_CvssScore as a OccurrenceClaimInputCvssScore1
+func (t OccurrenceClaimInput_CvssScore) AsOccurrenceClaimInputCvssScore1() (OccurrenceClaimInputCvssScore1, error) {
+	var body OccurrenceClaimInputCvssScore1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromOccurrenceClaimInputCvssScore1 overwrites any union data inside the OccurrenceClaimInput_CvssScore as the provided OccurrenceClaimInputCvssScore1
+func (t *OccurrenceClaimInput_CvssScore) FromOccurrenceClaimInputCvssScore1(v OccurrenceClaimInputCvssScore1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeOccurrenceClaimInputCvssScore1 performs a merge with any union data inside the OccurrenceClaimInput_CvssScore, using the provided OccurrenceClaimInputCvssScore1
+func (t *OccurrenceClaimInput_CvssScore) MergeOccurrenceClaimInputCvssScore1(v OccurrenceClaimInputCvssScore1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t OccurrenceClaimInput_CvssScore) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *OccurrenceClaimInput_CvssScore) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // AsReviewReason returns the union data inside the ReviewItem_Reason as a ReviewReason
 func (t ReviewItem_Reason) AsReviewReason() (ReviewReason, error) {
 	var body ReviewReason
@@ -3540,6 +4128,68 @@ func (t *ReviewItem_Status) UnmarshalJSON(b []byte) error {
 	return err
 }
 
+// AsViewFilterInputFirstPartyDivisor0 returns the union data inside the ViewFilterInput_FirstPartyDivisor as a ViewFilterInputFirstPartyDivisor0
+func (t ViewFilterInput_FirstPartyDivisor) AsViewFilterInputFirstPartyDivisor0() (ViewFilterInputFirstPartyDivisor0, error) {
+	var body ViewFilterInputFirstPartyDivisor0
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromViewFilterInputFirstPartyDivisor0 overwrites any union data inside the ViewFilterInput_FirstPartyDivisor as the provided ViewFilterInputFirstPartyDivisor0
+func (t *ViewFilterInput_FirstPartyDivisor) FromViewFilterInputFirstPartyDivisor0(v ViewFilterInputFirstPartyDivisor0) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeViewFilterInputFirstPartyDivisor0 performs a merge with any union data inside the ViewFilterInput_FirstPartyDivisor, using the provided ViewFilterInputFirstPartyDivisor0
+func (t *ViewFilterInput_FirstPartyDivisor) MergeViewFilterInputFirstPartyDivisor0(v ViewFilterInputFirstPartyDivisor0) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsViewFilterInputFirstPartyDivisor1 returns the union data inside the ViewFilterInput_FirstPartyDivisor as a ViewFilterInputFirstPartyDivisor1
+func (t ViewFilterInput_FirstPartyDivisor) AsViewFilterInputFirstPartyDivisor1() (ViewFilterInputFirstPartyDivisor1, error) {
+	var body ViewFilterInputFirstPartyDivisor1
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromViewFilterInputFirstPartyDivisor1 overwrites any union data inside the ViewFilterInput_FirstPartyDivisor as the provided ViewFilterInputFirstPartyDivisor1
+func (t *ViewFilterInput_FirstPartyDivisor) FromViewFilterInputFirstPartyDivisor1(v ViewFilterInputFirstPartyDivisor1) error {
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeViewFilterInputFirstPartyDivisor1 performs a merge with any union data inside the ViewFilterInput_FirstPartyDivisor, using the provided ViewFilterInputFirstPartyDivisor1
+func (t *ViewFilterInput_FirstPartyDivisor) MergeViewFilterInputFirstPartyDivisor1(v ViewFilterInputFirstPartyDivisor1) error {
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t ViewFilterInput_FirstPartyDivisor) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *ViewFilterInput_FirstPartyDivisor) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
+
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
 
@@ -3631,6 +4281,12 @@ type ClientInterface interface {
 	// PackagesAffected request
 	PackagesAffected(ctx context.Context, advisoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AdvisoryImpact request
+	AdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// FillAdvisoryImpact request
+	FillAdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetArtifact request
 	GetArtifact(ctx context.Context, artifactId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3662,6 +4318,11 @@ type ClientInterface interface {
 
 	RecordTriage(ctx context.Context, assessmentId openapi_types.UUID, body RecordTriageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// QueryDashboardWithBody request with any body
+	QueryDashboardWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	QueryDashboard(ctx context.Context, body QueryDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDecision request
 	GetDecision(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3685,14 +4346,8 @@ type ClientInterface interface {
 	// ListFindingsIn request
 	ListFindingsIn(ctx context.Context, params *ListFindingsInParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CountFindingsIn request
-	CountFindingsIn(ctx context.Context, params *CountFindingsInParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ReviewQueue request
 	ReviewQueue(ctx context.Context, params *ReviewQueueParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SummarizeFindingsIn request
-	SummarizeFindingsIn(ctx context.Context, params *SummarizeFindingsInParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetFinding request
 	GetFinding(ctx context.Context, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3714,12 +4369,6 @@ type ClientInterface interface {
 	// ListImpacts request
 	ListImpacts(ctx context.Context, params *ListImpactsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetInsight request
-	GetInsight(ctx context.Context, name ViewName, params *GetInsightParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetInsightReport request
-	GetInsightReport(ctx context.Context, name ViewName, params *GetInsightReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetLayer request
 	GetLayer(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3728,6 +4377,11 @@ type ClientInterface interface {
 
 	// VerifyLayer request
 	VerifyLayer(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RecordOccurrenceClaimsWithBody request with any body
+	RecordOccurrenceClaimsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RecordOccurrenceClaims(ctx context.Context, body RecordOccurrenceClaimsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// OnboardWithBody request with any body
 	OnboardWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3804,6 +4458,9 @@ type ClientInterface interface {
 	// ListProductRefs request
 	ListProductRefs(ctx context.Context, productId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// Readyz request
+	Readyz(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRefsForRepositories request
 	ListRefsForRepositories(ctx context.Context, params *ListRefsForRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3842,6 +4499,17 @@ type ClientInterface interface {
 
 	RecordRemediationPullRequest(ctx context.Context, workItemId openapi_types.UUID, body RecordRemediationPullRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// RequestReportWithBody request with any body
+	RequestReportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	RequestReport(ctx context.Context, body RequestReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReport request
+	GetReport(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReportFile request
+	GetReportFile(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListRepositories request
 	ListRepositories(ctx context.Context, params *ListRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3853,6 +4521,11 @@ type ClientInterface interface {
 
 	// GetLatestRecordedAssessment request
 	GetLatestRecordedAssessment(ctx context.Context, repositoryId openapi_types.UUID, params *GetLatestRecordedAssessmentParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AttachBranchWithBody request with any body
+	AttachBranchWithBody(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	AttachBranch(ctx context.Context, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListRepositoryDecisions request
 	ListRepositoryDecisions(ctx context.Context, repositoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3897,6 +4570,11 @@ type ClientInterface interface {
 	// GetCurrentDefaultRef request
 	GetCurrentDefaultRef(ctx context.Context, repositoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// MarkDefaultBranchWithBody request with any body
+	MarkDefaultBranchWithBody(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	MarkDefaultBranch(ctx context.Context, repositoryId openapi_types.UUID, body MarkDefaultBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// CorrectRepositoryUrlWithBody request with any body
 	CorrectRepositoryUrlWithBody(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -3910,6 +4588,11 @@ type ClientInterface interface {
 
 	// ListWorkItems request
 	ListWorkItems(ctx context.Context, repositoryId openapi_types.UUID, params *ListWorkItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ResolveRepositoriesWithBody request with any body
+	ResolveRepositoriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	ResolveRepositories(ctx context.Context, body ResolveRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOwnedRepositories request
 	ListOwnedRepositories(ctx context.Context, teamId openapi_types.UUID, params *ListOwnedRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -3999,6 +4682,30 @@ func (c *RawClient) ExportAdvisoryImpacts(ctx context.Context, advisoryId openap
 
 func (c *RawClient) PackagesAffected(ctx context.Context, advisoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPackagesAffectedRequest(c.Server, advisoryId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdvisoryImpactRequest(c.Server, identifier)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) FillAdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewFillAdvisoryImpactRequest(c.Server, identifier)
 	if err != nil {
 		return nil, err
 	}
@@ -4141,6 +4848,30 @@ func (c *RawClient) RecordTriage(ctx context.Context, assessmentId openapi_types
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) QueryDashboardWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryDashboardRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) QueryDashboard(ctx context.Context, body QueryDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewQueryDashboardRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) GetDecision(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetDecisionRequest(c.Server, decisionId)
 	if err != nil {
@@ -4237,32 +4968,8 @@ func (c *RawClient) ListFindingsIn(ctx context.Context, params *ListFindingsInPa
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) CountFindingsIn(ctx context.Context, params *CountFindingsInParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCountFindingsInRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *RawClient) ReviewQueue(ctx context.Context, params *ReviewQueueParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewReviewQueueRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *RawClient) SummarizeFindingsIn(ctx context.Context, params *SummarizeFindingsInParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSummarizeFindingsInRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -4357,30 +5064,6 @@ func (c *RawClient) ListImpacts(ctx context.Context, params *ListImpactsParams, 
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) GetInsight(ctx context.Context, name ViewName, params *GetInsightParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInsightRequest(c.Server, name, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *RawClient) GetInsightReport(ctx context.Context, name ViewName, params *GetInsightReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInsightReportRequest(c.Server, name, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *RawClient) GetLayer(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLayerRequest(c.Server, layerId)
 	if err != nil {
@@ -4407,6 +5090,30 @@ func (c *RawClient) ListEvents(ctx context.Context, layerId openapi_types.UUID, 
 
 func (c *RawClient) VerifyLayer(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewVerifyLayerRequest(c.Server, layerId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RecordOccurrenceClaimsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRecordOccurrenceClaimsRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RecordOccurrenceClaims(ctx context.Context, body RecordOccurrenceClaimsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRecordOccurrenceClaimsRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -4753,6 +5460,18 @@ func (c *RawClient) ListProductRefs(ctx context.Context, productId openapi_types
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) Readyz(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReadyzRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) ListRefsForRepositories(ctx context.Context, params *ListRefsForRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRefsForRepositoriesRequest(c.Server, params)
 	if err != nil {
@@ -4921,6 +5640,54 @@ func (c *RawClient) RecordRemediationPullRequest(ctx context.Context, workItemId
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) RequestReportWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestReportRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) RequestReport(ctx context.Context, body RequestReportJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestReportRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetReport(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReportRequest(c.Server, orderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) GetReportFile(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReportFileRequest(c.Server, orderId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) ListRepositories(ctx context.Context, params *ListRepositoriesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListRepositoriesRequest(c.Server, params)
 	if err != nil {
@@ -4959,6 +5726,30 @@ func (c *RawClient) ListRepositoryAssessments(ctx context.Context, repositoryId 
 
 func (c *RawClient) GetLatestRecordedAssessment(ctx context.Context, repositoryId openapi_types.UUID, params *GetLatestRecordedAssessmentParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetLatestRecordedAssessmentRequest(c.Server, repositoryId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AttachBranchWithBody(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAttachBranchRequestWithBody(c.Server, repositoryId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) AttachBranch(ctx context.Context, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAttachBranchRequest(c.Server, repositoryId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5149,6 +5940,30 @@ func (c *RawClient) GetCurrentDefaultRef(ctx context.Context, repositoryId opena
 	return c.Client.Do(req)
 }
 
+func (c *RawClient) MarkDefaultBranchWithBody(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkDefaultBranchRequestWithBody(c.Server, repositoryId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) MarkDefaultBranch(ctx context.Context, repositoryId openapi_types.UUID, body MarkDefaultBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewMarkDefaultBranchRequest(c.Server, repositoryId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *RawClient) CorrectRepositoryUrlWithBody(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCorrectRepositoryUrlRequestWithBody(c.Server, repositoryId, contentType, body)
 	if err != nil {
@@ -5199,6 +6014,30 @@ func (c *RawClient) VerifyRepository(ctx context.Context, repositoryId openapi_t
 
 func (c *RawClient) ListWorkItems(ctx context.Context, repositoryId openapi_types.UUID, params *ListWorkItemsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListWorkItemsRequest(c.Server, repositoryId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ResolveRepositoriesWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveRepositoriesRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) ResolveRepositories(ctx context.Context, body ResolveRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewResolveRepositoriesRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -5550,6 +6389,74 @@ func NewPackagesAffectedRequest(server string, advisoryId openapi_types.UUID) (*
 	return req, nil
 }
 
+// NewAdvisoryImpactRequest generates requests for AdvisoryImpact
+func NewAdvisoryImpactRequest(server string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/advisories/%s/impact", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewFillAdvisoryImpactRequest generates requests for FillAdvisoryImpact
+func NewFillAdvisoryImpactRequest(server string, identifier string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "identifier", runtime.ParamLocationPath, identifier)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/advisories/%s/impact/fill", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetArtifactRequest generates requests for GetArtifact
 func NewGetArtifactRequest(server string, artifactId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -5731,6 +6638,22 @@ func NewListAssessmentsRequest(server string, params *ListAssessmentsParams) (*h
 		if params.Status != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "status", runtime.ParamLocationQuery, *params.Status); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.TargetPurl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "target_purl", runtime.ParamLocationQuery, *params.TargetPurl); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -5973,6 +6896,46 @@ func NewRecordTriageRequestWithBody(server string, assessmentId openapi_types.UU
 	}
 
 	operationPath := fmt.Sprintf("/v1/assessments/%s/triage-records", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewQueryDashboardRequest calls the generic QueryDashboard builder with application/json body
+func NewQueryDashboardRequest(server string, body QueryDashboardJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewQueryDashboardRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewQueryDashboardRequestWithBody generates requests for QueryDashboard with any type of body
+func NewQueryDashboardRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/dashboards:query")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -6516,103 +7479,6 @@ func NewListFindingsInRequest(server string, params *ListFindingsInParams) (*htt
 	return req, nil
 }
 
-// NewCountFindingsInRequest generates requests for CountFindingsIn
-func NewCountFindingsInRequest(server string, params *CountFindingsInParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/findings/count")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		queryValues := queryURL.Query()
-
-		if params.RepositoryIds != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ids", runtime.ParamLocationQuery, *params.RepositoryIds); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.AsOf != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "as_of", runtime.ParamLocationQuery, *params.AsOf); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Exposure != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "exposure", runtime.ParamLocationQuery, *params.Exposure); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Severity != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "severity", runtime.ParamLocationQuery, *params.Severity); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		queryURL.RawQuery = queryValues.Encode()
-	}
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewReviewQueueRequest generates requests for ReviewQueue
 func NewReviewQueueRequest(server string, params *ReviewQueueParams) (*http.Request, error) {
 	var err error
@@ -6750,71 +7616,6 @@ func NewReviewQueueRequest(server string, params *ReviewQueueParams) (*http.Requ
 		if params.Cursor != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "cursor", runtime.ParamLocationQuery, *params.Cursor); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		queryURL.RawQuery = queryValues.Encode()
-	}
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSummarizeFindingsInRequest generates requests for SummarizeFindingsIn
-func NewSummarizeFindingsInRequest(server string, params *SummarizeFindingsInParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/findings/summaries")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		queryValues := queryURL.Query()
-
-		if params.RepositoryIds != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ids", runtime.ParamLocationQuery, *params.RepositoryIds); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.AsOf != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "as_of", runtime.ParamLocationQuery, *params.AsOf); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -7128,566 +7929,6 @@ func NewListImpactsRequest(server string, params *ListImpactsParams) (*http.Requ
 	return req, nil
 }
 
-// NewGetInsightRequest generates requests for GetInsight
-func NewGetInsightRequest(server string, name ViewName, params *GetInsightParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "name", runtime.ParamLocationPath, name)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/insights/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		queryValues := queryURL.Query()
-
-		if params.Refresh != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "refresh", runtime.ParamLocationQuery, *params.Refresh); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.ProductId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "product_id", runtime.ParamLocationQuery, *params.ProductId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "team_id", runtime.ParamLocationQuery, *params.TeamId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.AsOf != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "as_of", runtime.ParamLocationQuery, *params.AsOf); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Bucket != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "bucket", runtime.ParamLocationQuery, *params.Bucket); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.ArtifactId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "artifact_id", runtime.ParamLocationQuery, *params.ArtifactId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.RepositoryId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_id", runtime.ParamLocationQuery, *params.RepositoryId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Category != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "category", runtime.ParamLocationQuery, *params.Category); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.WindowStart != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "window_start", runtime.ParamLocationQuery, *params.WindowStart); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.WindowEnd != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "window_end", runtime.ParamLocationQuery, *params.WindowEnd); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.RepositoryRefId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ref_id", runtime.ParamLocationQuery, *params.RepositoryRefId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Chokepoint != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "chokepoint", runtime.ParamLocationQuery, *params.Chokepoint); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Framework != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "framework", runtime.ParamLocationQuery, *params.Framework); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.PrecisionGate != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "precision_gate", runtime.ParamLocationQuery, *params.PrecisionGate); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.ExecutivePanel != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "executive_panel", runtime.ParamLocationQuery, *params.ExecutivePanel); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		queryURL.RawQuery = queryValues.Encode()
-	}
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetInsightReportRequest generates requests for GetInsightReport
-func NewGetInsightReportRequest(server string, name ViewName, params *GetInsightReportParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "name", runtime.ParamLocationPath, name)
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/insights/%s/report", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		queryValues := queryURL.Query()
-
-		if params.Format != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "format", runtime.ParamLocationQuery, *params.Format); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.ProductId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "product_id", runtime.ParamLocationQuery, *params.ProductId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.TeamId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "team_id", runtime.ParamLocationQuery, *params.TeamId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.AsOf != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "as_of", runtime.ParamLocationQuery, *params.AsOf); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Bucket != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "bucket", runtime.ParamLocationQuery, *params.Bucket); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.ArtifactId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "artifact_id", runtime.ParamLocationQuery, *params.ArtifactId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.RepositoryId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_id", runtime.ParamLocationQuery, *params.RepositoryId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Category != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "category", runtime.ParamLocationQuery, *params.Category); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.WindowStart != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "window_start", runtime.ParamLocationQuery, *params.WindowStart); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.WindowEnd != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "window_end", runtime.ParamLocationQuery, *params.WindowEnd); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.RepositoryRefId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ref_id", runtime.ParamLocationQuery, *params.RepositoryRefId); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Chokepoint != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "chokepoint", runtime.ParamLocationQuery, *params.Chokepoint); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.Framework != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "framework", runtime.ParamLocationQuery, *params.Framework); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.PrecisionGate != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "precision_gate", runtime.ParamLocationQuery, *params.PrecisionGate); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		if params.ExecutivePanel != nil {
-
-			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "executive_panel", runtime.ParamLocationQuery, *params.ExecutivePanel); err != nil {
-				return nil, err
-			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
-				return nil, err
-			} else {
-				for k, v := range parsed {
-					for _, v2 := range v {
-						queryValues.Add(k, v2)
-					}
-				}
-			}
-
-		}
-
-		queryURL.RawQuery = queryValues.Encode()
-	}
-
-	req, err := http.NewRequest("GET", queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetLayerRequest generates requests for GetLayer
 func NewGetLayerRequest(server string, layerId openapi_types.UUID) (*http.Request, error) {
 	var err error
@@ -7824,6 +8065,46 @@ func NewVerifyLayerRequest(server string, layerId openapi_types.UUID) (*http.Req
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewRecordOccurrenceClaimsRequest calls the generic RecordOccurrenceClaims builder with application/json body
+func NewRecordOccurrenceClaimsRequest(server string, body RecordOccurrenceClaimsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRecordOccurrenceClaimsRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewRecordOccurrenceClaimsRequestWithBody generates requests for RecordOccurrenceClaims with any type of body
+func NewRecordOccurrenceClaimsRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/occurrence-claims")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -8713,6 +8994,33 @@ func NewListProductRefsRequest(server string, productId openapi_types.UUID) (*ht
 	return req, nil
 }
 
+// NewReadyzRequest generates requests for Readyz
+func NewReadyzRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/readyz")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListRefsForRepositoriesRequest generates requests for ListRefsForRepositories
 func NewListRefsForRepositoriesRequest(server string, params *ListRefsForRepositoriesParams) (*http.Request, error) {
 	var err error
@@ -9228,6 +9536,114 @@ func NewRecordRemediationPullRequestRequestWithBody(server string, workItemId op
 	return req, nil
 }
 
+// NewRequestReportRequest calls the generic RequestReport builder with application/json body
+func NewRequestReportRequest(server string, body RequestReportJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRequestReportRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewRequestReportRequestWithBody generates requests for RequestReport with any type of body
+func NewRequestReportRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reports")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetReportRequest generates requests for GetReport
+func NewGetReportRequest(server string, orderId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "order_id", runtime.ParamLocationPath, orderId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reports/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetReportFileRequest generates requests for GetReportFile
+func NewGetReportFileRequest(server string, orderId openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "order_id", runtime.ParamLocationPath, orderId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/reports/%s/file", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListRepositoriesRequest generates requests for ListRepositories
 func NewListRepositoriesRequest(server string, params *ListRepositoriesParams) (*http.Request, error) {
 	var err error
@@ -9456,6 +9872,22 @@ func NewGetLatestRecordedAssessmentRequest(server string, repositoryId openapi_t
 			}
 		}
 
+		if params.TargetPurl != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "target_purl", runtime.ParamLocationQuery, *params.TargetPurl); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		queryURL.RawQuery = queryValues.Encode()
 	}
 
@@ -9463,6 +9895,53 @@ func NewGetLatestRecordedAssessmentRequest(server string, repositoryId openapi_t
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewAttachBranchRequest calls the generic AttachBranch builder with application/json body
+func NewAttachBranchRequest(server string, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAttachBranchRequestWithBody(server, repositoryId, "application/json", bodyReader)
+}
+
+// NewAttachBranchRequestWithBody generates requests for AttachBranch with any type of body
+func NewAttachBranchRequestWithBody(server string, repositoryId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "repository_id", runtime.ParamLocationPath, repositoryId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/repositories/%s/branches", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -10213,6 +10692,53 @@ func NewGetCurrentDefaultRefRequest(server string, repositoryId openapi_types.UU
 	return req, nil
 }
 
+// NewMarkDefaultBranchRequest calls the generic MarkDefaultBranch builder with application/json body
+func NewMarkDefaultBranchRequest(server string, repositoryId openapi_types.UUID, body MarkDefaultBranchJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewMarkDefaultBranchRequestWithBody(server, repositoryId, "application/json", bodyReader)
+}
+
+// NewMarkDefaultBranchRequestWithBody generates requests for MarkDefaultBranch with any type of body
+func NewMarkDefaultBranchRequestWithBody(server string, repositoryId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithLocation("simple", false, "repository_id", runtime.ParamLocationPath, repositoryId)
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/repositories/%s/refs/default", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewCorrectRepositoryUrlRequest calls the generic CorrectRepositoryUrl builder with application/json body
 func NewCorrectRepositoryUrlRequest(server string, repositoryId openapi_types.UUID, body CorrectRepositoryUrlJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -10466,6 +10992,46 @@ func NewListWorkItemsRequest(server string, repositoryId openapi_types.UUID, par
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewResolveRepositoriesRequest calls the generic ResolveRepositories builder with application/json body
+func NewResolveRepositoriesRequest(server string, body ResolveRepositoriesJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewResolveRepositoriesRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewResolveRepositoriesRequestWithBody generates requests for ResolveRepositories with any type of body
+func NewResolveRepositoriesRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/repositories:resolve")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -10891,6 +11457,12 @@ type ClientWithResponsesInterface interface {
 	// PackagesAffectedWithResponse request
 	PackagesAffectedWithResponse(ctx context.Context, advisoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PackagesAffectedResponse, error)
 
+	// AdvisoryImpactWithResponse request
+	AdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*AdvisoryImpactResponse, error)
+
+	// FillAdvisoryImpactWithResponse request
+	FillAdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*FillAdvisoryImpactResponse, error)
+
 	// GetArtifactWithResponse request
 	GetArtifactWithResponse(ctx context.Context, artifactId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetArtifactResponse, error)
 
@@ -10922,6 +11494,11 @@ type ClientWithResponsesInterface interface {
 
 	RecordTriageWithResponse(ctx context.Context, assessmentId openapi_types.UUID, body RecordTriageJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordTriageResponse, error)
 
+	// QueryDashboardWithBodyWithResponse request with any body
+	QueryDashboardWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryDashboardResponse, error)
+
+	QueryDashboardWithResponse(ctx context.Context, body QueryDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryDashboardResponse, error)
+
 	// GetDecisionWithResponse request
 	GetDecisionWithResponse(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDecisionResponse, error)
 
@@ -10945,14 +11522,8 @@ type ClientWithResponsesInterface interface {
 	// ListFindingsInWithResponse request
 	ListFindingsInWithResponse(ctx context.Context, params *ListFindingsInParams, reqEditors ...RequestEditorFn) (*ListFindingsInResponse, error)
 
-	// CountFindingsInWithResponse request
-	CountFindingsInWithResponse(ctx context.Context, params *CountFindingsInParams, reqEditors ...RequestEditorFn) (*CountFindingsInResponse, error)
-
 	// ReviewQueueWithResponse request
 	ReviewQueueWithResponse(ctx context.Context, params *ReviewQueueParams, reqEditors ...RequestEditorFn) (*ReviewQueueResponse, error)
-
-	// SummarizeFindingsInWithResponse request
-	SummarizeFindingsInWithResponse(ctx context.Context, params *SummarizeFindingsInParams, reqEditors ...RequestEditorFn) (*SummarizeFindingsInResponse, error)
 
 	// GetFindingWithResponse request
 	GetFindingWithResponse(ctx context.Context, findingId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetFindingResponse, error)
@@ -10974,12 +11545,6 @@ type ClientWithResponsesInterface interface {
 	// ListImpactsWithResponse request
 	ListImpactsWithResponse(ctx context.Context, params *ListImpactsParams, reqEditors ...RequestEditorFn) (*ListImpactsResponse, error)
 
-	// GetInsightWithResponse request
-	GetInsightWithResponse(ctx context.Context, name ViewName, params *GetInsightParams, reqEditors ...RequestEditorFn) (*GetInsightResponse, error)
-
-	// GetInsightReportWithResponse request
-	GetInsightReportWithResponse(ctx context.Context, name ViewName, params *GetInsightReportParams, reqEditors ...RequestEditorFn) (*GetInsightReportResponse, error)
-
 	// GetLayerWithResponse request
 	GetLayerWithResponse(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetLayerResponse, error)
 
@@ -10988,6 +11553,11 @@ type ClientWithResponsesInterface interface {
 
 	// VerifyLayerWithResponse request
 	VerifyLayerWithResponse(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*VerifyLayerResponse, error)
+
+	// RecordOccurrenceClaimsWithBodyWithResponse request with any body
+	RecordOccurrenceClaimsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordOccurrenceClaimsResponse, error)
+
+	RecordOccurrenceClaimsWithResponse(ctx context.Context, body RecordOccurrenceClaimsJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordOccurrenceClaimsResponse, error)
 
 	// OnboardWithBodyWithResponse request with any body
 	OnboardWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*OnboardResponse, error)
@@ -11064,6 +11634,9 @@ type ClientWithResponsesInterface interface {
 	// ListProductRefsWithResponse request
 	ListProductRefsWithResponse(ctx context.Context, productId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListProductRefsResponse, error)
 
+	// ReadyzWithResponse request
+	ReadyzWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReadyzResponse, error)
+
 	// ListRefsForRepositoriesWithResponse request
 	ListRefsForRepositoriesWithResponse(ctx context.Context, params *ListRefsForRepositoriesParams, reqEditors ...RequestEditorFn) (*ListRefsForRepositoriesResponse, error)
 
@@ -11102,6 +11675,17 @@ type ClientWithResponsesInterface interface {
 
 	RecordRemediationPullRequestWithResponse(ctx context.Context, workItemId openapi_types.UUID, body RecordRemediationPullRequestJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordRemediationPullRequestResponse, error)
 
+	// RequestReportWithBodyWithResponse request with any body
+	RequestReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReportResponse, error)
+
+	RequestReportWithResponse(ctx context.Context, body RequestReportJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReportResponse, error)
+
+	// GetReportWithResponse request
+	GetReportWithResponse(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportResponse, error)
+
+	// GetReportFileWithResponse request
+	GetReportFileWithResponse(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportFileResponse, error)
+
 	// ListRepositoriesWithResponse request
 	ListRepositoriesWithResponse(ctx context.Context, params *ListRepositoriesParams, reqEditors ...RequestEditorFn) (*ListRepositoriesResponse, error)
 
@@ -11113,6 +11697,11 @@ type ClientWithResponsesInterface interface {
 
 	// GetLatestRecordedAssessmentWithResponse request
 	GetLatestRecordedAssessmentWithResponse(ctx context.Context, repositoryId openapi_types.UUID, params *GetLatestRecordedAssessmentParams, reqEditors ...RequestEditorFn) (*GetLatestRecordedAssessmentResponse, error)
+
+	// AttachBranchWithBodyWithResponse request with any body
+	AttachBranchWithBodyWithResponse(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachBranchResponse, error)
+
+	AttachBranchWithResponse(ctx context.Context, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachBranchResponse, error)
 
 	// ListRepositoryDecisionsWithResponse request
 	ListRepositoryDecisionsWithResponse(ctx context.Context, repositoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*ListRepositoryDecisionsResponse, error)
@@ -11157,6 +11746,11 @@ type ClientWithResponsesInterface interface {
 	// GetCurrentDefaultRefWithResponse request
 	GetCurrentDefaultRefWithResponse(ctx context.Context, repositoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetCurrentDefaultRefResponse, error)
 
+	// MarkDefaultBranchWithBodyWithResponse request with any body
+	MarkDefaultBranchWithBodyWithResponse(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkDefaultBranchResponse, error)
+
+	MarkDefaultBranchWithResponse(ctx context.Context, repositoryId openapi_types.UUID, body MarkDefaultBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkDefaultBranchResponse, error)
+
 	// CorrectRepositoryUrlWithBodyWithResponse request with any body
 	CorrectRepositoryUrlWithBodyWithResponse(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrectRepositoryUrlResponse, error)
 
@@ -11170,6 +11764,11 @@ type ClientWithResponsesInterface interface {
 
 	// ListWorkItemsWithResponse request
 	ListWorkItemsWithResponse(ctx context.Context, repositoryId openapi_types.UUID, params *ListWorkItemsParams, reqEditors ...RequestEditorFn) (*ListWorkItemsResponse, error)
+
+	// ResolveRepositoriesWithBodyWithResponse request with any body
+	ResolveRepositoriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResolveRepositoriesResponse, error)
+
+	ResolveRepositoriesWithResponse(ctx context.Context, body ResolveRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*ResolveRepositoriesResponse, error)
 
 	// ListOwnedRepositoriesWithResponse request
 	ListOwnedRepositoriesWithResponse(ctx context.Context, teamId openapi_types.UUID, params *ListOwnedRepositoriesParams, reqEditors ...RequestEditorFn) (*ListOwnedRepositoriesResponse, error)
@@ -11339,6 +11938,57 @@ func (r PackagesAffectedResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r PackagesAffectedResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AdvisoryImpactResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *ImpactAnswer
+	JSON401      *Problem
+	JSON404      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r AdvisoryImpactResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdvisoryImpactResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type FillAdvisoryImpactResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *RunBatch
+	JSON401      *Problem
+	JSON403      *Problem
+	JSON404      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r FillAdvisoryImpactResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r FillAdvisoryImpactResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -11575,6 +12225,29 @@ func (r RecordTriageResponse) StatusCode() int {
 	return 0
 }
 
+type QueryDashboardResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *DashboardResults
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r QueryDashboardResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r QueryDashboardResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type GetDecisionResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11746,30 +12419,6 @@ func (r ListFindingsInResponse) StatusCode() int {
 	return 0
 }
 
-type CountFindingsInResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *FindingCount
-	JSON401      *Problem
-	JSON422      *Problem
-}
-
-// Status returns HTTPResponse.Status
-func (r CountFindingsInResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CountFindingsInResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type ReviewQueueResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -11788,30 +12437,6 @@ func (r ReviewQueueResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r ReviewQueueResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type SummarizeFindingsInResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *[]FindingRollup
-	JSON401      *Problem
-	JSON422      *Problem
-}
-
-// Status returns HTTPResponse.Status
-func (r SummarizeFindingsInResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SummarizeFindingsInResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -11965,55 +12590,6 @@ func (r ListImpactsResponse) StatusCode() int {
 	return 0
 }
 
-type GetInsightResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON200      *ViewModel
-	JSON401      *Problem
-	JSON404      *Problem
-	JSON422      *Problem
-}
-
-// Status returns HTTPResponse.Status
-func (r GetInsightResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetInsightResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-type GetInsightReportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	JSON401      *Problem
-	JSON404      *Problem
-	JSON422      *Problem
-}
-
-// Status returns HTTPResponse.Status
-func (r GetInsightReportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetInsightReportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
 type GetLayerResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12089,12 +12665,39 @@ func (r VerifyLayerResponse) StatusCode() int {
 	return 0
 }
 
+type RecordOccurrenceClaimsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *OccurrenceClaimReport
+	JSON401      *Problem
+	JSON403      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r RecordOccurrenceClaimsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RecordOccurrenceClaimsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type OnboardResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	JSON200      *OnboardingResult
 	JSON401      *Problem
+	JSON404      *Problem
 	JSON422      *Problem
+	JSON502      *Problem
 }
 
 // Status returns HTTPResponse.Status
@@ -12119,6 +12722,7 @@ type PlanOnboardingResponse struct {
 	JSON200      *OnboardingPlan
 	JSON401      *Problem
 	JSON422      *Problem
+	JSON502      *Problem
 }
 
 // Status returns HTTPResponse.Status
@@ -12566,6 +13170,28 @@ func (r ListProductRefsResponse) StatusCode() int {
 	return 0
 }
 
+type ReadyzResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *interface{}
+}
+
+// Status returns HTTPResponse.Status
+func (r ReadyzResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReadyzResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ListRefsForRepositoriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12822,6 +13448,82 @@ func (r RecordRemediationPullRequestResponse) StatusCode() int {
 	return 0
 }
 
+type RequestReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Report
+	JSON202      *Report
+	JSON401      *Problem
+	JSON409      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r RequestReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RequestReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetReportResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *Report
+	JSON401      *Problem
+	JSON404      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReportResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReportResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetReportFileResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON401      *Problem
+	JSON404      *Problem
+	JSON409      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReportFileResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReportFileResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type ListRepositoriesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -12914,6 +13616,31 @@ func (r GetLatestRecordedAssessmentResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r GetLatestRecordedAssessmentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type AttachBranchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *RepositoryRef
+	JSON401      *Problem
+	JSON404      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r AttachBranchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AttachBranchResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -13243,6 +13970,31 @@ func (r GetCurrentDefaultRefResponse) StatusCode() int {
 	return 0
 }
 
+type MarkDefaultBranchResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *RepositoryRef
+	JSON401      *Problem
+	JSON409      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r MarkDefaultBranchResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r MarkDefaultBranchResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 type CorrectRepositoryUrlResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -13338,6 +14090,30 @@ func (r ListWorkItemsResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r ListWorkItemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ResolveRepositoriesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *[]RepositoryResolution
+	JSON401      *Problem
+	JSON422      *Problem
+}
+
+// Status returns HTTPResponse.Status
+func (r ResolveRepositoriesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ResolveRepositoriesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -13575,6 +14351,24 @@ func (c *ClientWithResponses) PackagesAffectedWithResponse(ctx context.Context, 
 	return ParsePackagesAffectedResponse(rsp)
 }
 
+// AdvisoryImpactWithResponse request returning *AdvisoryImpactResponse
+func (c *ClientWithResponses) AdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*AdvisoryImpactResponse, error) {
+	rsp, err := c.AdvisoryImpact(ctx, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdvisoryImpactResponse(rsp)
+}
+
+// FillAdvisoryImpactWithResponse request returning *FillAdvisoryImpactResponse
+func (c *ClientWithResponses) FillAdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*FillAdvisoryImpactResponse, error) {
+	rsp, err := c.FillAdvisoryImpact(ctx, identifier, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseFillAdvisoryImpactResponse(rsp)
+}
+
 // GetArtifactWithResponse request returning *GetArtifactResponse
 func (c *ClientWithResponses) GetArtifactWithResponse(ctx context.Context, artifactId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetArtifactResponse, error) {
 	rsp, err := c.GetArtifact(ctx, artifactId, reqEditors...)
@@ -13672,6 +14466,23 @@ func (c *ClientWithResponses) RecordTriageWithResponse(ctx context.Context, asse
 	return ParseRecordTriageResponse(rsp)
 }
 
+// QueryDashboardWithBodyWithResponse request with arbitrary body returning *QueryDashboardResponse
+func (c *ClientWithResponses) QueryDashboardWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*QueryDashboardResponse, error) {
+	rsp, err := c.QueryDashboardWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryDashboardResponse(rsp)
+}
+
+func (c *ClientWithResponses) QueryDashboardWithResponse(ctx context.Context, body QueryDashboardJSONRequestBody, reqEditors ...RequestEditorFn) (*QueryDashboardResponse, error) {
+	rsp, err := c.QueryDashboard(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseQueryDashboardResponse(rsp)
+}
+
 // GetDecisionWithResponse request returning *GetDecisionResponse
 func (c *ClientWithResponses) GetDecisionWithResponse(ctx context.Context, decisionId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetDecisionResponse, error) {
 	rsp, err := c.GetDecision(ctx, decisionId, reqEditors...)
@@ -13743,15 +14554,6 @@ func (c *ClientWithResponses) ListFindingsInWithResponse(ctx context.Context, pa
 	return ParseListFindingsInResponse(rsp)
 }
 
-// CountFindingsInWithResponse request returning *CountFindingsInResponse
-func (c *ClientWithResponses) CountFindingsInWithResponse(ctx context.Context, params *CountFindingsInParams, reqEditors ...RequestEditorFn) (*CountFindingsInResponse, error) {
-	rsp, err := c.CountFindingsIn(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCountFindingsInResponse(rsp)
-}
-
 // ReviewQueueWithResponse request returning *ReviewQueueResponse
 func (c *ClientWithResponses) ReviewQueueWithResponse(ctx context.Context, params *ReviewQueueParams, reqEditors ...RequestEditorFn) (*ReviewQueueResponse, error) {
 	rsp, err := c.ReviewQueue(ctx, params, reqEditors...)
@@ -13759,15 +14561,6 @@ func (c *ClientWithResponses) ReviewQueueWithResponse(ctx context.Context, param
 		return nil, err
 	}
 	return ParseReviewQueueResponse(rsp)
-}
-
-// SummarizeFindingsInWithResponse request returning *SummarizeFindingsInResponse
-func (c *ClientWithResponses) SummarizeFindingsInWithResponse(ctx context.Context, params *SummarizeFindingsInParams, reqEditors ...RequestEditorFn) (*SummarizeFindingsInResponse, error) {
-	rsp, err := c.SummarizeFindingsIn(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSummarizeFindingsInResponse(rsp)
 }
 
 // GetFindingWithResponse request returning *GetFindingResponse
@@ -13832,24 +14625,6 @@ func (c *ClientWithResponses) ListImpactsWithResponse(ctx context.Context, param
 	return ParseListImpactsResponse(rsp)
 }
 
-// GetInsightWithResponse request returning *GetInsightResponse
-func (c *ClientWithResponses) GetInsightWithResponse(ctx context.Context, name ViewName, params *GetInsightParams, reqEditors ...RequestEditorFn) (*GetInsightResponse, error) {
-	rsp, err := c.GetInsight(ctx, name, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetInsightResponse(rsp)
-}
-
-// GetInsightReportWithResponse request returning *GetInsightReportResponse
-func (c *ClientWithResponses) GetInsightReportWithResponse(ctx context.Context, name ViewName, params *GetInsightReportParams, reqEditors ...RequestEditorFn) (*GetInsightReportResponse, error) {
-	rsp, err := c.GetInsightReport(ctx, name, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetInsightReportResponse(rsp)
-}
-
 // GetLayerWithResponse request returning *GetLayerResponse
 func (c *ClientWithResponses) GetLayerWithResponse(ctx context.Context, layerId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetLayerResponse, error) {
 	rsp, err := c.GetLayer(ctx, layerId, reqEditors...)
@@ -13875,6 +14650,23 @@ func (c *ClientWithResponses) VerifyLayerWithResponse(ctx context.Context, layer
 		return nil, err
 	}
 	return ParseVerifyLayerResponse(rsp)
+}
+
+// RecordOccurrenceClaimsWithBodyWithResponse request with arbitrary body returning *RecordOccurrenceClaimsResponse
+func (c *ClientWithResponses) RecordOccurrenceClaimsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RecordOccurrenceClaimsResponse, error) {
+	rsp, err := c.RecordOccurrenceClaimsWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecordOccurrenceClaimsResponse(rsp)
+}
+
+func (c *ClientWithResponses) RecordOccurrenceClaimsWithResponse(ctx context.Context, body RecordOccurrenceClaimsJSONRequestBody, reqEditors ...RequestEditorFn) (*RecordOccurrenceClaimsResponse, error) {
+	rsp, err := c.RecordOccurrenceClaims(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRecordOccurrenceClaimsResponse(rsp)
 }
 
 // OnboardWithBodyWithResponse request with arbitrary body returning *OnboardResponse
@@ -14120,6 +14912,15 @@ func (c *ClientWithResponses) ListProductRefsWithResponse(ctx context.Context, p
 	return ParseListProductRefsResponse(rsp)
 }
 
+// ReadyzWithResponse request returning *ReadyzResponse
+func (c *ClientWithResponses) ReadyzWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ReadyzResponse, error) {
+	rsp, err := c.Readyz(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReadyzResponse(rsp)
+}
+
 // ListRefsForRepositoriesWithResponse request returning *ListRefsForRepositoriesResponse
 func (c *ClientWithResponses) ListRefsForRepositoriesWithResponse(ctx context.Context, params *ListRefsForRepositoriesParams, reqEditors ...RequestEditorFn) (*ListRefsForRepositoriesResponse, error) {
 	rsp, err := c.ListRefsForRepositories(ctx, params, reqEditors...)
@@ -14242,6 +15043,41 @@ func (c *ClientWithResponses) RecordRemediationPullRequestWithResponse(ctx conte
 	return ParseRecordRemediationPullRequestResponse(rsp)
 }
 
+// RequestReportWithBodyWithResponse request with arbitrary body returning *RequestReportResponse
+func (c *ClientWithResponses) RequestReportWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReportResponse, error) {
+	rsp, err := c.RequestReportWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestReportResponse(rsp)
+}
+
+func (c *ClientWithResponses) RequestReportWithResponse(ctx context.Context, body RequestReportJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReportResponse, error) {
+	rsp, err := c.RequestReport(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestReportResponse(rsp)
+}
+
+// GetReportWithResponse request returning *GetReportResponse
+func (c *ClientWithResponses) GetReportWithResponse(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportResponse, error) {
+	rsp, err := c.GetReport(ctx, orderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReportResponse(rsp)
+}
+
+// GetReportFileWithResponse request returning *GetReportFileResponse
+func (c *ClientWithResponses) GetReportFileWithResponse(ctx context.Context, orderId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetReportFileResponse, error) {
+	rsp, err := c.GetReportFile(ctx, orderId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReportFileResponse(rsp)
+}
+
 // ListRepositoriesWithResponse request returning *ListRepositoriesResponse
 func (c *ClientWithResponses) ListRepositoriesWithResponse(ctx context.Context, params *ListRepositoriesParams, reqEditors ...RequestEditorFn) (*ListRepositoriesResponse, error) {
 	rsp, err := c.ListRepositories(ctx, params, reqEditors...)
@@ -14276,6 +15112,23 @@ func (c *ClientWithResponses) GetLatestRecordedAssessmentWithResponse(ctx contex
 		return nil, err
 	}
 	return ParseGetLatestRecordedAssessmentResponse(rsp)
+}
+
+// AttachBranchWithBodyWithResponse request with arbitrary body returning *AttachBranchResponse
+func (c *ClientWithResponses) AttachBranchWithBodyWithResponse(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AttachBranchResponse, error) {
+	rsp, err := c.AttachBranchWithBody(ctx, repositoryId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachBranchResponse(rsp)
+}
+
+func (c *ClientWithResponses) AttachBranchWithResponse(ctx context.Context, repositoryId openapi_types.UUID, body AttachBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*AttachBranchResponse, error) {
+	rsp, err := c.AttachBranch(ctx, repositoryId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAttachBranchResponse(rsp)
 }
 
 // ListRepositoryDecisionsWithResponse request returning *ListRepositoryDecisionsResponse
@@ -14411,6 +15264,23 @@ func (c *ClientWithResponses) GetCurrentDefaultRefWithResponse(ctx context.Conte
 	return ParseGetCurrentDefaultRefResponse(rsp)
 }
 
+// MarkDefaultBranchWithBodyWithResponse request with arbitrary body returning *MarkDefaultBranchResponse
+func (c *ClientWithResponses) MarkDefaultBranchWithBodyWithResponse(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*MarkDefaultBranchResponse, error) {
+	rsp, err := c.MarkDefaultBranchWithBody(ctx, repositoryId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkDefaultBranchResponse(rsp)
+}
+
+func (c *ClientWithResponses) MarkDefaultBranchWithResponse(ctx context.Context, repositoryId openapi_types.UUID, body MarkDefaultBranchJSONRequestBody, reqEditors ...RequestEditorFn) (*MarkDefaultBranchResponse, error) {
+	rsp, err := c.MarkDefaultBranch(ctx, repositoryId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseMarkDefaultBranchResponse(rsp)
+}
+
 // CorrectRepositoryUrlWithBodyWithResponse request with arbitrary body returning *CorrectRepositoryUrlResponse
 func (c *ClientWithResponses) CorrectRepositoryUrlWithBodyWithResponse(ctx context.Context, repositoryId openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CorrectRepositoryUrlResponse, error) {
 	rsp, err := c.CorrectRepositoryUrlWithBody(ctx, repositoryId, contentType, body, reqEditors...)
@@ -14453,6 +15323,23 @@ func (c *ClientWithResponses) ListWorkItemsWithResponse(ctx context.Context, rep
 		return nil, err
 	}
 	return ParseListWorkItemsResponse(rsp)
+}
+
+// ResolveRepositoriesWithBodyWithResponse request with arbitrary body returning *ResolveRepositoriesResponse
+func (c *ClientWithResponses) ResolveRepositoriesWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ResolveRepositoriesResponse, error) {
+	rsp, err := c.ResolveRepositoriesWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveRepositoriesResponse(rsp)
+}
+
+func (c *ClientWithResponses) ResolveRepositoriesWithResponse(ctx context.Context, body ResolveRepositoriesJSONRequestBody, reqEditors ...RequestEditorFn) (*ResolveRepositoriesResponse, error) {
+	rsp, err := c.ResolveRepositories(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseResolveRepositoriesResponse(rsp)
 }
 
 // ListOwnedRepositoriesWithResponse request returning *ListOwnedRepositoriesResponse
@@ -14789,6 +15676,107 @@ func ParsePackagesAffectedResponse(rsp *http.Response) (*PackagesAffectedRespons
 			return nil, err
 		}
 		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdvisoryImpactResponse parses an HTTP response from a AdvisoryImpactWithResponse call
+func ParseAdvisoryImpactResponse(rsp *http.Response) (*AdvisoryImpactResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdvisoryImpactResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ImpactAnswer
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseFillAdvisoryImpactResponse parses an HTTP response from a FillAdvisoryImpactWithResponse call
+func ParseFillAdvisoryImpactResponse(rsp *http.Response) (*FillAdvisoryImpactResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &FillAdvisoryImpactResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RunBatch
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
@@ -15260,6 +16248,39 @@ func ParseRecordTriageResponse(rsp *http.Response) (*RecordTriageResponse, error
 	return response, nil
 }
 
+// ParseQueryDashboardResponse parses an HTTP response from a QueryDashboardWithResponse call
+func ParseQueryDashboardResponse(rsp *http.Response) (*QueryDashboardResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &QueryDashboardResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest DashboardResults
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetDecisionResponse parses an HTTP response from a GetDecisionWithResponse call
 func ParseGetDecisionResponse(rsp *http.Response) (*GetDecisionResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -15561,46 +16582,6 @@ func ParseListFindingsInResponse(rsp *http.Response) (*ListFindingsInResponse, e
 	return response, nil
 }
 
-// ParseCountFindingsInResponse parses an HTTP response from a CountFindingsInWithResponse call
-func ParseCountFindingsInResponse(rsp *http.Response) (*CountFindingsInResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CountFindingsInResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest FindingCount
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseReviewQueueResponse parses an HTTP response from a ReviewQueueWithResponse call
 func ParseReviewQueueResponse(rsp *http.Response) (*ReviewQueueResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -15617,46 +16598,6 @@ func ParseReviewQueueResponse(rsp *http.Response) (*ReviewQueueResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PageReviewCase
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSummarizeFindingsInResponse parses an HTTP response from a SummarizeFindingsInWithResponse call
-func ParseSummarizeFindingsInResponse(rsp *http.Response) (*SummarizeFindingsInResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SummarizeFindingsInResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []FindingRollup
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -15942,93 +16883,6 @@ func ParseListImpactsResponse(rsp *http.Response) (*ListImpactsResponse, error) 
 	return response, nil
 }
 
-// ParseGetInsightResponse parses an HTTP response from a GetInsightWithResponse call
-func ParseGetInsightResponse(rsp *http.Response) (*GetInsightResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetInsightResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ViewModel
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetInsightReportResponse parses an HTTP response from a GetInsightReportWithResponse call
-func ParseGetInsightReportResponse(rsp *http.Response) (*GetInsightReportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetInsightReportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest Problem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetLayerResponse parses an HTTP response from a GetLayerWithResponse call
 func ParseGetLayerResponse(rsp *http.Response) (*GetLayerResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -16170,6 +17024,53 @@ func ParseVerifyLayerResponse(rsp *http.Response) (*VerifyLayerResponse, error) 
 	return response, nil
 }
 
+// ParseRecordOccurrenceClaimsResponse parses an HTTP response from a RecordOccurrenceClaimsWithResponse call
+func ParseRecordOccurrenceClaimsResponse(rsp *http.Response) (*RecordOccurrenceClaimsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RecordOccurrenceClaimsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OccurrenceClaimReport
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseOnboardResponse parses an HTTP response from a OnboardWithResponse call
 func ParseOnboardResponse(rsp *http.Response) (*OnboardResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -16198,12 +17099,26 @@ func ParseOnboardResponse(rsp *http.Response) (*OnboardResponse, error) {
 		}
 		response.JSON401 = &dest
 
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest Problem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
 
 	}
 
@@ -16244,6 +17159,13 @@ func ParsePlanOnboardingResponse(rsp *http.Response) (*PlanOnboardingResponse, e
 			return nil, err
 		}
 		response.JSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON502 = &dest
 
 	}
 
@@ -17077,6 +17999,32 @@ func ParseListProductRefsResponse(rsp *http.Response) (*ListProductRefsResponse,
 	return response, nil
 }
 
+// ParseReadyzResponse parses an HTTP response from a ReadyzWithResponse call
+func ParseReadyzResponse(rsp *http.Response) (*ReadyzResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReadyzResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListRefsForRepositoriesResponse parses an HTTP response from a ListRefsForRepositoriesWithResponse call
 func ParseListRefsForRepositoriesResponse(rsp *http.Response) (*ListRefsForRepositoriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -17589,6 +18537,154 @@ func ParseRecordRemediationPullRequestResponse(rsp *http.Response) (*RecordRemed
 	return response, nil
 }
 
+// ParseRequestReportResponse parses an HTTP response from a RequestReportWithResponse call
+func ParseRequestReportResponse(rsp *http.Response) (*RequestReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RequestReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Report
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Report
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReportResponse parses an HTTP response from a GetReportWithResponse call
+func ParseGetReportResponse(rsp *http.Response) (*GetReportResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReportResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Report
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReportFileResponse parses an HTTP response from a GetReportFileWithResponse call
+func ParseGetReportFileResponse(rsp *http.Response) (*GetReportFileResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReportFileResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListRepositoriesResponse parses an HTTP response from a ListRepositoriesWithResponse call
 func ParseListRepositoriesResponse(rsp *http.Response) (*ListRepositoriesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -17732,6 +18828,53 @@ func ParseGetLatestRecordedAssessmentResponse(rsp *http.Response) (*GetLatestRec
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest Assessment
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAttachBranchResponse parses an HTTP response from a AttachBranchWithResponse call
+func ParseAttachBranchResponse(rsp *http.Response) (*AttachBranchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AttachBranchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RepositoryRef
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -18360,6 +19503,53 @@ func ParseGetCurrentDefaultRefResponse(rsp *http.Response) (*GetCurrentDefaultRe
 	return response, nil
 }
 
+// ParseMarkDefaultBranchResponse parses an HTTP response from a MarkDefaultBranchWithResponse call
+func ParseMarkDefaultBranchResponse(rsp *http.Response) (*MarkDefaultBranchResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &MarkDefaultBranchResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest RepositoryRef
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseCorrectRepositoryUrlResponse parses an HTTP response from a CorrectRepositoryUrlWithResponse call
 func ParseCorrectRepositoryUrlResponse(rsp *http.Response) (*CorrectRepositoryUrlResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -18531,6 +19721,46 @@ func ParseListWorkItemsResponse(rsp *http.Response) (*ListWorkItemsResponse, err
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest PageWorkItem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 401:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON401 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest Problem
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseResolveRepositoriesResponse parses an HTTP response from a ResolveRepositoriesWithResponse call
+func ParseResolveRepositoriesResponse(rsp *http.Response) (*ResolveRepositoriesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ResolveRepositoriesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []RepositoryResolution
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
