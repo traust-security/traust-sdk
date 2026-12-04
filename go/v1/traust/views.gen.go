@@ -3233,7 +3233,7 @@ type ValidationFuzzInsight struct {
 	// AsOf The filter's point in time; null reads the latest runs and verdicts.
 	AsOf *time.Time `json:"as_of"`
 
-	// Crashers Every crasher of those runs, highest CVSS first (unscored after scored), then proposed severity, repository URL and crasher id.
+	// Crashers Every crasher of those runs, highest CVSS first (unscored after scored), then proposed severity (none proposed after any), repository URL and crasher id.
 	Crashers []ValidationFuzzInsightCrasher `json:"crashers"`
 
 	// Gaps Every surface those runs left unfuzzed, by reason, then repository URL and surface.
@@ -3275,16 +3275,16 @@ type ValidationFuzzInsightCrasher struct {
 	// ReproducerSha256 Digest of the minimized crashing input's exact bytes.
 	ReproducerSha256 string `json:"reproducer_sha256"`
 
-	// Severity The producer's proposed severity; triage owns the severity.
-	Severity ValidationFuzzInsightCrasherSeverity `json:"severity"`
-	Target   string                               `json:"target"`
-	Title    string                               `json:"title"`
+	// Severity The producer's proposed severity; triage owns the severity. null: the crash proposed none, as a crasher carrying a challenged vector may (fuzz-report `severity_proposal`); traust-core scores that vector, never a severity the view invents.
+	Severity *ValidationFuzzInsightCrasherSeverity `json:"severity"`
+	Target   string                                `json:"target"`
+	Title    string                                `json:"title"`
 }
 
 // ValidationFuzzInsightCrasherCrashClass invariant_violation: a property the harness asserts failed (open redirect, integer wrap, path escape) without a crash. process_exit: the target exited the process (os.Exit, abort).
 type ValidationFuzzInsightCrasherCrashClass string
 
-// ValidationFuzzInsightCrasherSeverity The producer's proposed severity; triage owns the severity.
+// ValidationFuzzInsightCrasherSeverity The producer's proposed severity; triage owns the severity. null: the crash proposed none, as a crasher carrying a challenged vector may (fuzz-report `severity_proposal`); traust-core scores that vector, never a severity the view invents.
 type ValidationFuzzInsightCrasherSeverity string
 
 // ValidationFuzzInsightGap A surface a target's latest run left unfuzzed, and why.
