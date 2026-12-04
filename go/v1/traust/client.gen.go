@@ -447,11 +447,13 @@ const (
 
 // Defines values for Measure.
 const (
+	MeasureCvssSum        Measure = "cvss_sum"
 	MeasureFindings       Measure = "findings"
 	MeasureMedianOpenDays Measure = "median_open_days"
 	MeasureOldestOpenAge  Measure = "oldest_open_age"
 	MeasureRepositories   Measure = "repositories"
 	MeasureReviewItems    Measure = "review_items"
+	MeasureWorkItems      Measure = "work_items"
 )
 
 // Defines values for OccurrenceClaimOutcome.
@@ -731,6 +733,7 @@ const (
 	SubjectFindings     Subject = "findings"
 	SubjectRepositories Subject = "repositories"
 	SubjectReviewItems  Subject = "review_items"
+	SubjectWorkItems    Subject = "work_items"
 )
 
 // Defines values for SymbolConfidence.
