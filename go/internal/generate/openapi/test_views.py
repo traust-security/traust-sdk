@@ -40,6 +40,15 @@ class ViewComponentTest(unittest.TestCase):
         }
         self.assertEqual(openapi(node, "P"), {"type": "array", "items": {"type": "string"}})
 
+    def test_an_annotated_conditional_in_an_allof_is_dropped(self):
+        # a description on an if/then rule annotates it; it carries no structure
+        node = {"type": "object", "allOf": [{"description": "d", "if": {}, "then": {}}]}
+        self.assertEqual(openapi(node, "P"), {"type": "object"})
+
+    def test_a_described_structure_in_an_allof_still_stops_the_generator(self):
+        with self.assertRaises(SystemExit):
+            openapi({"allOf": [{"description": "d", "properties": {"a": {}}}]}, "P")
+
     def test_a_definition_composed_by_reference_is_that_definition(self):
         node = {"description": "d", "allOf": [{"$ref": "#/$defs/breakdown"}], "propertyNames": {}}
         self.assertEqual(

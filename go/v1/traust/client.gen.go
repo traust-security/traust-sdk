@@ -568,11 +568,11 @@ const (
 
 // Defines values for ReviewCaseKind.
 const (
-	ReviewCaseKindAwaitingSignoff      ReviewCaseKind = "awaiting_signoff"
-	ReviewCaseKindConflict             ReviewCaseKind = "conflict"
-	ReviewCaseKindFpOverridden         ReviewCaseKind = "fp_overridden"
-	ReviewCaseKindFpReassertionBlocked ReviewCaseKind = "fp_reassertion_blocked"
-	ReviewCaseKindNeedsReview          ReviewCaseKind = "needs_review"
+	AwaitingSignoff      ReviewCaseKind = "awaiting_signoff"
+	Conflict             ReviewCaseKind = "conflict"
+	FpOverridden         ReviewCaseKind = "fp_overridden"
+	FpReassertionBlocked ReviewCaseKind = "fp_reassertion_blocked"
+	NeedsReview          ReviewCaseKind = "needs_review"
 )
 
 // Defines values for ReviewItemStatus.
