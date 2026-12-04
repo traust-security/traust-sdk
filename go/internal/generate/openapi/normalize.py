@@ -118,6 +118,11 @@ NAMESPACED = (
     "Validity",
 )
 
+# The same pinning for an enum declared inline on a property: (schema, property, the type name
+# oapi-codegen gives it). CvssChallenge.status shares awaiting_signoff with ReviewCaseKind,
+# whose bare constant names oapi-codegen prefixed when the challenged vector joined the spec.
+NAMESPACED_PROPERTIES = (("CvssChallenge", "status", "CvssChallengeStatus"),)
+
 
 def _camel(value: str) -> str:
     return "".join(part.title() for part in value.replace("-", "_").split("_"))
@@ -138,6 +143,11 @@ def main(argv: list[str]) -> int:
             # A namespaced enum gone from the spec means its pinned constant names silently
             # revert to oapi-codegen's bare ones — a consumer-breaking rename. Refuse instead.
             raise SystemExit(f"normalize: namespaced enum {name} is gone from core's spec")
+        schema["x-enum-varnames"] = [name + _camel(value) for value in schema["enum"]]
+    for owner, prop, name in NAMESPACED_PROPERTIES:
+        schema = spec["components"]["schemas"].get(owner, {}).get("properties", {}).get(prop)
+        if schema is None or "enum" not in schema:
+            raise SystemExit(f"normalize: namespaced enum {owner}.{prop} is gone from core's spec")
         schema["x-enum-varnames"] = [name + _camel(value) for value in schema["enum"]]
     spec["openapi"] = "3.0.3"
     with open(argv[2], "w", encoding="utf-8") as handle:
