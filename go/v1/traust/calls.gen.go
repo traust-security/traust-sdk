@@ -1858,6 +1858,26 @@ func (c *Client) ReadFeedAll(ctx context.Context, params *ReadFeedParams) iter.S
 	}, page.After)
 }
 
+// Readyz is GET /v1/readyz: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) Readyz(ctx context.Context) (*interface{}, error) {
+	raw, err := c.ClientInterface.Readyz(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	response, err := ParseReadyzResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	return found, nil
+}
+
 // RecordAssessment is POST /v1/assessment-records: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) RecordAssessment(ctx context.Context, body RecordAssessmentJSONRequestBody) (*AssessmentRecordResult, error) {
 	raw, err := c.ClientInterface.RecordAssessment(ctx, body)
