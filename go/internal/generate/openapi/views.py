@@ -143,7 +143,11 @@ def openapi(node: Json, prefix: str) -> Json:
         if key in VALIDATION_ONLY or key == "$defs":
             continue
         if key == "allOf":
-            structural = [b for b in value if isinstance(b, dict) and set(b) - set(VALIDATION_ONLY)]
+            structural = [
+                b
+                for b in value
+                if isinstance(b, dict) and set(b) - set(VALIDATION_ONLY) - {"description"}
+            ]
             if len(structural) == 1 and set(structural[0]) == {"$ref"}:
                 out.update(openapi(structural[0], prefix))  # a def composed by reference
             elif structural:
