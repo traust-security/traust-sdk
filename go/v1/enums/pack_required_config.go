@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 6035e9ac20eef72deec044945d685b183c66440d. DO NOT EDIT.
+// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
 
 package enums
 
@@ -9,6 +9,7 @@ const (
 	PackRequiredConfigHome             PackRequiredConfig = "home"
 	PackRequiredConfigDatabase         PackRequiredConfig = "database"
 	PackRequiredConfigArtifacts        PackRequiredConfig = "artifacts"
+	PackRequiredConfigRetention        PackRequiredConfig = "retention"
 	PackRequiredConfigProcess          PackRequiredConfig = "process"
 	PackRequiredConfigHttp             PackRequiredConfig = "http"
 	PackRequiredConfigLogging          PackRequiredConfig = "logging"
@@ -38,6 +39,7 @@ func PackRequiredConfigValues() []PackRequiredConfig {
 		PackRequiredConfigHome,
 		PackRequiredConfigDatabase,
 		PackRequiredConfigArtifacts,
+		PackRequiredConfigRetention,
 		PackRequiredConfigProcess,
 		PackRequiredConfigHttp,
 		PackRequiredConfigLogging,
