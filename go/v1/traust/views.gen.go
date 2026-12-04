@@ -56,6 +56,34 @@ const (
 	ExecutiveSummaryInsightIsolationReviewPostureWeak        ExecutiveSummaryInsightIsolationReviewPosture = "weak"
 )
 
+// Defines values for FindingRecordsInsightCvssChallengeBasis.
+const (
+	FindingRecordsInsightCvssChallengeBasisCorrectedBase FindingRecordsInsightCvssChallengeBasis = "corrected_base"
+	FindingRecordsInsightCvssChallengeBasisEnvironmental FindingRecordsInsightCvssChallengeBasis = "environmental"
+)
+
+// Defines values for FindingRecordsInsightCvssChallengeSeverity.
+const (
+	FindingRecordsInsightCvssChallengeSeverityCritical      FindingRecordsInsightCvssChallengeSeverity = "critical"
+	FindingRecordsInsightCvssChallengeSeverityHigh          FindingRecordsInsightCvssChallengeSeverity = "high"
+	FindingRecordsInsightCvssChallengeSeverityInformational FindingRecordsInsightCvssChallengeSeverity = "informational"
+	FindingRecordsInsightCvssChallengeSeverityLow           FindingRecordsInsightCvssChallengeSeverity = "low"
+	FindingRecordsInsightCvssChallengeSeverityMedium        FindingRecordsInsightCvssChallengeSeverity = "medium"
+)
+
+// Defines values for FindingRecordsInsightCvssChallengeStatus.
+const (
+	FindingRecordsInsightCvssChallengeStatusApplied         FindingRecordsInsightCvssChallengeStatus = "applied"
+	FindingRecordsInsightCvssChallengeStatusAwaitingSignoff FindingRecordsInsightCvssChallengeStatus = "awaiting_signoff"
+)
+
+// Defines values for FindingRecordsInsightCvssDroppedMetricReason.
+const (
+	FindingRecordsInsightCvssDroppedMetricReasonCommitMismatch  FindingRecordsInsightCvssDroppedMetricReason = "commit_mismatch"
+	FindingRecordsInsightCvssDroppedMetricReasonMetricAbsent    FindingRecordsInsightCvssDroppedMetricReason = "metric_absent"
+	FindingRecordsInsightCvssDroppedMetricReasonVersionMismatch FindingRecordsInsightCvssDroppedMetricReason = "version_mismatch"
+)
+
 // Defines values for FindingRecordsInsightCvssStatementBand.
 const (
 	FindingRecordsInsightCvssStatementBandCritical      FindingRecordsInsightCvssStatementBand = "critical"
@@ -140,11 +168,13 @@ const (
 
 // Defines values for FindingRecordsInsightFindingCvssBasis.
 const (
-	FindingRecordsInsightFindingCvssBasisAuthority FindingRecordsInsightFindingCvssBasis = "authority"
-	FindingRecordsInsightFindingCvssBasisComputed  FindingRecordsInsightFindingCvssBasis = "computed"
-	FindingRecordsInsightFindingCvssBasisJudgement FindingRecordsInsightFindingCvssBasis = "judgement"
-	FindingRecordsInsightFindingCvssBasisScanner   FindingRecordsInsightFindingCvssBasis = "scanner"
-	FindingRecordsInsightFindingCvssBasisUnrated   FindingRecordsInsightFindingCvssBasis = "unrated"
+	FindingRecordsInsightFindingCvssBasisAuthority     FindingRecordsInsightFindingCvssBasis = "authority"
+	FindingRecordsInsightFindingCvssBasisComputed      FindingRecordsInsightFindingCvssBasis = "computed"
+	FindingRecordsInsightFindingCvssBasisCorrectedBase FindingRecordsInsightFindingCvssBasis = "corrected_base"
+	FindingRecordsInsightFindingCvssBasisEnvironmental FindingRecordsInsightFindingCvssBasis = "environmental"
+	FindingRecordsInsightFindingCvssBasisJudgement     FindingRecordsInsightFindingCvssBasis = "judgement"
+	FindingRecordsInsightFindingCvssBasisScanner       FindingRecordsInsightFindingCvssBasis = "scanner"
+	FindingRecordsInsightFindingCvssBasisUnrated       FindingRecordsInsightFindingCvssBasis = "unrated"
 )
 
 // Defines values for FindingRecordsInsightFindingCvssSeverity.
@@ -1260,6 +1290,49 @@ type ExposureInsightRollup struct {
 	Key *string `json:"key"`
 }
 
+// FindingRecordsInsightCvssChallenge An admitted challenged vector (triage, live validation or fuzzing), scored by Core's calculator. A raise applies at once; a lowering waits for a person's countersign (D17). On a new published Base vector Core re-applies its cited environmental metrics, rescores, and lists any metric whose evidence no longer binds in `dropped` (D18).
+type FindingRecordsInsightCvssChallenge struct {
+	// Basis `environmental` over an advisory's published Base vector, which stands; `corrected_base` for a finding with no advisory.
+	Basis FindingRecordsInsightCvssChallengeBasis `json:"basis"`
+
+	// DecisionId The decision that holds it.
+	DecisionId openapi_types.UUID `json:"decision_id"`
+
+	// Dropped Environmental metrics a re-application dropped; empty when none.
+	Dropped []FindingRecordsInsightCvssDroppedMetric `json:"dropped"`
+
+	// Score Never null: Core admits only a vector its calculator scores.
+	Score string `json:"score"`
+
+	// Severity The band Core's calculator gives the vector.
+	Severity FindingRecordsInsightCvssChallengeSeverity `json:"severity"`
+
+	// Status `applied`: the effective severity follows it (a raise, or a countersigned lowering). `awaiting_signoff`: a lowering waiting for a person's countersign; the severity it would replace stands.
+	Status FindingRecordsInsightCvssChallengeStatus `json:"status"`
+
+	// Vector The admitted vector; after a re-application, the cited environmental metrics on the current published Base vector.
+	Vector string `json:"vector"`
+}
+
+// FindingRecordsInsightCvssChallengeBasis `environmental` over an advisory's published Base vector, which stands; `corrected_base` for a finding with no advisory.
+type FindingRecordsInsightCvssChallengeBasis string
+
+// FindingRecordsInsightCvssChallengeSeverity The band Core's calculator gives the vector.
+type FindingRecordsInsightCvssChallengeSeverity string
+
+// FindingRecordsInsightCvssChallengeStatus `applied`: the effective severity follows it (a raise, or a countersigned lowering). `awaiting_signoff`: a lowering waiting for a person's countersign; the severity it would replace stands.
+type FindingRecordsInsightCvssChallengeStatus string
+
+// FindingRecordsInsightCvssDroppedMetric defines model for FindingRecordsInsightCvssDroppedMetric.
+type FindingRecordsInsightCvssDroppedMetric struct {
+	Metric     string                                       `json:"metric"`
+	PriorValue string                                       `json:"prior_value"`
+	Reason     FindingRecordsInsightCvssDroppedMetricReason `json:"reason"`
+}
+
+// FindingRecordsInsightCvssDroppedMetricReason defines model for FindingRecordsInsightCvssDroppedMetric.Reason.
+type FindingRecordsInsightCvssDroppedMetricReason string
+
 // FindingRecordsInsightCvssStatement One source's CVSS statement, as Core kept it: a stated score agrees with its vector (FIRST's formula), else it isn't kept.
 type FindingRecordsInsightCvssStatement struct {
 	// AcquiredAt When that document's content was first fetched; null for the scanner's.
@@ -1303,6 +1376,9 @@ type FindingRecordsInsightDecision struct {
 	ArtifactId     *openapi_types.UUID `json:"artifact_id"`
 	AssessmentId   *openapi_types.UUID `json:"assessment_id"`
 	AutoAcceptTier bool                `json:"auto_accept_tier"`
+
+	// ChallengedCvssVector The challenged vector the decision holds (decision.challenged_cvss_vector): a proposal Core admitted, a person's countersign of one, or Core's re-application on a new published Base vector. Never a score; null when none.
+	ChallengedCvssVector *string `json:"challenged_cvss_vector"`
 
 	// CreatedAt The stored record's (never null: the column is NOT NULL).
 	CreatedAt time.Time `json:"created_at"`
@@ -1426,8 +1502,11 @@ type FindingRecordsInsightFindingCvss struct {
 	// AuthorityScores Every authority's kept statement for the finding's advisory and its aliases, in ranking order; empty for a finding with no advisory.
 	AuthorityScores []FindingRecordsInsightCvssStatement `json:"authority_scores"`
 
-	// Basis Which source won the effective severity: `authority` is the selected authority statement's band.
+	// Basis Which source won the effective severity: `authority` is the selected authority statement's band; `environmental` (an advisory-backed finding) and `corrected_base` (a finding with no advisory) are an applied challenged vector's band (`challenge`).
 	Basis FindingRecordsInsightFindingCvssBasis `json:"basis"`
+
+	// Challenge The admitted challenged vector the finding's severity follows or awaits; null when none was admitted. `score`, `vector` and `selected` keep the occurrence's and the authority's Base statement visible beside it.
+	Challenge *FindingRecordsInsightCvssChallenge `json:"challenge"`
 
 	// Conflict True when two authorities' 3.x statements of the same version fall in different bands.
 	Conflict bool `json:"conflict"`
@@ -1445,7 +1524,7 @@ type FindingRecordsInsightFindingCvss struct {
 	Vector *string `json:"vector"`
 }
 
-// FindingRecordsInsightFindingCvssBasis Which source won the effective severity: `authority` is the selected authority statement's band.
+// FindingRecordsInsightFindingCvssBasis Which source won the effective severity: `authority` is the selected authority statement's band; `environmental` (an advisory-backed finding) and `corrected_base` (a finding with no advisory) are an applied challenged vector's band (`challenge`).
 type FindingRecordsInsightFindingCvssBasis string
 
 // FindingRecordsInsightFindingCvssSeverity The severity the vector computes; null when the vector doesn't parse.

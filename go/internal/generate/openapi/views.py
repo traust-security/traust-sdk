@@ -43,6 +43,9 @@ VALIDATION_ONLY = (
     "$comment",
 )
 
+# annotation keywords: what a subschema says about itself, never its shape
+ANNOTATIONS = ("description", "title")
+
 
 def pascal(value: str) -> str:
     return "".join(part[:1].upper() + part[1:] for part in value.replace("-", "_").split("_"))
@@ -143,7 +146,10 @@ def openapi(node: Json, prefix: str) -> Json:
         if key in VALIDATION_ONLY or key == "$defs":
             continue
         if key == "allOf":
-            structural = [b for b in value if isinstance(b, dict) and set(b) - set(VALIDATION_ONLY)]
+            # an annotation on a conditional (its description) carries no structure
+            structural = [
+                b for b in value if isinstance(b, dict) and set(b) - set(VALIDATION_ONLY) - set(ANNOTATIONS)
+            ]
             if len(structural) == 1 and set(structural[0]) == {"$ref"}:
                 out.update(openapi(structural[0], prefix))  # a def composed by reference
             elif structural:
