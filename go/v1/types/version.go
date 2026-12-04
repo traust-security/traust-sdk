@@ -1,6 +1,6 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts a35e80a1cc42e923b2b436da60a7041c8212c0ba. DO NOT EDIT.
 
 package types
 
 // ContractsRef is the pinned traust-contracts commit.
-const ContractsRef = "31d0d884672149e606934c2844ffcbf3bdd4b925"
+const ContractsRef = "a35e80a1cc42e923b2b436da60a7041c8212c0ba"

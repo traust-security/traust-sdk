@@ -6,6 +6,9 @@ import (
 	"context"
 	"log/slog"
 	"os"
+	"os/exec"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -24,6 +27,20 @@ func e2eClient(t *testing.T, tokens string) *traust.Client {
 		t.Fatal(err)
 	}
 	return client
+}
+
+// e2eAdmit queues a submitted order: Core stores it planned and only the engine's admission
+// queues it, so make e2e supplies TRAUST_E2E_ADMIT, which admits through Core's OpsService.admit.
+func e2eAdmit(t *testing.T, order traust.RunOrder) {
+	t.Helper()
+	admit := os.Getenv("TRAUST_E2E_ADMIT")
+	if admit == "" || order.Id == nil {
+		t.Fatalf("TRAUST_E2E_ADMIT and a submitted order are required; run make e2e (order=%+v)", order)
+	}
+	out, err := exec.Command("sh", "-c", admit+` "$1"`, "admit", order.Id.String()).CombinedOutput()
+	if err != nil || strings.TrimSpace(string(out)) != "queued" {
+		t.Fatalf("admitting %s: %v: %s", order.Id, err, out)
+	}
 }
 
 func TestE2ERunnerRunsASubmittedPackCommand(t *testing.T) {
@@ -46,6 +63,8 @@ func TestE2ERunnerRunsASubmittedPackCommand(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+
+	e2eAdmit(t, *want)
 
 	runner, err := NewRunner(RunnerConfig{
 		Client: e2eClient(t, "TRAUST_E2E_RUNNER_TOKEN_FILE"), Pack: pack, Executor: ProcessExecutor{},
@@ -103,6 +122,8 @@ func TestE2ERunnerResolvesEveryCommandParameter(t *testing.T) {
 	}
 
 	var argv []string
+	e2eAdmit(t, *want)
+
 	runner, err := NewRunner(RunnerConfig{
 		Client: e2eClient(t, "TRAUST_E2E_RUNNER_TOKEN_FILE"), Pack: pack,
 		Logger: slog.New(slog.NewTextHandler(os.Stderr, nil)),
@@ -120,8 +141,8 @@ func TestE2ERunnerResolvesEveryCommandParameter(t *testing.T) {
 	if err != nil || order == nil || *order.Id != *want.Id || order.State != traust.RunOrderStateSucceeded {
 		t.Fatalf("order=%+v err=%v", order, err)
 	}
-	if len(argv) != 8 || argv[0] != "python3" || argv[3] != want.Id.String() || argv[4] == "" ||
-		argv[5] != "smoke-role" || argv[6] != rule || argv[7] != repository {
+	if len(argv) != 9 || argv[0] != "python3" || argv[3] != want.Id.String() || argv[4] == "" ||
+		argv[5] != "smoke-role" || argv[6] != rule || argv[7] != repository || argv[8] != strconv.Itoa(order.LeaseGeneration) || order.LeaseGeneration < 1 {
 		t.Fatalf("resolved argv: %v", argv)
 	}
 	if idle, err := runner.RunOnce(ctx); err != nil || idle != nil {

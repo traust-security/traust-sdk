@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts a35e80a1cc42e923b2b436da60a7041c8212c0ba. DO NOT EDIT.
 
 package types
 
@@ -11,6 +11,26 @@ type Triage struct {
 	Summary         TriageSummary   `json:"summary"`
 	TriageCompleted string          `json:"triage_completed"`
 	TriageContext   TriageContext   `json:"triage_context"`
+}
+
+type ChallengedMetric struct {
+	Evidence  []map[string]interface{} `json:"evidence"`
+	Metric    string                   `json:"metric"`
+	Rationale string                   `json:"rationale"`
+	Value     string                   `json:"value"`
+}
+
+type ChallengedVector struct {
+	Metrics []ChallengedMetric `json:"metrics"`
+	Vector  string             `json:"vector"`
+}
+
+type FuzzChallengedVector struct {
+	Metrics interface{} `json:"metrics,omitempty"`
+}
+
+type TriageChallengedVector struct {
+	Metrics interface{} `json:"metrics,omitempty"`
 }
 
 type TriageContext struct {
@@ -33,6 +53,7 @@ type TriageFinding struct {
 	Absorbed          []string                   `json:"absorbed,omitempty"`
 	AccessLevel       interface{}                `json:"access_level,omitempty"`
 	Category          interface{}                `json:"category,omitempty"`
+	ChallengedVector  *ChallengedVector          `json:"challenged_vector,omitempty"`
 	ClaimedSeverity   interface{}                `json:"claimed_severity,omitempty"`
 	Component         interface{}                `json:"component,omitempty"`
 	Confidence        interface{}                `json:"confidence,omitempty"`
@@ -70,6 +91,7 @@ type TriageSummary struct {
 	Hardening       int                     `json:"hardening"`
 	InputCount      int                     `json:"input_count"`
 	NeedsManualTest *int                    `json:"needs_manual_test,omitempty"`
+	NotAffected     *int                    `json:"not_affected,omitempty"`
 	TruePositives   int                     `json:"true_positives"`
 	Undetermined    int                     `json:"undetermined"`
 }
@@ -82,9 +104,14 @@ type TriageSummaryBySeverity struct {
 	Medium        int  `json:"medium"`
 }
 
+type ValidationChallengedVector struct {
+	Metrics interface{} `json:"metrics,omitempty"`
+}
+
 type VoteBreakdown struct {
-	CannotVerify  int `json:"cannot_verify"`
-	FalsePositive int `json:"false_positive"`
-	Hardening     int `json:"hardening"`
-	TruePositive  int `json:"true_positive"`
+	CannotVerify  int  `json:"cannot_verify"`
+	FalsePositive int  `json:"false_positive"`
+	Hardening     int  `json:"hardening"`
+	NotAffected   *int `json:"not_affected,omitempty"`
+	TruePositive  int  `json:"true_positive"`
 }

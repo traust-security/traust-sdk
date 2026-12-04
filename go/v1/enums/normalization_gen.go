@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts a35e80a1cc42e923b2b436da60a7041c8212c0ba. DO NOT EDIT.
 
 package enums
 
@@ -17,6 +17,8 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 		"vuln-scan":        {replacements: []EnumValue{{Enum: "assessment_kind", Value: "vuln_scan"}}, count: 1},
 	},
 	"audit_profile":                     {},
+	"backport_status":                   {},
+	"backport_stop_reason":              {},
 	"below_range_candidate_kind":        {},
 	"below_range_gap_reason":            {},
 	"below_range_status":                {},
@@ -42,6 +44,7 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 	"compliance_target_resolves_via":    {},
 	"compliance_verdict":                {},
 	"compliance_verdict_source":         {},
+	"component_target_strategy":         {},
 	"cross_repo_propagation":            {},
 	"crypto_governance_class":           {},
 	"cve_replay_verdict":                {},
@@ -65,6 +68,7 @@ var enumNormalizationRegistry = map[string]map[string]Normalization{
 		"partially_resolved":    {single: EnumValue{Enum: "disposition_resolution", Value: "partially_resolved"}, count: 1, Dropped: true},
 		"regression_introduced": {replacements: []EnumValue{{Enum: "disposition_resolution", Value: "open"}, {Enum: "decision_reason", Value: "regression"}}, count: 2},
 	},
+	"divergence_reason":        {},
 	"doc_variance_disposition": {},
 	"doc_variance_kind":        {},
 	"ecosystem":                {},

@@ -1,4 +1,4 @@
-// Code generated from traust-contracts 31d0d884672149e606934c2844ffcbf3bdd4b925. DO NOT EDIT.
+// Code generated from traust-contracts a35e80a1cc42e923b2b436da60a7041c8212c0ba. DO NOT EDIT.
 
 package types
 
@@ -38,6 +38,18 @@ func EncodeAttackMappingArtifact(value AttackMapping) (Artifact[AttackMapping], 
 		return Artifact[AttackMapping]{}, err
 	}
 	return ParseAttackMappingArtifact(payload)
+}
+
+func ParseBackportReportArtifact(payload []byte) (Artifact[BackportReport], error) {
+	return ParseArtifact[BackportReport]("backport-report", payload)
+}
+
+func EncodeBackportReportArtifact(value BackportReport) (Artifact[BackportReport], error) {
+	payload, err := json.Marshal(value)
+	if err != nil {
+		return Artifact[BackportReport]{}, err
+	}
+	return ParseBackportReportArtifact(payload)
 }
 
 func ParseBelowRangePacketsArtifact(payload []byte) (Artifact[BelowRangePackets], error) {
