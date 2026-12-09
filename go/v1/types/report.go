@@ -1,4 +1,4 @@
-// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
+// Code generated from traust-contracts 09a4c484ad93c0d9aec215dbc3deaaa9d779ed2e. DO NOT EDIT.
 
 package types
 
@@ -219,6 +219,7 @@ type ReportFindingDependency struct {
 	Ecosystem        *enums.Ecosystem               `json:"ecosystem,omitempty"`
 	EvidenceLevel    *enums.DependencyEvidenceLevel `json:"evidence_level,omitempty"`
 	FixedVersion     *string                        `json:"fixed_version,omitempty"`
+	Fork             *bool                          `json:"fork,omitempty"`
 	ImpactArtifact   *string                        `json:"impact_artifact,omitempty"`
 	InstalledVersion *string                        `json:"installed_version,omitempty"`
 	Module           string                         `json:"module"`

@@ -120,8 +120,12 @@ NAMESPACED = (
 
 # The same pinning for an enum declared inline on a property: (schema, property, the type name
 # oapi-codegen gives it). CvssChallenge.status shares awaiting_signoff with ReviewCaseKind,
-# whose bare constant names oapi-codegen prefixed when the challenged vector joined the spec.
-NAMESPACED_PROPERTIES = (("CvssChallenge", "status", "CvssChallengeStatus"),)
+# whose bare constant names oapi-codegen prefixed when the challenged vector joined the spec;
+# CvssProductRelationship.category's CSAF categories are pinned before any other enum takes one.
+NAMESPACED_PROPERTIES = (
+    ("CvssChallenge", "status", "CvssChallengeStatus"),
+    ("CvssProductRelationship", "category", "CvssProductRelationshipCategory"),
+)
 
 
 def _camel(value: str) -> str:
