@@ -40,7 +40,8 @@ func reportWith(t *testing.T, finding, notAffected string) []byte {
 }
 
 // refusals lists every refusal in a validation error as "<instance location> <keyword>[ <property>]",
-// read from the validator's structured error rather than its message text.
+// read from the validator's structured error rather than its message text. A $ref only wraps its
+// target's refusals, and an anyOf's are its failed alternatives, so neither adds its own.
 func refusals(err error) []string {
 	var root *jsonschema.ValidationError
 	if !errors.As(err, &root) {
@@ -51,6 +52,10 @@ func refusals(err error) []string {
 	walk = func(e *jsonschema.ValidationError) {
 		at := "/" + strings.Join(e.InstanceLocation, "/")
 		switch k := e.ErrorKind.(type) {
+		case *kind.Reference:
+		case *kind.AnyOf:
+			out = append(out, at+" anyOf")
+			return
 		case *kind.Required:
 			for _, p := range k.Missing {
 				out = append(out, at+" required "+p)
@@ -81,7 +86,7 @@ func TestReportDependencyGap(t *testing.T) {
 		name        string
 		finding     string
 		notAffected string
-		wantRefusal string // one of the error's refusals; empty means valid
+		wantRefusal string // the error's only refusal; empty means valid
 	}{
 		{name: "undetermined over an eliminating impact row", finding: `,"advisory_backed":true,"dependency":` + gapped},
 		{name: "advisory_backed with no gap", finding: `,"advisory_backed":true,"dependency":{"advisory":"CVE-2024-0002","module":"golang.org/x/net"}`},
@@ -100,7 +105,7 @@ func TestReportDependencyGap(t *testing.T) {
 				}
 				return
 			}
-			if got := refusals(err); !slices.Contains(got, tt.wantRefusal) {
+			if got := refusals(err); !slices.Equal(got, []string{tt.wantRefusal}) {
 				t.Fatalf("refusals %q, want %q (err %v)", got, tt.wantRefusal, err)
 			}
 		})
