@@ -2,11 +2,18 @@ package types_test
 
 import (
 	"encoding/json"
+	"errors"
+	"slices"
 	"strings"
 	"testing"
 
+	"github.com/santhosh-tekuri/jsonschema/v6"
+	"github.com/santhosh-tekuri/jsonschema/v6/kind"
+
 	"github.com/traust-security/traust-sdk/go/v1/validate"
 )
+
+const gapped = `{"advisory":"CVE-2024-0001","module":"golang.org/x/net","ecosystem":"go","installed_version":"v0.33.0","classification":"version_not_in_range","evidence_level":"manifest","impact_artifact":"impact row: repo@abcdef0","gap":"undetermined"}`
 
 // reportWith is minimalReport with one finding carrying finding's extra members and the given
 // not_affected entries.
@@ -32,7 +39,40 @@ func reportWith(t *testing.T, finding, notAffected string) []byte {
 	return out
 }
 
-const gapped = `{"advisory":"CVE-2024-0001","module":"golang.org/x/net","ecosystem":"go","installed_version":"v0.33.0","classification":"version_not_in_range","evidence_level":"manifest","impact_artifact":"impact row: repo@abcdef0","gap":"undetermined"}`
+// refusals lists every refusal in a validation error as "<instance location> <keyword>[ <property>]",
+// read from the validator's structured error rather than its message text.
+func refusals(err error) []string {
+	var root *jsonschema.ValidationError
+	if !errors.As(err, &root) {
+		return nil
+	}
+	var out []string
+	var walk func(*jsonschema.ValidationError)
+	walk = func(e *jsonschema.ValidationError) {
+		at := "/" + strings.Join(e.InstanceLocation, "/")
+		switch k := e.ErrorKind.(type) {
+		case *kind.Required:
+			for _, p := range k.Missing {
+				out = append(out, at+" required "+p)
+			}
+		case *kind.AdditionalProperties:
+			for _, p := range k.Properties {
+				out = append(out, at+" additionalProperties "+p)
+			}
+		case *kind.Not:
+			out = append(out, at+" not")
+		default:
+			if path := k.KeywordPath(); len(path) > 0 {
+				out = append(out, at+" "+strings.Join(path, "/"))
+			}
+		}
+		for _, cause := range e.Causes {
+			walk(cause)
+		}
+	}
+	walk(root)
+	return out
+}
 
 // The report schema the SDK embeds (traust-contracts#213): a filed match's dependency may carry
 // gap undetermined over the impact row it overrides, and nowhere else.
@@ -41,27 +81,27 @@ func TestReportDependencyGap(t *testing.T) {
 		name        string
 		finding     string
 		notAffected string
-		wantErrAt   string // the refusal: instance location and reason; empty means valid
+		wantRefusal string // one of the error's refusals; empty means valid
 	}{
 		{name: "undetermined over an eliminating impact row", finding: `,"advisory_backed":true,"dependency":` + gapped},
 		{name: "advisory_backed with no gap", finding: `,"advisory_backed":true,"dependency":{"advisory":"CVE-2024-0002","module":"golang.org/x/net"}`},
-		{name: "a gap value the contract does not offer", finding: `,"dependency":` + strings.Replace(gapped, `"undetermined"`, `"applicable"`, 1), wantErrAt: "at '/findings/0/dependency/gap': value must be 'undetermined'"},
-		{name: "a gap without its impact row", finding: `,"dependency":{"advisory":"CVE-2024-0003","module":"x","classification":"version_not_in_range","gap":"undetermined"}`, wantErrAt: "at '/findings/0/dependency': missing property 'impact_artifact'"},
-		{name: "a gap over a classification that eliminates nothing", finding: `,"dependency":` + strings.Replace(gapped, "version_not_in_range", "affected", 1), wantErrAt: "at '/findings/0/dependency/classification': 'anyOf' failed"},
-		{name: "a gap on a not_affected entry", notAffected: `{"dependency":` + gapped + `,"rationale":"At or past the fix in every source's range."}`, wantErrAt: "at '/not_affected/0/dependency': 'not' failed"},
+		{name: "a gap value the contract does not offer", finding: `,"dependency":` + strings.Replace(gapped, `"undetermined"`, `"applicable"`, 1), wantRefusal: "/findings/0/dependency/gap enum"},
+		{name: "a gap without its impact row", finding: `,"dependency":{"advisory":"CVE-2024-0003","module":"x","classification":"version_not_in_range","gap":"undetermined"}`, wantRefusal: "/findings/0/dependency required impact_artifact"},
+		{name: "a gap without the classification it overrides", finding: `,"dependency":{"advisory":"CVE-2024-0004","module":"x","impact_artifact":"impact row: repo@abcdef0","gap":"undetermined"}`, wantRefusal: "/findings/0/dependency required classification"},
+		{name: "a gap over a classification that eliminates nothing", finding: `,"dependency":` + strings.Replace(gapped, "version_not_in_range", "affected", 1), wantRefusal: "/findings/0/dependency/classification anyOf"},
+		{name: "a gap on a not_affected entry", notAffected: `{"dependency":` + gapped + `,"rationale":"At or past the fix in every source's range."}`, wantRefusal: "/not_affected/0/dependency not"},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
 			err := validate.Validate("report", reportWith(t, tt.finding, tt.notAffected))
-			if tt.wantErrAt == "" {
+			if tt.wantRefusal == "" {
 				if err != nil {
 					t.Fatalf("refused: %v", err)
 				}
 				return
 			}
-			if err == nil || !strings.Contains(err.Error(), tt.wantErrAt) {
-				t.Fatalf("err = %v, want %q", err, tt.wantErrAt)
-
+			if got := refusals(err); !slices.Contains(got, tt.wantRefusal) {
+				t.Fatalf("refusals %q, want %q (err %v)", got, tt.wantRefusal, err)
 			}
 		})
 	}
