@@ -11,10 +11,13 @@ const generatedSource = `package traust
 
 type Source string
 
+type Other string
+
 const (
 	SourceVendor Source = "vendor"
 	SourceNist   Source = "nist"
 	lower        Source = "x"
+	OtherVendor  Other  = "vendor"
 )
 
 var SourceVar = 1
@@ -54,7 +57,7 @@ func TestRenderRefusesAStaleTable(t *testing.T) {
 		{"retired name generated again", retiredConst{"SourceNist", "Source", "red-hat", "SourceVendor", "why"}, generatedSource, "generated again"},
 		{"type no longer generated", retiredConst{"GoneRedHat", "Gone", "red-hat", "SourceVendor", "why"}, generatedSource, "type Gone is not generated"},
 		{"replacement no longer generated", retiredConst{"SourceRedHat", "Source", "red-hat", "SourceMissing", "why"}, generatedSource, "is not a generated Source"},
-		{"replacement of another type", retiredConst{"SourceRedHat", "Source", "red-hat", "SourceVar", "why"}, generatedSource, "is not a generated Source"},
+		{"replacement of another type", retiredConst{"SourceRedHat", "Source", "red-hat", "OtherVendor", "why"}, generatedSource, "OtherVendor replaces SourceRedHat but is not a generated Source"},
 		{"wire value generated again", retiredConst{"SourceOldNist", "Source", "nist", "SourceVendor", "why"}, generatedSource, `value "nist" is still generated as SourceNist`},
 	}
 	for _, tt := range tests {

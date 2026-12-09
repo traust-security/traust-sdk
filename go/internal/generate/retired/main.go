@@ -16,11 +16,6 @@ import (
 	"strconv"
 )
 
-// A retired constant: its enum type and wire value, and the generated constant that replaced it.
-type retiredConst struct {
-	Name, Type, Wire, Replacement, Why string
-}
-
 const redHatIsVendor = "core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename"
 
 var retired = []retiredConst{
@@ -29,6 +24,17 @@ var retired = []retiredConst{
 	{"FindingRecordsInsightSelectedCvssSourceRedHat", "FindingRecordsInsightSelectedCvssSource", "red-hat", "FindingRecordsInsightSelectedCvssSourceVendor", redHatIsVendor},
 	{"FindingsRollupInsightTopFindingCvssSourceRedHat", "FindingsRollupInsightTopFindingCvssSource", "red-hat", "FindingsRollupInsightTopFindingCvssSourceVendor", redHatIsVendor},
 	{"FindingsTrendInsightAcceptedRiskCvssSourceRedHat", "FindingsTrendInsightAcceptedRiskCvssSource", "red-hat", "FindingsTrendInsightAcceptedRiskCvssSourceVendor", redHatIsVendor},
+}
+
+// A retired constant: its enum type and wire value, and the generated constant that replaced it.
+type retiredConst struct {
+	Name, Type, Wire, Replacement, Why string
+}
+
+// What the generated files declare: each exported constant's type and wire value, and each type.
+type declared struct {
+	constants map[string][2]string
+	types     map[string]bool
 }
 
 func main() {
@@ -46,12 +52,6 @@ func main() {
 	if err := os.WriteFile(os.Args[1], out, 0o644); err != nil {
 		log.Fatal(err)
 	}
-}
-
-// What the generated files declare: each exported constant's type and wire value, and each type.
-type declared struct {
-	constants map[string][2]string
-	types     map[string]bool
 }
 
 func readGenerated(files []string) (declared, error) {
