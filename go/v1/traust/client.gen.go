@@ -917,6 +917,7 @@ type Artifact struct {
 	Digest       string              `json:"digest"`
 	Id           *openapi_types.UUID `json:"id"`
 	Kind         string              `json:"kind"`
+	Role         *string             `json:"role"`
 	RunOrderId   *openapi_types.UUID `json:"run_order_id"`
 	Uri          string              `json:"uri"`
 }
