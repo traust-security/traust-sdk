@@ -42,8 +42,11 @@ test:
 test-integration:
 	go test -count=1 -v ./v1/storage/...
 
+GENERATED := $(OUT_DIR) ./v1/types/ ./v1/validate/schemas_gen.go ./v1/traust/client.gen.go ./v1/traust/calls.gen.go ./v1/traust/views.gen.go ./v1/traust/insights.gen.go ./v1/traust/retired.gen.go ./v1/ops/pack.schema.json
+
+# git diff sees only tracked files: a generated file never committed shows up as untracked.
 check-drift: generate api-generate
-	@git diff --exit-code $(OUT_DIR) ./v1/types/ ./v1/validate/schemas_gen.go ./v1/traust/client.gen.go ./v1/traust/calls.gen.go ./v1/traust/views.gen.go ./v1/traust/insights.gen.go ./v1/traust/retired.gen.go ./v1/ops/pack.schema.json || (echo "ERROR: generated files are out of date; run 'make generate api-generate' and commit" && exit 1)
+	@git diff --exit-code $(GENERATED) && test -z "$$(git status --porcelain --untracked-files=all -- $(GENERATED))" || (git status --short -- $(GENERATED); echo "ERROR: generated files are out of date or uncommitted; run 'make generate api-generate' and commit" && exit 1)
 
 core:
 	@set -eu; \

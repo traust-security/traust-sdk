@@ -7,42 +7,78 @@ import (
 	"testing"
 )
 
-func TestRenderAliasesTheReplacement(t *testing.T) {
-	out, err := render([]alias{{"SourceRedHat", "SourceVendor", "red-hat became vendor"}}, map[string]bool{"SourceVendor": true})
-	if err != nil {
-		t.Fatal(err)
-	}
-	want := "// Deprecated: red-hat became vendor. Use SourceVendor.\nconst SourceRedHat = SourceVendor\n"
-	if !strings.Contains(string(out), want) {
-		t.Fatalf("output lacks the alias:\n%s", out)
-	}
-}
+const generatedSource = `package traust
 
-func TestRenderRefusesARetiredNameGeneratedAgain(t *testing.T) {
-	_, err := render([]alias{{"SourceRedHat", "SourceVendor", "why"}}, map[string]bool{"SourceRedHat": true, "SourceVendor": true})
-	if err == nil || !strings.Contains(err.Error(), "generated again") {
-		t.Fatalf("err = %v, want a refusal", err)
-	}
-}
+type Source string
 
-func TestRenderRefusesAMissingReplacement(t *testing.T) {
-	_, err := render([]alias{{"SourceRedHat", "SourceVendor", "why"}}, map[string]bool{})
-	if err == nil || !strings.Contains(err.Error(), "not generated") {
-		t.Fatalf("err = %v, want a refusal", err)
-	}
-}
+const (
+	SourceVendor Source = "vendor"
+	SourceNist   Source = "nist"
+	lower        Source = "x"
+)
 
-func TestExportedConstantsReadsOnlyExportedConstants(t *testing.T) {
+var SourceVar = 1
+`
+
+func readSource(t *testing.T, src string) declared {
+	t.Helper()
 	path := filepath.Join(t.TempDir(), "x.go")
-	src := "package traust\n\ntype S string\n\nconst (\n\tSourceVendor S = \"vendor\"\n\tlower S = \"x\"\n)\n\nvar SourceVar = 1\n"
 	if err := os.WriteFile(path, []byte(src), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	got, err := exportedConstants([]string{path})
+	d, err := readGenerated([]string{path})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !got["SourceVendor"] || got["lower"] || got["SourceVar"] {
-		t.Fatalf("constants = %v", got)
+	return d
+}
+
+func TestRenderKeepsTheRetiredTypeAndWireValue(t *testing.T) {
+	out, err := render([]retiredConst{{"SourceRedHat", "Source", "red-hat", "SourceVendor", "red-hat became vendor"}}, readSource(t, generatedSource))
+	if err != nil {
+		t.Fatal(err)
+	}
+	want := "// Deprecated: red-hat became vendor. Current statements carry SourceVendor.\nconst SourceRedHat Source = \"red-hat\"\n"
+	if !strings.Contains(string(out), want) {
+		t.Fatalf("output lacks the retired constant:\n%s", out)
+	}
+}
+
+func TestRenderRefusesAStaleTable(t *testing.T) {
+	tests := []struct {
+		name    string
+		entry   retiredConst
+		source  string
+		wantErr string
+	}{
+		{"retired name generated again", retiredConst{"SourceNist", "Source", "red-hat", "SourceVendor", "why"}, generatedSource, "generated again"},
+		{"type no longer generated", retiredConst{"GoneRedHat", "Gone", "red-hat", "SourceVendor", "why"}, generatedSource, "type Gone is not generated"},
+		{"replacement no longer generated", retiredConst{"SourceRedHat", "Source", "red-hat", "SourceMissing", "why"}, generatedSource, "is not a generated Source"},
+		{"replacement of another type", retiredConst{"SourceRedHat", "Source", "red-hat", "SourceVar", "why"}, generatedSource, "is not a generated Source"},
+		{"wire value generated again", retiredConst{"SourceOldNist", "Source", "nist", "SourceVendor", "why"}, generatedSource, `value "nist" is still generated as SourceNist`},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			_, err := render([]retiredConst{tt.entry}, readSource(t, tt.source))
+			if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
+				t.Fatalf("err = %v, want one containing %q", err, tt.wantErr)
+			}
+		})
+	}
+}
+
+func TestReadGeneratedReadsExportedConstantsWithTypeAndValue(t *testing.T) {
+	d := readSource(t, generatedSource)
+	if got := d.constants["SourceVendor"]; got != [2]string{"Source", "vendor"} {
+		t.Fatalf("SourceVendor = %v", got)
+	}
+	if _, ok := d.constants["lower"]; ok {
+		t.Fatal("an unexported constant was read")
+	}
+	if _, ok := d.constants["SourceVar"]; ok {
+		t.Fatal("a variable was read as a constant")
+	}
+	if !d.types["Source"] {
+		t.Fatal("type Source was not read")
 	}
 }

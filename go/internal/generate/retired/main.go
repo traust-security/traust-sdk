@@ -1,6 +1,5 @@
-// Command retired generates v1/traust/retired.gen.go: a deprecated alias for each exported
-// constant core's spec no longer produces, so a contract rename never removes a name a
-// consumer compiles against.
+// Command retired generates v1/traust/retired.gen.go: each enum constant core's spec stopped
+// producing, kept with its own type and wire value, so a rename never removes a name or changes what it matches.
 // Usage: go run ./internal/generate/retired <retired.gen.go> <generated.go>...
 package main
 
@@ -14,32 +13,33 @@ import (
 	"log"
 	"os"
 	"sort"
+	"strconv"
 )
 
-// A retired constant and the generated constant that replaces it.
-type alias struct {
-	Old, New, Why string
+// A retired constant: its enum type and wire value, and the generated constant that replaced it.
+type retiredConst struct {
+	Name, Type, Wire, Replacement, Why string
 }
 
-const redHatIsVendor = "core renamed the CVSS source red-hat to vendor, whose publisher names the vendor"
+const redHatIsVendor = "core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename"
 
-var retired = []alias{
-	{"CvssSourceRedHat", "CvssSourceVendor", redHatIsVendor},
-	{"FindingRecordsInsightCvssStatementSourceRedHat", "FindingRecordsInsightCvssStatementSourceVendor", redHatIsVendor},
-	{"FindingRecordsInsightSelectedCvssSourceRedHat", "FindingRecordsInsightSelectedCvssSourceVendor", redHatIsVendor},
-	{"FindingsRollupInsightTopFindingCvssSourceRedHat", "FindingsRollupInsightTopFindingCvssSourceVendor", redHatIsVendor},
-	{"FindingsTrendInsightAcceptedRiskCvssSourceRedHat", "FindingsTrendInsightAcceptedRiskCvssSourceVendor", redHatIsVendor},
+var retired = []retiredConst{
+	{"CvssSourceRedHat", "CvssSource", "red-hat", "CvssSourceVendor", redHatIsVendor},
+	{"FindingRecordsInsightCvssStatementSourceRedHat", "FindingRecordsInsightCvssStatementSource", "red-hat", "FindingRecordsInsightCvssStatementSourceVendor", redHatIsVendor},
+	{"FindingRecordsInsightSelectedCvssSourceRedHat", "FindingRecordsInsightSelectedCvssSource", "red-hat", "FindingRecordsInsightSelectedCvssSourceVendor", redHatIsVendor},
+	{"FindingsRollupInsightTopFindingCvssSourceRedHat", "FindingsRollupInsightTopFindingCvssSource", "red-hat", "FindingsRollupInsightTopFindingCvssSourceVendor", redHatIsVendor},
+	{"FindingsTrendInsightAcceptedRiskCvssSourceRedHat", "FindingsTrendInsightAcceptedRiskCvssSource", "red-hat", "FindingsTrendInsightAcceptedRiskCvssSourceVendor", redHatIsVendor},
 }
 
 func main() {
 	if len(os.Args) < 3 {
 		log.Fatal("usage: retired <retired.gen.go> <generated.go>...")
 	}
-	constants, err := exportedConstants(os.Args[2:])
+	generated, err := readGenerated(os.Args[2:])
 	if err != nil {
 		log.Fatal(err)
 	}
-	out, err := render(retired, constants)
+	out, err := render(retired, generated)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -48,46 +48,77 @@ func main() {
 	}
 }
 
-func exportedConstants(files []string) (map[string]bool, error) {
-	constants := map[string]bool{}
+// What the generated files declare: each exported constant's type and wire value, and each type.
+type declared struct {
+	constants map[string][2]string
+	types     map[string]bool
+}
+
+func readGenerated(files []string) (declared, error) {
+	d := declared{constants: map[string][2]string{}, types: map[string]bool{}}
 	fset := token.NewFileSet()
 	for _, path := range files {
 		file, err := parser.ParseFile(fset, path, nil, 0)
 		if err != nil {
-			return nil, err
+			return d, err
 		}
 		for _, decl := range file.Decls {
 			gen, ok := decl.(*ast.GenDecl)
-			if !ok || gen.Tok != token.CONST {
+			if !ok {
 				continue
 			}
 			for _, spec := range gen.Specs {
-				for _, name := range spec.(*ast.ValueSpec).Names {
-					if name.IsExported() {
-						constants[name.Name] = true
+				switch spec := spec.(type) {
+				case *ast.TypeSpec:
+					d.types[spec.Name.Name] = true
+				case *ast.ValueSpec:
+					if gen.Tok != token.CONST {
+						continue
+					}
+					var typ, wire string
+					if ident, ok := spec.Type.(*ast.Ident); ok {
+						typ = ident.Name
+					}
+					if len(spec.Values) == 1 {
+						if lit, ok := spec.Values[0].(*ast.BasicLit); ok && lit.Kind == token.STRING {
+							wire, _ = strconv.Unquote(lit.Value)
+						}
+					}
+					for _, name := range spec.Names {
+						if name.IsExported() {
+							d.constants[name.Name] = [2]string{typ, wire}
+						}
 					}
 				}
 			}
 		}
 	}
-	return constants, nil
+	return d, nil
 }
 
-// render refuses a stale table: an alias whose name core generates again, or whose
-// replacement core no longer generates, would otherwise compile to the wrong thing or not at all.
-func render(aliases []alias, constants map[string]bool) ([]byte, error) {
-	sorted := append([]alias(nil), aliases...)
-	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Old < sorted[j].Old })
+// render refuses a stale table: a retired name core generates again, a type or replacement it
+// no longer generates, or a retired wire value some generated constant of that type still uses.
+func render(table []retiredConst, d declared) ([]byte, error) {
+	sorted := append([]retiredConst(nil), table...)
+	sort.Slice(sorted, func(i, j int) bool { return sorted[i].Name < sorted[j].Name })
 	var out bytes.Buffer
 	out.WriteString("// Code generated by internal/generate/retired; DO NOT EDIT.\n\npackage traust\n")
-	for _, a := range sorted {
-		if constants[a.Old] {
-			return nil, fmt.Errorf("retired: %s is generated again; drop its alias", a.Old)
+	for _, r := range sorted {
+		if _, ok := d.constants[r.Name]; ok {
+			return nil, fmt.Errorf("retired: %s is generated again; drop it from the table", r.Name)
 		}
-		if !constants[a.New] {
-			return nil, fmt.Errorf("retired: %s replaces %s but is not generated", a.New, a.Old)
+		if !d.types[r.Type] {
+			return nil, fmt.Errorf("retired: %s's type %s is not generated", r.Name, r.Type)
 		}
-		fmt.Fprintf(&out, "\n// Deprecated: %s. Use %s.\nconst %s = %s\n", a.Why, a.New, a.Old, a.New)
+		if got, ok := d.constants[r.Replacement]; !ok || got[0] != r.Type {
+			return nil, fmt.Errorf("retired: %s replaces %s but is not a generated %s", r.Replacement, r.Name, r.Type)
+		}
+		for name, got := range d.constants {
+			if got == [2]string{r.Type, r.Wire} {
+				return nil, fmt.Errorf("retired: %s's value %q is still generated as %s", r.Name, r.Wire, name)
+			}
+		}
+		fmt.Fprintf(&out, "\n// Deprecated: %s. Current statements carry %s.\nconst %s %s = %q\n", r.Why, r.Replacement, r.Name, r.Type, r.Wire)
 	}
 	return format.Source(out.Bytes())
 }

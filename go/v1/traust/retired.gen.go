@@ -2,17 +2,17 @@
 
 package traust
 
-// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor. Use CvssSourceVendor.
-const CvssSourceRedHat = CvssSourceVendor
+// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename. Current statements carry CvssSourceVendor.
+const CvssSourceRedHat CvssSource = "red-hat"
 
-// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor. Use FindingRecordsInsightCvssStatementSourceVendor.
-const FindingRecordsInsightCvssStatementSourceRedHat = FindingRecordsInsightCvssStatementSourceVendor
+// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename. Current statements carry FindingRecordsInsightCvssStatementSourceVendor.
+const FindingRecordsInsightCvssStatementSourceRedHat FindingRecordsInsightCvssStatementSource = "red-hat"
 
-// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor. Use FindingRecordsInsightSelectedCvssSourceVendor.
-const FindingRecordsInsightSelectedCvssSourceRedHat = FindingRecordsInsightSelectedCvssSourceVendor
+// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename. Current statements carry FindingRecordsInsightSelectedCvssSourceVendor.
+const FindingRecordsInsightSelectedCvssSourceRedHat FindingRecordsInsightSelectedCvssSource = "red-hat"
 
-// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor. Use FindingsRollupInsightTopFindingCvssSourceVendor.
-const FindingsRollupInsightTopFindingCvssSourceRedHat = FindingsRollupInsightTopFindingCvssSourceVendor
+// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename. Current statements carry FindingsRollupInsightTopFindingCvssSourceVendor.
+const FindingsRollupInsightTopFindingCvssSourceRedHat FindingsRollupInsightTopFindingCvssSource = "red-hat"
 
-// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor. Use FindingsTrendInsightAcceptedRiskCvssSourceVendor.
-const FindingsTrendInsightAcceptedRiskCvssSourceRedHat = FindingsTrendInsightAcceptedRiskCvssSourceVendor
+// Deprecated: core renamed the CVSS source red-hat to vendor, whose publisher names the vendor; this value matches only records written before the rename. Current statements carry FindingsTrendInsightAcceptedRiskCvssSourceVendor.
+const FindingsTrendInsightAcceptedRiskCvssSourceRedHat FindingsTrendInsightAcceptedRiskCvssSource = "red-hat"
