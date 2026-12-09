@@ -1,4 +1,4 @@
-// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
+// Code generated from traust-contracts 16648239c90a5bf2c20643550afaffb234d52ece. DO NOT EDIT.
 
 package types
 
@@ -24,6 +24,7 @@ type KnownFinding struct {
 }
 
 type VulnFindingsFinding struct {
+	AdvisoryBacked   *bool                    `json:"advisory_backed,omitempty"`
 	Category         string                   `json:"category"`
 	Confidence       float64                  `json:"confidence"`
 	ConfidenceReason *string                  `json:"confidence_reason,omitempty"`

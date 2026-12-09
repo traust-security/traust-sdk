@@ -1,4 +1,4 @@
-// Code generated from traust-contracts bffa9c0ddd021eceb5a1cb23870626332df2be4c. DO NOT EDIT.
+// Code generated from traust-contracts 16648239c90a5bf2c20643550afaffb234d52ece. DO NOT EDIT.
 
 package types
 
@@ -16,6 +16,7 @@ type AdapterResult struct {
 }
 
 type AdapterFinding struct {
+	AdvisoryBacked      *bool                      `json:"advisory_backed,omitempty"`
 	AsvsReferences      []string                   `json:"asvs_references,omitempty"`
 	AttackPattern       *string                    `json:"attack_pattern,omitempty"`
 	BlockedExternal     *bool                      `json:"blocked_external,omitempty"`

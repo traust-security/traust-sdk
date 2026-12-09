@@ -1429,6 +1429,21 @@ type FindingCvss struct {
 	Vector    *string        `json:"vector"`
 }
 
+// FindingDependency A report or scan row's `finding.dependency` block as its document states it.
+type FindingDependency struct {
+	Advisory         string                   `json:"advisory"`
+	Classification   *ImpactClassification    `json:"classification"`
+	Ecosystem        *string                  `json:"ecosystem"`
+	EvidenceLevel    *DependencyEvidenceLevel `json:"evidence_level"`
+	FixedVersion     *string                  `json:"fixed_version"`
+	Gap              *string                  `json:"gap"`
+	ImpactArtifact   *string                  `json:"impact_artifact"`
+	InstalledVersion *string                  `json:"installed_version"`
+	Module           string                   `json:"module"`
+	Purl             *string                  `json:"purl"`
+	VulnerableRange  *string                  `json:"vulnerable_range"`
+}
+
 // FindingDimension defines model for FindingDimension.
 type FindingDimension string
 
@@ -2624,6 +2639,13 @@ type StartRecordingRequest struct {
 	Order OrderRequest `json:"order"`
 }
 
+// StatedAdvisory What the assessment's own row states of the finding's advisory: its `advisory_backed`
+// marker and `dependency` block (None: the row states it not).
+type StatedAdvisory struct {
+	AdvisoryBacked *bool              `json:"advisory_backed"`
+	Dependency     *FindingDependency `json:"dependency"`
+}
+
 // Subject What a query counts; each subject carries its own dimensions and measures.
 type Subject string
 
@@ -2705,14 +2727,22 @@ type TriageInput struct {
 }
 
 // TriageItem One reported finding to judge: the finding, how this assessment reported it, and where.
+// `stated` is the advisory evidence of every row of the assessment's report or scan bound
+// to it, in row order (one exposure may span pins); None when no readable row is bound, so
+// an absent gap is unknown, never known absent. When the evidence is incomplete (a bound row
+// or a whole document can't be read, or a row binds this finding and another at once), the
+// readable rows stand
+// only if one of them states a gap (nothing missing can take a gap away); otherwise `stated`
+// is None.
 type TriageItem struct {
 	// Finding 3b · one weakness or vulnerability in a repository, identified by fingerprint.
 	Finding   Finding     `json:"finding"`
 	Locations *[]Location `json:"locations,omitempty"`
 
 	// Occurrence A finding as one assessment reported it.
-	Occurrence Occurrence   `json:"occurrence"`
-	Precedents *[]Precedent `json:"precedents,omitempty"`
+	Occurrence Occurrence        `json:"occurrence"`
+	Precedents *[]Precedent      `json:"precedents,omitempty"`
+	Stated     *[]StatedAdvisory `json:"stated"`
 }
 
 // TriageRecordBody defines model for TriageRecordBody.
