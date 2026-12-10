@@ -40,8 +40,9 @@ func reportWith(t *testing.T, finding, notAffected string) []byte {
 }
 
 // refusals lists every refusal in a validation error as "<instance location> <keyword>[ <property>]",
-// read from the validator's structured error rather than its message text. A $ref only wraps its
-// target's refusals, and an anyOf's are its failed alternatives, so neither adds its own.
+// read from the validator's structured error rather than its message text. A $ref adds nothing of
+// its own: only its target's refusals count. A failed anyOf is one refusal; its children only say
+// why each alternative failed, so they are not counted.
 func refusals(err error) []string {
 	var root *jsonschema.ValidationError
 	if !errors.As(err, &root) {
