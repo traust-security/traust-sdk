@@ -5,8 +5,9 @@ kin-openapi (behind oapi-codegen v2) reads the 3.0 shapes. Two 3.1-isms
 appear in core's document: exclusiveMinimum/exclusiveMaximum as numbers
 instead of the 3.0 boolean flag, and pydantic's Optional as
 anyOf: [schema, {type: "null"}] instead of 3.0's nullable: true. This
-rewrites those forms, namespaces the enums in NAMESPACED, and gives Core's error
-responses one JSON Problem schema so generated parsers accept problem+json.
+rewrites those forms, namespaces the enums in NAMESPACED, drops properties that can
+only be null, and gives Core's error responses one JSON Problem schema so generated
+parsers accept problem+json.
 Wire values and validation constraints are unchanged.
 
 Usage: normalize.py <openapi.json> <openapi-3.0.json>
@@ -43,8 +44,21 @@ def _strip_null_branches(node: dict) -> None:
         node["nullable"] = True
 
 
+def _drop_null_only_properties(node: dict) -> None:
+    """Drop a property whose schema is only {type: "null"} (pydantic's `x: None`): it carries no
+    value, and oapi-codegen has no Go type for it. Core reserves such a field until it fills it."""
+    properties = node.get("properties")
+    if not isinstance(properties, dict):
+        return
+    for name in [n for n, schema in properties.items() if isinstance(schema, dict) and schema.get("type") == "null"]:
+        del properties[name]
+        if isinstance(node.get("required"), list) and name in node["required"]:
+            node["required"].remove(name)
+
+
 def normalize(node: object) -> None:
     if isinstance(node, dict):
+        _drop_null_only_properties(node)
         for key in ("exclusiveMinimum", "exclusiveMaximum"):
             value = node.get(key)
             if isinstance(value, (int, float)):
@@ -124,6 +138,43 @@ NAMESPACED = (
 NAMESPACED_PROPERTIES = (("CvssChallenge", "status", "CvssChallengeStatus"),)
 
 
+# Problem responses core stopped declaring, kept so their generated JSON<status> fields stay: a
+# consumer compiles against them, and the field is simply nil when core never answers that status.
+# (path, method, status). POST /v1/reports answered 409 for a failed build until core 03effb74.
+RETIRED_RESPONSES = (("/v1/reports", "post", "409"),)
+
+
+def keep_retired_responses(spec: dict) -> None:
+    """Restore each retired Problem response; refuse a stale entry so the table only shrinks."""
+    for path, method, status in RETIRED_RESPONSES:
+        operation = spec.get("paths", {}).get(path, {}).get(method)
+        if not isinstance(operation, dict):
+            raise SystemExit(f"normalize: retired response {method.upper()} {path} {status}: the operation is gone")
+        responses = operation.setdefault("responses", {})
+        if status in responses:
+            raise SystemExit(f"normalize: retired response {method.upper()} {path} {status} is declared again; drop it")
+        responses[status] = {"description": "Problem"}
+
+
+# Optional nullable properties oapi-codegen would encode as an explicit null (it drops omitempty
+# for nullable fields): (schema, property). Each is optional in core's spec with null as its
+# absent value, so omitting the null is the same value. TriageItem.stated (traust-core#582) would
+# otherwise add "stated":null to every prepared triage item a consumer re-encodes.
+OMIT_NULL = (("TriageItem", "stated"),)
+
+
+def omit_nulls(spec: dict) -> None:
+    """Mark each OMIT_NULL property x-omitempty; refuse one that is gone, required, or not nullable."""
+    for owner, prop in OMIT_NULL:
+        schema = spec.get("components", {}).get("schemas", {}).get(owner, {})
+        node = schema.get("properties", {}).get(prop)
+        if not isinstance(node, dict) or not node.get("nullable"):
+            raise SystemExit(f"normalize: omit-null property {owner}.{prop} is gone or no longer nullable")
+        if prop in schema.get("required", []):
+            raise SystemExit(f"normalize: omit-null property {owner}.{prop} is required; it must be sent")
+        node["x-omitempty"] = True
+
+
 def _camel(value: str) -> str:
     return "".join(part.title() for part in value.replace("-", "_").split("_"))
 
@@ -135,6 +186,8 @@ def main(argv: list[str]) -> int:
     with open(argv[1], encoding="utf-8") as handle:
         spec = json.load(handle)
     normalize(spec)
+    omit_nulls(spec)
+    keep_retired_responses(spec)
     normalize_problems(spec)
     normalize_file_downloads(spec)
     for name in NAMESPACED:

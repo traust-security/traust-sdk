@@ -74,6 +74,7 @@ const (
 // Defines values for FindingRecordsInsightCvssChallengeStatus.
 const (
 	FindingRecordsInsightCvssChallengeStatusApplied         FindingRecordsInsightCvssChallengeStatus = "applied"
+	FindingRecordsInsightCvssChallengeStatusAwaitingBase    FindingRecordsInsightCvssChallengeStatus = "awaiting_base"
 	FindingRecordsInsightCvssChallengeStatusAwaitingSignoff FindingRecordsInsightCvssChallengeStatus = "awaiting_signoff"
 )
 
@@ -82,6 +83,15 @@ const (
 	FindingRecordsInsightCvssDroppedMetricReasonCommitMismatch  FindingRecordsInsightCvssDroppedMetricReason = "commit_mismatch"
 	FindingRecordsInsightCvssDroppedMetricReasonMetricAbsent    FindingRecordsInsightCvssDroppedMetricReason = "metric_absent"
 	FindingRecordsInsightCvssDroppedMetricReasonVersionMismatch FindingRecordsInsightCvssDroppedMetricReason = "version_mismatch"
+)
+
+// Defines values for FindingRecordsInsightCvssProductRelationshipCategory.
+const (
+	FindingRecordsInsightCvssProductRelationshipCategoryDefaultComponentOf  FindingRecordsInsightCvssProductRelationshipCategory = "default_component_of"
+	FindingRecordsInsightCvssProductRelationshipCategoryExternalComponentOf FindingRecordsInsightCvssProductRelationshipCategory = "external_component_of"
+	FindingRecordsInsightCvssProductRelationshipCategoryInstalledOn         FindingRecordsInsightCvssProductRelationshipCategory = "installed_on"
+	FindingRecordsInsightCvssProductRelationshipCategoryInstalledWith       FindingRecordsInsightCvssProductRelationshipCategory = "installed_with"
+	FindingRecordsInsightCvssProductRelationshipCategoryOptionalComponentOf FindingRecordsInsightCvssProductRelationshipCategory = "optional_component_of"
 )
 
 // Defines values for FindingRecordsInsightCvssStatementBand.
@@ -99,8 +109,8 @@ const (
 	FindingRecordsInsightCvssStatementSourceCna     FindingRecordsInsightCvssStatementSource = "cna"
 	FindingRecordsInsightCvssStatementSourceGhsa    FindingRecordsInsightCvssStatementSource = "ghsa"
 	FindingRecordsInsightCvssStatementSourceNist    FindingRecordsInsightCvssStatementSource = "nist"
-	FindingRecordsInsightCvssStatementSourceRedHat  FindingRecordsInsightCvssStatementSource = "red-hat"
 	FindingRecordsInsightCvssStatementSourceScanner FindingRecordsInsightCvssStatementSource = "scanner"
+	FindingRecordsInsightCvssStatementSourceVendor  FindingRecordsInsightCvssStatementSource = "vendor"
 )
 
 // Defines values for FindingRecordsInsightCvssStatementVersion.
@@ -225,8 +235,8 @@ const (
 	FindingRecordsInsightSelectedCvssSourceCna     FindingRecordsInsightSelectedCvssSource = "cna"
 	FindingRecordsInsightSelectedCvssSourceGhsa    FindingRecordsInsightSelectedCvssSource = "ghsa"
 	FindingRecordsInsightSelectedCvssSourceNist    FindingRecordsInsightSelectedCvssSource = "nist"
-	FindingRecordsInsightSelectedCvssSourceRedHat  FindingRecordsInsightSelectedCvssSource = "red-hat"
 	FindingRecordsInsightSelectedCvssSourceScanner FindingRecordsInsightSelectedCvssSource = "scanner"
+	FindingRecordsInsightSelectedCvssSourceVendor  FindingRecordsInsightSelectedCvssSource = "vendor"
 )
 
 // Defines values for FindingRecordsInsightSelectedCvssVersion.
@@ -242,8 +252,8 @@ const (
 	FindingsRollupInsightTopFindingCvssSourceCna     FindingsRollupInsightTopFindingCvssSource = "cna"
 	FindingsRollupInsightTopFindingCvssSourceGhsa    FindingsRollupInsightTopFindingCvssSource = "ghsa"
 	FindingsRollupInsightTopFindingCvssSourceNist    FindingsRollupInsightTopFindingCvssSource = "nist"
-	FindingsRollupInsightTopFindingCvssSourceRedHat  FindingsRollupInsightTopFindingCvssSource = "red-hat"
 	FindingsRollupInsightTopFindingCvssSourceScanner FindingsRollupInsightTopFindingCvssSource = "scanner"
+	FindingsRollupInsightTopFindingCvssSourceVendor  FindingsRollupInsightTopFindingCvssSource = "vendor"
 )
 
 // Defines values for FindingsRollupInsightTopFindingSeverity.
@@ -258,8 +268,8 @@ const (
 	FindingsTrendInsightAcceptedRiskCvssSourceCna     FindingsTrendInsightAcceptedRiskCvssSource = "cna"
 	FindingsTrendInsightAcceptedRiskCvssSourceGhsa    FindingsTrendInsightAcceptedRiskCvssSource = "ghsa"
 	FindingsTrendInsightAcceptedRiskCvssSourceNist    FindingsTrendInsightAcceptedRiskCvssSource = "nist"
-	FindingsTrendInsightAcceptedRiskCvssSourceRedHat  FindingsTrendInsightAcceptedRiskCvssSource = "red-hat"
 	FindingsTrendInsightAcceptedRiskCvssSourceScanner FindingsTrendInsightAcceptedRiskCvssSource = "scanner"
+	FindingsTrendInsightAcceptedRiskCvssSourceVendor  FindingsTrendInsightAcceptedRiskCvssSource = "vendor"
 )
 
 // Defines values for FindingsTrendInsightAcceptedRiskSeverity.
@@ -1307,7 +1317,7 @@ type FindingRecordsInsightCvssChallenge struct {
 	// Severity The band Core's calculator gives the vector.
 	Severity FindingRecordsInsightCvssChallengeSeverity `json:"severity"`
 
-	// Status `applied`: the effective severity follows it (a raise, or a countersigned lowering). `awaiting_signoff`: a lowering waiting for a person's countersign; the severity it would replace stands.
+	// Status `applied`: the effective severity follows it (a raise, or a countersigned lowering). `awaiting_signoff`: a lowering waiting for a person's countersign; the severity it would replace stands. `awaiting_base`: an environmental challenge kept recorded but not applied while no eligible published Base exists (no authority statement selected and no vector of the report's own: no source has a score, or every scored statement is a vendor's that matched nothing), so the finding is unscored at the published level; when a Base returns, Core re-applies it (D18) and checks its direction again (D17).
 	Status FindingRecordsInsightCvssChallengeStatus `json:"status"`
 
 	// Vector The admitted vector; after a re-application, the cited environmental metrics on the current published Base vector.
@@ -1320,8 +1330,11 @@ type FindingRecordsInsightCvssChallengeBasis string
 // FindingRecordsInsightCvssChallengeSeverity The band Core's calculator gives the vector.
 type FindingRecordsInsightCvssChallengeSeverity string
 
-// FindingRecordsInsightCvssChallengeStatus `applied`: the effective severity follows it (a raise, or a countersigned lowering). `awaiting_signoff`: a lowering waiting for a person's countersign; the severity it would replace stands.
+// FindingRecordsInsightCvssChallengeStatus `applied`: the effective severity follows it (a raise, or a countersigned lowering). `awaiting_signoff`: a lowering waiting for a person's countersign; the severity it would replace stands. `awaiting_base`: an environmental challenge kept recorded but not applied while no eligible published Base exists (no authority statement selected and no vector of the report's own: no source has a score, or every scored statement is a vendor's that matched nothing), so the finding is unscored at the published level; when a Base returns, Core re-applies it (D18) and checks its direction again (D17).
 type FindingRecordsInsightCvssChallengeStatus string
+
+// FindingRecordsInsightCvssCpe A CPE as a vendor's CSAF/VEX product tree gives it (`product_identification_helper.cpe`), 2.2 URI or 2.3 formatted string, as CSAF 2.0 constrains it, anchored at both ends; null when the tree gives none. The whitespace guard stops Python validators, where $ matches before a final newline, accepting a trailing newline.
+type FindingRecordsInsightCvssCpe = string
 
 // FindingRecordsInsightCvssDroppedMetric defines model for FindingRecordsInsightCvssDroppedMetric.
 type FindingRecordsInsightCvssDroppedMetric struct {
@@ -1333,6 +1346,57 @@ type FindingRecordsInsightCvssDroppedMetric struct {
 // FindingRecordsInsightCvssDroppedMetricReason defines model for FindingRecordsInsightCvssDroppedMetric.Reason.
 type FindingRecordsInsightCvssDroppedMetricReason string
 
+// FindingRecordsInsightCvssProduct One product of a vendor's CSAF/VEX product tree: its own identifiers and, for a relationship product, the relationship that defines it. Whether a scored product matches a finding's package is Core's selection: by its own package URL or its component end's, never its platform end or a CPE.
+type FindingRecordsInsightCvssProduct struct {
+	// Cpe A CPE as a vendor's CSAF/VEX product tree gives it (`product_identification_helper.cpe`), 2.2 URI or 2.3 formatted string, as CSAF 2.0 constrains it, anchored at both ends; null when the tree gives none. The whitespace guard stops Python validators, where $ matches before a final newline, accepting a trailing newline.
+	Cpe *FindingRecordsInsightCvssCpe `json:"cpe"`
+
+	// Purl A package URL as a vendor's CSAF/VEX product tree gives it (`product_identification_helper.purl`): a type and a nonempty name (namespace segments before it, trailing slashes after it), then an optional version, qualifiers and subpath; null when the tree gives none. The whitespace guard stops Python validators, where $ matches before a final newline, accepting a trailing newline.
+	Purl *FindingRecordsInsightCvssPurl `json:"purl"`
+
+	// Relationship The relationship that defines the product (`product_tree.relationships[]`); null for a product-tree leaf.
+	Relationship *FindingRecordsInsightCvssProductRelationship `json:"relationship"`
+}
+
+// FindingRecordsInsightCvssProductRelationship A CSAF relationship: its category and the product id at each end, each a key of the scope's `products`.
+type FindingRecordsInsightCvssProductRelationship struct {
+	// Category CSAF 2.0's relationship category, as the document states it.
+	Category FindingRecordsInsightCvssProductRelationshipCategory `json:"category"`
+
+	// ProductReference The relationship's first product id (`product_reference`); `category` says how it relates to the second.
+	ProductReference string `json:"product_reference"`
+
+	// RelatesToProductReference The relationship's second product id (`relates_to_product_reference`).
+	RelatesToProductReference string `json:"relates_to_product_reference"`
+}
+
+// FindingRecordsInsightCvssProductRelationshipCategory CSAF 2.0's relationship category, as the document states it.
+type FindingRecordsInsightCvssProductRelationshipCategory string
+
+// FindingRecordsInsightCvssProductScope The part of a vendor CSAF/VEX score's product scope that bears on the finding, as its document's product tree states it, each product once: the scored products that matched the finding's package, every product they name by id with its identifiers and the relationship that defines it, and how many products the score covers. The full scope stays in Core's stored authority build, never in a view. A score that matched nothing has no products, only its count: it is kept but never selected. The match is against the finding's package (its type, namespace and name, so one distribution's package is never another's), so every occurrence and container row of the finding shares one scope: a row's selection for its image picks among the matched products by their relationships' platform, and anything that needs an unmatched product reads Core's stored authority build, never a view's `authority_scores`.
+type FindingRecordsInsightCvssProductScope struct {
+	// Matched The CSAF product ids the score lists (`scores[].products`) whose package URL, their own or their component's (a relationship's `product_reference`, never its platform end), matched the finding's package, each a key of `products`; empty when none did. A CPE names a platform, which picks among matched products, and never matches the package itself. A package URL matches only with the finding's type, namespace and name, so one distribution's package never matches another's of the same name (`pkg:rpm/vendor-a/x` is not `pkg:rpm/vendor-b/x`). Only an advisory-backed finding carries authority statements, and Core identifies one by its advisory and package (its exposure key), whose package carries the package URL's namespace where the URL names a distribution, so a finding never spans two distributions. Which products match is Core's selection.
+	Matched []string `json:"matched"`
+
+	// Products Every product the matched ones name, keyed by CSAF product id: the matched ones and every product their relationships reference, down to the leaves, each once; empty when nothing matched. That every matched id and reference is a key, that nothing else is, and that relationships form no cycle, is Core's to keep (a schema can't compare them).
+	Products map[string]FindingRecordsInsightCvssProduct `json:"products"`
+
+	// ScoredCount How many products the vendor's score covers (`scores[].products`), matched or not; never fewer than `matched` (Core's to keep).
+	ScoredCount int `json:"scored_count"`
+}
+
+// FindingRecordsInsightCvssPublisher A vendor that publishes CVSS statements, as CSAF 2.0's `document.publisher` names one: its name, and the namespace that identifies it.
+type FindingRecordsInsightCvssPublisher struct {
+	// Name The publisher's name (`document.publisher.name`).
+	Name string `json:"name"`
+
+	// Namespace The absolute URL that identifies the publisher (`document.publisher.namespace`; CSAF allows any scheme), the key vendor statements are compared by. The whitespace guard stops Python validators, where $ matches before a final newline, accepting a trailing newline.
+	Namespace string `json:"namespace"`
+}
+
+// FindingRecordsInsightCvssPurl A package URL as a vendor's CSAF/VEX product tree gives it (`product_identification_helper.purl`): a type and a nonempty name (namespace segments before it, trailing slashes after it), then an optional version, qualifiers and subpath; null when the tree gives none. The whitespace guard stops Python validators, where $ matches before a final newline, accepting a trailing newline.
+type FindingRecordsInsightCvssPurl = string
+
 // FindingRecordsInsightCvssStatement One source's CVSS statement, as Core kept it: a stated score agrees with its vector (FIRST's formula), else it isn't kept.
 type FindingRecordsInsightCvssStatement struct {
 	// AcquiredAt When that document's content was first fetched; null for the scanner's.
@@ -1341,8 +1405,14 @@ type FindingRecordsInsightCvssStatement struct {
 	// Band FIRST's qualitative rating of the score ("None" reading informational); null when unscored.
 	Band *FindingRecordsInsightCvssStatementBand `json:"band"`
 
-	// Document The kept document it was read from (`nvd:CVE-…`, `cve-list:CVE-…`, `osv:GHSA-…`, `rh-cve:CVE-…`), or the occurrence for the scanner's.
+	// Document The kept document it was read from (`nvd:CVE-…`, `cve-list:CVE-…`, `osv:GHSA-…`, `csaf:CVE-…`, a vendor's CVE record), or the occurrence for the scanner's.
 	Document string `json:"document"`
+
+	// ProductScope For a vendor's CSAF/VEX score, the products it scores that matched the finding's package and how many products it covers (the full scope stays in Core's stored authority build); a score that matched nothing has no products and is never selected. Null when the statement isn't scoped to products (every other source's, a vendor's CVE-wide record, the scanner's).
+	ProductScope *FindingRecordsInsightCvssProductScope `json:"product_scope"`
+
+	// Publisher The vendor that published the statement, as CSAF's `document.publisher` names it; never null for a vendor's statement, always null for another source's.
+	Publisher *FindingRecordsInsightCvssPublisher `json:"publisher"`
 
 	// Score CVSS base score from 0 to 10 as an exact decimal string. Core emits the shortest fixed-point form, the same from every storage backend (for example "9.8", "10", "0"); the pattern also admits trailing zeros, so compare as decimals. Null when the finding is unscored.
 	Score *string `json:"score"`
@@ -1350,7 +1420,7 @@ type FindingRecordsInsightCvssStatement struct {
 	// ScoredBy The organisation the source names as the scorer (a CNA or ADP short name, `nvd@nist.gov`); null when it names none.
 	ScoredBy *string `json:"scored_by"`
 
-	// Source Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, Red Hat, or the scanner that reported the finding.
+	// Source Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, a vendor (its own CVE record or CSAF/VEX document, named in `publisher`), or the scanner that reported the finding.
 	Source FindingRecordsInsightCvssStatementSource `json:"source"`
 
 	// Vector The vector as the source states it.
@@ -1363,7 +1433,7 @@ type FindingRecordsInsightCvssStatement struct {
 // FindingRecordsInsightCvssStatementBand FIRST's qualitative rating of the score ("None" reading informational); null when unscored.
 type FindingRecordsInsightCvssStatementBand string
 
-// FindingRecordsInsightCvssStatementSource Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, Red Hat, or the scanner that reported the finding.
+// FindingRecordsInsightCvssStatementSource Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, a vendor (its own CVE record or CSAF/VEX document, named in `publisher`), or the scanner that reported the finding.
 type FindingRecordsInsightCvssStatementSource string
 
 // FindingRecordsInsightCvssStatementVersion The CVSS version the vector states.
@@ -1508,13 +1578,13 @@ type FindingRecordsInsightFindingCvss struct {
 	// Challenge The admitted challenged vector the finding's severity follows or awaits; null when none was admitted. `score`, `vector` and `selected` keep the occurrence's and the authority's Base statement visible beside it.
 	Challenge *FindingRecordsInsightCvssChallenge `json:"challenge"`
 
-	// Conflict True when two authorities' 3.x statements of the same version fall in different bands.
+	// Conflict True when two authorities' 3.x statements of the same version, among those eligible for the finding (scoped to no product, or with a product that matched the finding's package), fall in different bands. Two vendor statements are two authorities when their `publisher` namespaces differ.
 	Conflict bool `json:"conflict"`
 
 	// Score CVSS base score from 0 to 10 as an exact decimal string. Core emits the shortest fixed-point form, the same from every storage backend (for example "9.8", "10", "0"); the pattern also admits trailing zeros, so compare as decimals. Null when the finding is unscored.
 	Score *string `json:"score"`
 
-	// Selected The statement selected by precedence; null when no source has a score.
+	// Selected The statement selected by precedence; null when no statement is eligible: no source has a score (the scanner's included: a report's own scored vector is the scanner's statement, which is then selected), or every scored statement is a vendor's that matched nothing (`product_scope.matched` empty; `authority_scores` still keeps them). A null selection therefore leaves no vector of the report's own either, and an environmental challenge then waits for a Base (`awaiting_base`).
 	Selected *FindingRecordsInsightSelectedCvss `json:"selected"`
 
 	// Severity The severity the vector computes; null when the vector doesn't parse.
@@ -1623,10 +1693,16 @@ type FindingRecordsInsightSelectedCvss struct {
 	// Band FIRST's qualitative rating of the score ("None" reading informational).
 	Band FindingRecordsInsightSelectedCvssBand `json:"band"`
 
-	// Document The kept document it was read from (`nvd:CVE-…`, `cve-list:CVE-…`, `osv:GHSA-…`, `rh-cve:CVE-…`), or the occurrence for the scanner's.
+	// Document The kept document it was read from (`nvd:CVE-…`, `cve-list:CVE-…`, `osv:GHSA-…`, `csaf:CVE-…`, a vendor's CVE record), or the occurrence for the scanner's.
 	Document string `json:"document"`
 
-	// Reason Why it was selected: `precedence`, the first source in ranking order with a 3.x score (a 4.0 score only when no source has 3.x).
+	// ProductScope For a vendor's CSAF/VEX score, the products it scores that matched the finding's package (at least one: a score that matched nothing is never selected) and how many products it covers; the full scope stays in Core's stored authority build. Null when the statement isn't scoped to products (every other source's, the scanner's, or a vendor's CVE-wide record, which the normal order can select).
+	ProductScope *FindingRecordsInsightCvssProductScope `json:"product_scope"`
+
+	// Publisher The vendor that published the statement, as CSAF's `document.publisher` names it; never null for a vendor's statement, always null for another source's.
+	Publisher *FindingRecordsInsightCvssPublisher `json:"publisher"`
+
+	// Reason Why it was selected: `precedence`. A vendor's score with a product that matched the finding's package (`product_scope.matched`) comes first; when several vendor scores matched, the score for the finding's platform (its image or product CPE) when Core knows it, otherwise the highest matching vendor score, never a lower one. Otherwise the first source in ranking order with a 3.x score (a 4.0 score only when no source has 3.x) among the statements scoped to no product. A score that matched nothing (`matched` empty) is kept in `authority_scores` but never selected.
 	Reason FindingRecordsInsightSelectedCvssReason `json:"reason"`
 
 	// Score Never null: a statement with no score (a 4.0 vector stated alone) is never selected.
@@ -1635,7 +1711,7 @@ type FindingRecordsInsightSelectedCvss struct {
 	// ScoredBy The organisation the source names as the scorer (a CNA or ADP short name, `nvd@nist.gov`); null when it names none.
 	ScoredBy *string `json:"scored_by"`
 
-	// Source Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, Red Hat, or the scanner that reported the finding.
+	// Source Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, a vendor (its own CVE record or CSAF/VEX document, named in `publisher`), or the scanner that reported the finding.
 	Source FindingRecordsInsightSelectedCvssSource `json:"source"`
 
 	// Vector The vector as the source states it.
@@ -1648,10 +1724,10 @@ type FindingRecordsInsightSelectedCvss struct {
 // FindingRecordsInsightSelectedCvssBand FIRST's qualitative rating of the score ("None" reading informational).
 type FindingRecordsInsightSelectedCvssBand string
 
-// FindingRecordsInsightSelectedCvssReason Why it was selected: `precedence`, the first source in ranking order with a 3.x score (a 4.0 score only when no source has 3.x).
+// FindingRecordsInsightSelectedCvssReason Why it was selected: `precedence`. A vendor's score with a product that matched the finding's package (`product_scope.matched`) comes first; when several vendor scores matched, the score for the finding's platform (its image or product CPE) when Core knows it, otherwise the highest matching vendor score, never a lower one. Otherwise the first source in ranking order with a 3.x score (a 4.0 score only when no source has 3.x) among the statements scoped to no product. A score that matched nothing (`matched` empty) is kept in `authority_scores` but never selected.
 type FindingRecordsInsightSelectedCvssReason string
 
-// FindingRecordsInsightSelectedCvssSource Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, Red Hat, or the scanner that reported the finding.
+// FindingRecordsInsightSelectedCvssSource Who stated it, in ranking order: NIST (NVD Primary), the GitHub-reviewed advisory, the CNA, an ADP, a vendor (its own CVE record or CSAF/VEX document, named in `publisher`), or the scanner that reported the finding.
 type FindingRecordsInsightSelectedCvssSource string
 
 // FindingRecordsInsightSelectedCvssVersion The CVSS version the vector states.

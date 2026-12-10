@@ -1,4 +1,4 @@
-// Code generated from traust-contracts efcda7acf2d41fffd2349685d8f11bb4d8c1301c. DO NOT EDIT.
+// Code generated from traust-contracts 6fd8135e04d5906452ff94d0fed8b050c9436fa6. DO NOT EDIT.
 
 package types
 
@@ -176,6 +176,7 @@ type ReportDispositionSeverityOverride struct {
 }
 
 type ReportFinding struct {
+	AdvisoryBacked      *bool                      `json:"advisory_backed,omitempty"`
 	AsvsReferences      []string                   `json:"asvs_references,omitempty"`
 	AttackPattern       *string                    `json:"attack_pattern,omitempty"`
 	BlockedExternal     *bool                      `json:"blocked_external,omitempty"`
@@ -219,6 +220,8 @@ type ReportFindingDependency struct {
 	Ecosystem        *enums.Ecosystem               `json:"ecosystem,omitempty"`
 	EvidenceLevel    *enums.DependencyEvidenceLevel `json:"evidence_level,omitempty"`
 	FixedVersion     *string                        `json:"fixed_version,omitempty"`
+	Fork             *bool                          `json:"fork,omitempty"`
+	Gap              *enums.BelowRangeVerdict       `json:"gap,omitempty"`
 	ImpactArtifact   *string                        `json:"impact_artifact,omitempty"`
 	InstalledVersion *string                        `json:"installed_version,omitempty"`
 	Module           string                         `json:"module"`

@@ -116,8 +116,8 @@ const (
 	CvssSourceCna     CvssSource = "cna"
 	CvssSourceGhsa    CvssSource = "ghsa"
 	CvssSourceNist    CvssSource = "nist"
-	CvssSourceRedHat  CvssSource = "red-hat"
 	CvssSourceScanner CvssSource = "scanner"
+	CvssSourceVendor  CvssSource = "vendor"
 )
 
 // Defines values for CvssStatementVersion.
@@ -1090,16 +1090,26 @@ type CvssChallenge struct {
 // CvssChallengeStatus defines model for CvssChallenge.Status.
 type CvssChallengeStatus string
 
+// CvssPublisher A vendor that publishes CVSS statements, as CSAF's `document.publisher` names one: the
+// namespace URL identifies it. Declared by the vendor's feed (`feeds.yaml` `publisher`).
+type CvssPublisher struct {
+	Name      string `json:"name"`
+	Namespace string `json:"namespace"`
+}
+
 // CvssSource Who stated a score, in ranking order.
 type CvssSource string
 
 // CvssStatement One source's statement as a view shows it: its score with FIRST's band beside it.
+// A vendor's names its `publisher` (traust-contracts#214). `product_scope`, the products a
+// vendor's score is for, is always null here: no statement is scoped to products.
 type CvssStatement struct {
-	AcquiredAt *time.Time `json:"acquired_at"`
-	Band       *Severity  `json:"band"`
-	Document   string     `json:"document"`
-	Score      *string    `json:"score"`
-	ScoredBy   *string    `json:"scored_by"`
+	AcquiredAt *time.Time     `json:"acquired_at"`
+	Band       *Severity      `json:"band"`
+	Document   string         `json:"document"`
+	Publisher  *CvssPublisher `json:"publisher"`
+	Score      *string        `json:"score"`
+	ScoredBy   *string        `json:"scored_by"`
 
 	// Source Who stated a score, in ranking order.
 	Source  CvssSource           `json:"source"`
@@ -1428,6 +1438,22 @@ type FindingCvss struct {
 	Selected  *SelectedCvss  `json:"selected"`
 	Severity  *Severity      `json:"severity"`
 	Vector    *string        `json:"vector"`
+}
+
+// FindingDependency A report or scan row's `finding.dependency` block as its document states it.
+type FindingDependency struct {
+	Advisory         string                   `json:"advisory"`
+	Classification   *ImpactClassification    `json:"classification"`
+	Ecosystem        *string                  `json:"ecosystem"`
+	EvidenceLevel    *DependencyEvidenceLevel `json:"evidence_level"`
+	FixedVersion     *string                  `json:"fixed_version"`
+	Fork             *bool                    `json:"fork"`
+	Gap              *string                  `json:"gap"`
+	ImpactArtifact   *string                  `json:"impact_artifact"`
+	InstalledVersion *string                  `json:"installed_version"`
+	Module           string                   `json:"module"`
+	Purl             *string                  `json:"purl"`
+	VulnerableRange  *string                  `json:"vulnerable_range"`
 }
 
 // FindingDimension defines model for FindingDimension.
@@ -2582,12 +2608,13 @@ type ScheduledEffort struct {
 
 // SelectedCvss The statement a finding's score follows, chosen by precedence: never an unscored one.
 type SelectedCvss struct {
-	AcquiredAt *time.Time `json:"acquired_at"`
-	Band       Severity   `json:"band"`
-	Document   string     `json:"document"`
-	Reason     *string    `json:"reason,omitempty"`
-	Score      *string    `json:"score"`
-	ScoredBy   *string    `json:"scored_by"`
+	AcquiredAt *time.Time     `json:"acquired_at"`
+	Band       Severity       `json:"band"`
+	Document   string         `json:"document"`
+	Publisher  *CvssPublisher `json:"publisher"`
+	Reason     *string        `json:"reason,omitempty"`
+	Score      *string        `json:"score"`
+	ScoredBy   *string        `json:"scored_by"`
 
 	// Source Who stated a score, in ranking order.
 	Source  CvssSource          `json:"source"`
@@ -2623,6 +2650,13 @@ type StartRecordingRequest struct {
 
 	// Order What admission puts on the queue: one asset for one partition, routed or not.
 	Order OrderRequest `json:"order"`
+}
+
+// StatedAdvisory What the assessment's own row states of the finding's advisory: its `advisory_backed`
+// marker and `dependency` block (None: the row states it not).
+type StatedAdvisory struct {
+	AdvisoryBacked *bool              `json:"advisory_backed"`
+	Dependency     *FindingDependency `json:"dependency"`
 }
 
 // Subject What a query counts; each subject carries its own dimensions and measures.
@@ -2706,14 +2740,22 @@ type TriageInput struct {
 }
 
 // TriageItem One reported finding to judge: the finding, how this assessment reported it, and where.
+// `stated` is the advisory evidence of every row of the assessment's report or scan bound
+// to it, in row order (one exposure may span pins); None when no readable row is bound, so
+// an absent gap is unknown, never known absent. When the evidence is incomplete (a bound row
+// or a whole document can't be read, or a row binds this finding and another at once), the
+// readable rows stand
+// only if one of them states a gap (nothing missing can take a gap away); otherwise `stated`
+// is None.
 type TriageItem struct {
 	// Finding 3b · one weakness or vulnerability in a repository, identified by fingerprint.
 	Finding   Finding     `json:"finding"`
 	Locations *[]Location `json:"locations,omitempty"`
 
 	// Occurrence A finding as one assessment reported it.
-	Occurrence Occurrence   `json:"occurrence"`
-	Precedents *[]Precedent `json:"precedents,omitempty"`
+	Occurrence Occurrence        `json:"occurrence"`
+	Precedents *[]Precedent      `json:"precedents,omitempty"`
+	Stated     *[]StatedAdvisory `json:"stated,omitempty"`
 }
 
 // TriageRecordBody defines model for TriageRecordBody.
