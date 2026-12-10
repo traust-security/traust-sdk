@@ -156,6 +156,25 @@ def keep_retired_responses(spec: dict) -> None:
         responses[status] = {"description": "Problem"}
 
 
+# Optional nullable properties oapi-codegen would encode as an explicit null (it drops omitempty
+# for nullable fields): (schema, property). Each is optional in core's spec with null as its
+# absent value, so omitting the null is the same value. TriageItem.stated (traust-core#582) would
+# otherwise add "stated":null to every prepared triage item a consumer re-encodes.
+OMIT_NULL = (("TriageItem", "stated"),)
+
+
+def omit_nulls(spec: dict) -> None:
+    """Mark each OMIT_NULL property x-omitempty; refuse one that is gone, required, or not nullable."""
+    for owner, prop in OMIT_NULL:
+        schema = spec.get("components", {}).get("schemas", {}).get(owner, {})
+        node = schema.get("properties", {}).get(prop)
+        if not isinstance(node, dict) or not node.get("nullable"):
+            raise SystemExit(f"normalize: omit-null property {owner}.{prop} is gone or no longer nullable")
+        if prop in schema.get("required", []):
+            raise SystemExit(f"normalize: omit-null property {owner}.{prop} is required; it must be sent")
+        node["x-omitempty"] = True
+
+
 def _camel(value: str) -> str:
     return "".join(part.title() for part in value.replace("-", "_").split("_"))
 
@@ -167,6 +186,7 @@ def main(argv: list[str]) -> int:
     with open(argv[1], encoding="utf-8") as handle:
         spec = json.load(handle)
     normalize(spec)
+    omit_nulls(spec)
     keep_retired_responses(spec)
     normalize_problems(spec)
     normalize_file_downloads(spec)

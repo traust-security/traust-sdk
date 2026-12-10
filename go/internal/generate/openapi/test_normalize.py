@@ -1,6 +1,6 @@
 import unittest
 
-from normalize import RETIRED_RESPONSES, keep_retired_responses, normalize, normalize_problems
+from normalize import OMIT_NULL, RETIRED_RESPONSES, keep_retired_responses, normalize, normalize_problems, omit_nulls
 
 
 class ProblemNormalizationTest(unittest.TestCase):
@@ -86,6 +86,31 @@ class RetiredResponseTest(unittest.TestCase):
     def test_a_vanished_operation_is_refused(self):
         with self.assertRaisesRegex(SystemExit, "the operation is gone"):
             keep_retired_responses({"paths": {}})
+
+
+
+class OmitNullTest(unittest.TestCase):
+    def spec(self, prop: dict, required: list[str]) -> dict:
+        owner, name = OMIT_NULL[0]
+        return {"components": {"schemas": {owner: {"properties": {name: prop}, "required": required}}}}
+
+    def test_an_optional_nullable_property_is_marked_omitempty(self):
+        spec = self.spec({"anyOf": [{"type": "array", "items": {}}, {"type": "null"}]}, ["finding"])
+        normalize(spec)
+        omit_nulls(spec)
+        owner, name = OMIT_NULL[0]
+        self.assertTrue(spec["components"]["schemas"][owner]["properties"][name]["x-omitempty"])
+
+    def test_a_required_property_is_refused(self):
+        owner, name = OMIT_NULL[0]
+        spec = self.spec({"type": "array", "nullable": True}, [name])
+        with self.assertRaisesRegex(SystemExit, "is required"):
+            omit_nulls(spec)
+
+    def test_a_property_no_longer_nullable_is_refused(self):
+        spec = self.spec({"type": "array"}, [])
+        with self.assertRaisesRegex(SystemExit, "no longer nullable"):
+            omit_nulls(spec)
 
 
 if __name__ == "__main__":

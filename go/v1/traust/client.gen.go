@@ -2755,7 +2755,7 @@ type TriageItem struct {
 	// Occurrence A finding as one assessment reported it.
 	Occurrence Occurrence        `json:"occurrence"`
 	Precedents *[]Precedent      `json:"precedents,omitempty"`
-	Stated     *[]StatedAdvisory `json:"stated"`
+	Stated     *[]StatedAdvisory `json:"stated,omitempty"`
 }
 
 // TriageRecordBody defines model for TriageRecordBody.
