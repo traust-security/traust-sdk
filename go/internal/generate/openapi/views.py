@@ -43,6 +43,10 @@ VALIDATION_ONLY = (
     "$comment",
 )
 
+# documentation a schema branch may carry without becoming structural (the
+# finding-view contracts annotate their if/then branches); dropped with the branch
+DOC_ONLY = ("description", "title", "examples", "default")
+
 
 def pascal(value: str) -> str:
     return "".join(part[:1].upper() + part[1:] for part in value.replace("-", "_").split("_"))
@@ -143,7 +147,11 @@ def openapi(node: Json, prefix: str) -> Json:
         if key in VALIDATION_ONLY or key == "$defs":
             continue
         if key == "allOf":
-            structural = [b for b in value if isinstance(b, dict) and set(b) - set(VALIDATION_ONLY)]
+            structural = [
+                b
+                for b in value
+                if isinstance(b, dict) and set(b) - set(VALIDATION_ONLY) - set(DOC_ONLY)
+            ]
             if len(structural) == 1 and set(structural[0]) == {"$ref"}:
                 out.update(openapi(structural[0], prefix))  # a def composed by reference
             elif structural:

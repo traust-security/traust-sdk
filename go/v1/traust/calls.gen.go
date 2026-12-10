@@ -40,8 +40,8 @@ func (c *Client) AdvisoriesFor(ctx context.Context, findingId openapi_types.UUID
 }
 
 // AdvisoryImpact is GET /v1/advisories/{identifier}/impact: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) AdvisoryImpact(ctx context.Context, identifier string) (*ImpactAnswer, error) {
-	raw, err := c.ClientInterface.AdvisoryImpact(ctx, identifier)
+func (c *Client) AdvisoryImpact(ctx context.Context, identifier string, params *AdvisoryImpactParams) (*ImpactAnswer, error) {
+	raw, err := c.ClientInterface.AdvisoryImpact(ctx, identifier, params)
 	if err != nil {
 		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
 	}
@@ -359,8 +359,8 @@ func (c *Client) FeedStatuses(ctx context.Context) ([]FeedStatus, error) {
 }
 
 // FillAdvisoryImpact is POST /v1/advisories/{identifier}/impact/fill: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) FillAdvisoryImpact(ctx context.Context, identifier string) (*RunBatch, error) {
-	raw, err := c.ClientInterface.FillAdvisoryImpact(ctx, identifier)
+func (c *Client) FillAdvisoryImpact(ctx context.Context, identifier string, params *FillAdvisoryImpactParams) (*RunBatch, error) {
+	raw, err := c.ClientInterface.FillAdvisoryImpact(ctx, identifier, params)
 	if err != nil {
 		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
 	}
@@ -1856,6 +1856,26 @@ func (c *Client) ReadFeedAll(ctx context.Context, params *ReadFeedParams) iter.S
 		}
 		return found.Items, found.Next, nil
 	}, page.After)
+}
+
+// Readyz is GET /v1/readyz: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) Readyz(ctx context.Context) (*interface{}, error) {
+	raw, err := c.ClientInterface.Readyz(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	response, err := ParseReadyzResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("Readyz: %w", err)
+	}
+	return found, nil
 }
 
 // RecordAssessment is POST /v1/assessment-records: the decoded body, or a *ProblemError when core refuses.
