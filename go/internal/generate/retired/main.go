@@ -60,7 +60,7 @@ func readGenerated(files []string) (declared, error) {
 	for _, path := range files {
 		file, err := parser.ParseFile(fset, path, nil, 0)
 		if err != nil {
-			return d, err
+			return d, fmt.Errorf("retired: reading the generated declarations in %s: %w", path, err)
 		}
 		for _, decl := range file.Decls {
 			gen, ok := decl.(*ast.GenDecl)

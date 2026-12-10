@@ -85,3 +85,14 @@ func TestReadGeneratedReadsExportedConstantsWithTypeAndValue(t *testing.T) {
 		t.Fatal("type Source was not read")
 	}
 }
+
+func TestReadGeneratedNamesTheStepAndFileOnAParseFailure(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "broken.gen.go")
+	if err := os.WriteFile(path, []byte("package traust\n\nconst (\n"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	_, err := readGenerated([]string{path})
+	if err == nil || !strings.Contains(err.Error(), "retired: reading the generated declarations in "+path) {
+		t.Fatalf("err = %v, want one naming the step and %s", err, path)
+	}
+}
