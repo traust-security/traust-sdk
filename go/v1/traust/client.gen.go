@@ -116,8 +116,8 @@ const (
 	CvssSourceCna     CvssSource = "cna"
 	CvssSourceGhsa    CvssSource = "ghsa"
 	CvssSourceNist    CvssSource = "nist"
-	CvssSourceRedHat  CvssSource = "red-hat"
 	CvssSourceScanner CvssSource = "scanner"
+	CvssSourceVendor  CvssSource = "vendor"
 )
 
 // Defines values for CvssStatementVersion.
@@ -917,6 +917,7 @@ type Artifact struct {
 	Digest       string              `json:"digest"`
 	Id           *openapi_types.UUID `json:"id"`
 	Kind         string              `json:"kind"`
+	Role         *string             `json:"role"`
 	RunOrderId   *openapi_types.UUID `json:"run_order_id"`
 	Uri          string              `json:"uri"`
 }
@@ -1089,16 +1090,26 @@ type CvssChallenge struct {
 // CvssChallengeStatus defines model for CvssChallenge.Status.
 type CvssChallengeStatus string
 
+// CvssPublisher A vendor that publishes CVSS statements, as CSAF's `document.publisher` names one: the
+// namespace URL identifies it. Declared by the vendor's feed (`feeds.yaml` `publisher`).
+type CvssPublisher struct {
+	Name      string `json:"name"`
+	Namespace string `json:"namespace"`
+}
+
 // CvssSource Who stated a score, in ranking order.
 type CvssSource string
 
 // CvssStatement One source's statement as a view shows it: its score with FIRST's band beside it.
+// A vendor's names its `publisher` (traust-contracts#214). `product_scope`, the products a
+// vendor's score is for, is always null here: no statement is scoped to products.
 type CvssStatement struct {
-	AcquiredAt *time.Time `json:"acquired_at"`
-	Band       *Severity  `json:"band"`
-	Document   string     `json:"document"`
-	Score      *string    `json:"score"`
-	ScoredBy   *string    `json:"scored_by"`
+	AcquiredAt *time.Time     `json:"acquired_at"`
+	Band       *Severity      `json:"band"`
+	Document   string         `json:"document"`
+	Publisher  *CvssPublisher `json:"publisher"`
+	Score      *string        `json:"score"`
+	ScoredBy   *string        `json:"scored_by"`
 
 	// Source Who stated a score, in ranking order.
 	Source  CvssSource           `json:"source"`
@@ -1436,6 +1447,7 @@ type FindingDependency struct {
 	Ecosystem        *string                  `json:"ecosystem"`
 	EvidenceLevel    *DependencyEvidenceLevel `json:"evidence_level"`
 	FixedVersion     *string                  `json:"fixed_version"`
+	Fork             *bool                    `json:"fork"`
 	Gap              *string                  `json:"gap"`
 	ImpactArtifact   *string                  `json:"impact_artifact"`
 	InstalledVersion *string                  `json:"installed_version"`
@@ -2596,12 +2608,13 @@ type ScheduledEffort struct {
 
 // SelectedCvss The statement a finding's score follows, chosen by precedence: never an unscored one.
 type SelectedCvss struct {
-	AcquiredAt *time.Time `json:"acquired_at"`
-	Band       Severity   `json:"band"`
-	Document   string     `json:"document"`
-	Reason     *string    `json:"reason,omitempty"`
-	Score      *string    `json:"score"`
-	ScoredBy   *string    `json:"scored_by"`
+	AcquiredAt *time.Time     `json:"acquired_at"`
+	Band       Severity       `json:"band"`
+	Document   string         `json:"document"`
+	Publisher  *CvssPublisher `json:"publisher"`
+	Reason     *string        `json:"reason,omitempty"`
+	Score      *string        `json:"score"`
+	ScoredBy   *string        `json:"scored_by"`
 
 	// Source Who stated a score, in ranking order.
 	Source  CvssSource          `json:"source"`
