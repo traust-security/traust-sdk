@@ -33,13 +33,22 @@ func TestTriageItemStatedIsOmittedWhenAbsent(t *testing.T) {
 			}
 		})
 	}
-	for _, body := range []string{`{"finding":{},"occurrence":{}}`, `{"finding":{},"occurrence":{},"stated":null}`} {
-		var item TriageItem
-		if err := json.Unmarshal([]byte(body), &item); err != nil {
-			t.Fatalf("decoding %s: %v", body, err)
-		}
-		if item.Stated != nil {
-			t.Fatalf("decoding %s: stated = %v, want nil", body, *item.Stated)
-		}
+	decodes := []struct {
+		name string
+		body string
+	}{
+		{name: "stated absent", body: `{"finding":{},"occurrence":{}}`},
+		{name: "stated null", body: `{"finding":{},"occurrence":{},"stated":null}`},
+	}
+	for _, tt := range decodes {
+		t.Run(tt.name, func(t *testing.T) {
+			var item TriageItem
+			if err := json.Unmarshal([]byte(tt.body), &item); err != nil {
+				t.Fatal(err)
+			}
+			if item.Stated != nil {
+				t.Fatalf("stated = %v, want nil", *item.Stated)
+			}
+		})
 	}
 }
