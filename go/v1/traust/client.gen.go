@@ -949,12 +949,12 @@ type AffectedSpan struct {
 	LastAffected *string `json:"last_affected"`
 }
 
-// AnalyzerStatus One analysis tool the answer could deepen rows with, and whether it can run now.
+// AnalyzerStatus One analysis tool claiming the advisory's ecosystems: what `impact_evidence` runs for
+// them. Whether it ran for a branch is that branch's evidence grade, recorded where it ran
+// (the workers) — never the readiness of the process serving the answer.
 type AnalyzerStatus struct {
-	Detail     *string     `json:"detail,omitempty"`
 	Ecosystems []Ecosystem `json:"ecosystems"`
 	Name       string      `json:"name"`
-	Ready      bool        `json:"ready"`
 }
 
 // Artifact A document an assessment produced (or imported); bytes live at uri.
