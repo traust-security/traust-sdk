@@ -82,6 +82,26 @@ func (c *Client) Affected(ctx context.Context, advisoryId openapi_types.UUID) ([
 	return *found, nil
 }
 
+// AnalyzeAdvisoryImpact is POST /v1/advisories/{identifier}/impact/analyze: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) AnalyzeAdvisoryImpact(ctx context.Context, identifier string, params *AnalyzeAdvisoryImpactParams) (*RunBatch, error) {
+	raw, err := c.ClientInterface.AnalyzeAdvisoryImpact(ctx, identifier, params)
+	if err != nil {
+		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseAnalyzeAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
+	}
+	return found, nil
+}
+
 // Approve is POST /v1/orders/{orderId}/approve: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) Approve(ctx context.Context, orderId openapi_types.UUID) (*RunOrder, error) {
 	raw, err := c.ClientInterface.Approve(ctx, orderId)
