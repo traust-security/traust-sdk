@@ -2332,9 +2332,10 @@ type ProductImpactGroup struct {
 
 // ProductMembership A product release shipping a commit: an impact answer's product rollup joins these.
 type ProductMembership struct {
-	Name    string `json:"name"`
-	Slug    string `json:"slug"`
-	Version string `json:"version"`
+	Name      string             `json:"name"`
+	ReleaseId openapi_types.UUID `json:"release_id"`
+	Slug      string             `json:"slug"`
+	Version   string             `json:"version"`
 }
 
 // ProgressReport An attempt's end reported from outside a run: merged (the commit it merged as) or
@@ -2416,6 +2417,7 @@ type ReleaseImpactGroup struct {
 	AnsweredCount     int                   `json:"answered_count"`
 	BranchCount       int                   `json:"branch_count"`
 	PinsDefaultBranch *bool                 `json:"pins_default_branch,omitempty"`
+	ReleaseId         openapi_types.UUID    `json:"release_id"`
 	RepositoryIds     *[]openapi_types.UUID `json:"repository_ids,omitempty"`
 
 	// Status One tracked ref's outcome for an advisory. The judged states reuse the contracts
@@ -2850,8 +2852,15 @@ type SubmitRequest struct {
 // recorded release ships: a suggestion to confirm through the re-point door (the caller
 // picks the release), never an assignment.
 type SuggestedProduct struct {
-	Name string `json:"name"`
-	Slug string `json:"slug"`
+	Name     string              `json:"name"`
+	Releases *[]SuggestedRelease `json:"releases,omitempty"`
+	Slug     string              `json:"slug"`
+}
+
+// SuggestedRelease A release the suggested product has recorded, newest first.
+type SuggestedRelease struct {
+	ReleaseId openapi_types.UUID `json:"release_id"`
+	Version   string             `json:"version"`
 }
 
 // SymbolConfidence defines model for SymbolConfidence.
@@ -3208,6 +3217,7 @@ type ListAssessmentArtifactsParams struct {
 // SummarizeExposureParams defines parameters for SummarizeExposure.
 type SummarizeExposureParams struct {
 	GroupBy       ExposureDimension     `form:"group_by" json:"group_by"`
+	Scoped        *bool                 `form:"scoped,omitempty" json:"scoped,omitempty"`
 	AdvisoryId    *openapi_types.UUID   `form:"advisory_id,omitempty" json:"advisory_id,omitempty"`
 	Ecosystem     *Ecosystem            `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
 	AsOf          *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
@@ -7412,6 +7422,22 @@ func NewSummarizeExposureRequest(server string, params *SummarizeExposureParams)
 					queryValues.Add(k, v2)
 				}
 			}
+		}
+
+		if params.Scoped != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "scoped", runtime.ParamLocationQuery, *params.Scoped); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
 		}
 
 		if params.AdvisoryId != nil {
