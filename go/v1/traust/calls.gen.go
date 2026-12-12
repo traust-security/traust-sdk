@@ -82,26 +82,6 @@ func (c *Client) Affected(ctx context.Context, advisoryId openapi_types.UUID) ([
 	return *found, nil
 }
 
-// AnalyzeAdvisoryImpact is POST /v1/advisories/{identifier}/impact/analyze: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) AnalyzeAdvisoryImpact(ctx context.Context, identifier string, params *AnalyzeAdvisoryImpactParams) (*RunBatch, error) {
-	raw, err := c.ClientInterface.AnalyzeAdvisoryImpact(ctx, identifier, params)
-	if err != nil {
-		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
-	}
-	response, err := ParseAnalyzeAdvisoryImpactResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
-	}
-	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil {
-		return nil, fmt.Errorf("AnalyzeAdvisoryImpact(%s): %w", identifier, err)
-	}
-	return found, nil
-}
-
 // Approve is POST /v1/orders/{orderId}/approve: the decoded body, or a *ProblemError when core refuses.
 func (c *Client) Approve(ctx context.Context, orderId openapi_types.UUID) (*RunOrder, error) {
 	raw, err := c.ClientInterface.Approve(ctx, orderId)
@@ -376,26 +356,6 @@ func (c *Client) FeedStatuses(ctx context.Context) ([]FeedStatus, error) {
 		return nil, nil
 	}
 	return *found, nil
-}
-
-// FillAdvisoryImpact is POST /v1/advisories/{identifier}/impact/fill: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) FillAdvisoryImpact(ctx context.Context, identifier string, params *FillAdvisoryImpactParams) (*RunBatch, error) {
-	raw, err := c.ClientInterface.FillAdvisoryImpact(ctx, identifier, params)
-	if err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	response, err := ParseFillAdvisoryImpactResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	return found, nil
 }
 
 // FindAdvisory is GET /v1/advisories: the decoded body, or a *ProblemError when core refuses.
@@ -877,6 +837,26 @@ func (c *Client) Heartbeat(ctx context.Context, orderId openapi_types.UUID, body
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("Heartbeat(%s): %w", orderId, err)
+	}
+	return found, nil
+}
+
+// InvestigateAdvisoryImpact is POST /v1/advisories/{identifier}/impact/investigate: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) InvestigateAdvisoryImpact(ctx context.Context, identifier string, body InvestigateAdvisoryImpactJSONRequestBody) (*InvestigationPlan, error) {
+	raw, err := c.ClientInterface.InvestigateAdvisoryImpact(ctx, identifier, body)
+	if err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseInvestigateAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
 	}
 	return found, nil
 }
@@ -2218,6 +2198,26 @@ func (c *Client) SetOwners(ctx context.Context, repositoryId openapi_types.UUID,
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("SetOwners(%s): %w", repositoryId, err)
+	}
+	return found, nil
+}
+
+// SetReleaseComponent is PUT /v1/releases/{releaseId}/components/{repositoryId}: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) SetReleaseComponent(ctx context.Context, releaseId openapi_types.UUID, repositoryId openapi_types.UUID, body SetReleaseComponentJSONRequestBody) (*Component, error) {
+	raw, err := c.ClientInterface.SetReleaseComponent(ctx, releaseId, repositoryId, body)
+	if err != nil {
+		return nil, fmt.Errorf("SetReleaseComponent(%s, %s): %w", releaseId, repositoryId, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("SetReleaseComponent(%s, %s): %w", releaseId, repositoryId, err)
+	}
+	response, err := ParseSetReleaseComponentResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("SetReleaseComponent(%s, %s): %w", releaseId, repositoryId, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("SetReleaseComponent(%s, %s): %w", releaseId, repositoryId, err)
 	}
 	return found, nil
 }

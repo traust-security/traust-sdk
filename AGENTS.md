@@ -31,7 +31,7 @@ err = r.Run(ctx)
 | work findings (a person's token) | `c` | `ReviewQueue`, `Decide`, `Restate` |
 | follow remediation | `c` | `ListWorkItems`, `PrepareRemediation`, `PrepareVerification`, `ListVerifications` |
 | check the ledger | `c` | `ListLayers`, `ListEvents`, `VerifyLayer`, `Checkpoint`; core writes ledger events when records and decisions land, you never append them |
-| find exposure | `c` | `GetAdvisory`, `AdvisoryImpact` (every tracked ref's outcome for one advisory, its gaps counted), `FillAdvisoryImpact` (queue what completes it, one batch), `Affected`, `PackagesAffected`, `Dependents`, `Dependencies`, `ListImpacts`, `SummarizeExposure`, `ExposureTimeline`, `FeedStatuses` |
+| find exposure | `c` | `GetAdvisory`, `AdvisoryImpact` (every tracked ref's outcome for one advisory, its gaps counted), `InvestigateAdvisoryImpact` (core plans scan or analysis per repository and queues the orders), `Affected`, `PackagesAffected`, `Dependents`, `Dependencies`, `ListImpacts`, `SummarizeExposure`, `ExposureTimeline`, `FeedStatuses` |
 | read validation | `c` | `ListValidationAttempts` |
 | show a dashboard, rollup or export | `c` | `QueryDashboard` (`POST /v1/dashboards:query`) for fast aggregates; `RequestReport`, `GetReport`, `GetReportFile` / `GetReportFileAs` for full views and exports |
 | react to changes | `c` | `ReadFeed` / `ReadFeedAll` |
