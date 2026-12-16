@@ -251,13 +251,24 @@ func TestValidateReportFingerprintIsOptional(t *testing.T) {
 		}
 		return out
 	}
-	if err := Validate("report", report(t, "")); err != nil {
-		t.Fatalf("Validate(report) refused a harness-versioned report with no fingerprints: %v", err)
+	cases := []struct {
+		name        string
+		fingerprint string
+		valid       bool
+	}{
+		{"no fingerprint on a harness-versioned report", "", true},
+		{"a well-formed stated fingerprint", strings.Repeat("a", 64), true},
+		{"a malformed stated fingerprint", "not-a-digest", false},
 	}
-	if err := Validate("report", report(t, strings.Repeat("a", 64))); err != nil {
-		t.Fatalf("Validate(report) refused a well-formed stated fingerprint: %v", err)
-	}
-	if err := Validate("report", report(t, "not-a-digest")); err == nil {
-		t.Fatal("Validate(report) accepted a malformed stated fingerprint")
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Validate("report", report(t, tc.fingerprint))
+			if tc.valid && err != nil {
+				t.Fatalf("Validate(report) refused it: %v", err)
+			}
+			if !tc.valid && err == nil {
+				t.Fatal("Validate(report) accepted it")
+			}
+		})
 	}
 }
