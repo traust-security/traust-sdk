@@ -26,6 +26,23 @@ func TestReviewCaseKindKeepsItsBareConstantNames(t *testing.T) {
 	}
 }
 
+// ReviewItemStatus's constants carry their type name: when core's enums stopped sharing its values
+// with another enum, oapi-codegen dropped the prefix and broke consumers compiling against them.
+func TestReviewItemStatusKeepsItsTypeNamedConstants(t *testing.T) {
+	statuses := map[ReviewItemStatus]string{
+		ReviewItemStatusAccepted:         "accepted",
+		ReviewItemStatusClosedUnreviewed: "closed_unreviewed",
+		ReviewItemStatusConfirmed:        "confirmed",
+		ReviewItemStatusPending:          "pending",
+		ReviewItemStatusRejected:         "rejected",
+	}
+	for status, wire := range statuses {
+		if string(status) != wire {
+			t.Errorf("ReviewItemStatus %q, want %q", status, wire)
+		}
+	}
+}
+
 // Core renamed the CVSS source red-hat to vendor. The retired names keep their own wire value, so
 // they still match a record written before the rename and never a vendor statement.
 func TestRetiredCvssSourceNamesKeepTheirWireValue(t *testing.T) {
