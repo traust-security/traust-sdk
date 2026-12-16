@@ -225,3 +225,39 @@ func TestValidateReportMetadataTarget(t *testing.T) {
 		})
 	}
 }
+
+func TestValidateReportFingerprintIsOptional(t *testing.T) {
+	report := func(t *testing.T, fingerprint string) []byte {
+		t.Helper()
+		var doc map[string]any
+		if err := json.Unmarshal(minimalValidReport(), &doc); err != nil {
+			t.Fatal(err)
+		}
+		doc["metadata"].(map[string]any)["additional"] = map[string]any{"harness_version": "0.1.0-abc1234"}
+		finding := map[string]any{
+			"id": "WIDGET-abc1234-001", "title": "SQL built from a request parameter", "severity": "high",
+			"cwes":        []string{"CWE-89"},
+			"locations":   []map[string]string{{"path": "pkg/store/query.go", "lines": "10-12"}},
+			"description": "The orderBy parameter is concatenated into the query string.",
+			"remediation": "Bind the column from an allowlist.",
+		}
+		if fingerprint != "" {
+			finding["fingerprint"] = fingerprint
+		}
+		doc["findings"] = []map[string]any{finding}
+		out, err := json.Marshal(doc)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	if err := Validate("report", report(t, "")); err != nil {
+		t.Fatalf("Validate(report) refused a harness-versioned report with no fingerprints: %v", err)
+	}
+	if err := Validate("report", report(t, strings.Repeat("a", 64))); err != nil {
+		t.Fatalf("Validate(report) refused a well-formed stated fingerprint: %v", err)
+	}
+	if err := Validate("report", report(t, "not-a-digest")); err == nil {
+		t.Fatal("Validate(report) accepted a malformed stated fingerprint")
+	}
+}
