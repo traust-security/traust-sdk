@@ -126,14 +126,24 @@ assets:
 		t.Fatalf("queued scan assessments: %v err=%v", assessments, err)
 	}
 	id := *assessments[0].Id
-	// Core stages the report with its rendered companion (security-audit.md); the report is the
-	// worker's line.
-	reportKind := "report"
-	artifacts, err := person.ListAssessmentArtifacts(ctx, id, &traust.ListAssessmentArtifactsParams{Kind: &reportKind})
-	if err != nil || len(artifacts) != 1 || artifacts[0].Id == nil {
-		t.Fatalf("scan artifacts: %v err=%v", artifacts, err)
+	// Core stages exactly the report and its rendered companion; the report is the worker's line.
+	artifacts, err := person.ListAssessmentArtifacts(ctx, id, nil)
+	if err != nil {
+		t.Fatal(err)
 	}
-	stored, err := person.GetArtifactContent(ctx, *artifacts[0].Id)
+	kinds := make([]string, 0, len(artifacts))
+	reportAt := -1
+	for i, a := range artifacts {
+		kinds = append(kinds, a.Kind)
+		if a.Kind == "report" {
+			reportAt = i
+		}
+	}
+	slices.Sort(kinds)
+	if !slices.Equal(kinds, []string{"report", "security-audit.md"}) || artifacts[reportAt].Id == nil {
+		t.Fatalf("scan artifacts: want the report and its security-audit.md, got %v", kinds)
+	}
+	stored, err := person.GetArtifactContent(ctx, *artifacts[reportAt].Id)
 	if err != nil {
 		t.Fatal(err)
 	}
