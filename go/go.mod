@@ -2,7 +2,7 @@ module github.com/traust-security/traust-sdk/go
 
 go 1.26
 
-toolchain go1.26.11
+toolchain go1.26.12
 
 require (
 	github.com/google/uuid v1.6.0
