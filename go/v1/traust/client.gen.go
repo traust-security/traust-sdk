@@ -173,6 +173,11 @@ const (
 	SymbolUsage DependencyEvidenceLevel = "symbol-usage"
 )
 
+// Defines values for DependencyGap.
+const (
+	DependencyGapUndetermined DependencyGap = "undetermined"
+)
+
 // Defines values for Dimension.
 const (
 	DimensionAgeBucket     Dimension = "age_bucket"
@@ -577,11 +582,11 @@ const (
 
 // Defines values for ReviewItemStatus.
 const (
-	ReviewItemStatusAccepted         ReviewItemStatus = "accepted"
-	ReviewItemStatusClosedUnreviewed ReviewItemStatus = "closed_unreviewed"
-	ReviewItemStatusConfirmed        ReviewItemStatus = "confirmed"
-	ReviewItemStatusPending          ReviewItemStatus = "pending"
-	ReviewItemStatusRejected         ReviewItemStatus = "rejected"
+	Accepted         ReviewItemStatus = "accepted"
+	ClosedUnreviewed ReviewItemStatus = "closed_unreviewed"
+	Confirmed        ReviewItemStatus = "confirmed"
+	Pending          ReviewItemStatus = "pending"
+	Rejected         ReviewItemStatus = "rejected"
 )
 
 // Defines values for ReviewReason.
@@ -1173,7 +1178,10 @@ type Decision struct {
 	EvidenceGrade        *Decision_EvidenceGrade `json:"evidence_grade"`
 	FindingId            openapi_types.UUID      `json:"finding_id"`
 	FixedRepositoryRefId *openapi_types.UUID     `json:"fixed_repository_ref_id"`
+	FromFingerprint      *string                 `json:"from_fingerprint"`
+	FromFingerprintAlgo  *string                 `json:"from_fingerprint_algo"`
 	Id                   *openapi_types.UUID     `json:"id"`
+	MoveAssessmentId     *openapi_types.UUID     `json:"move_assessment_id"`
 	OccurredAt           time.Time               `json:"occurred_at"`
 	Rationale            *string                 `json:"rationale"`
 	Reason               *Decision_Reason        `json:"reason"`
@@ -1184,6 +1192,8 @@ type Decision struct {
 	SourceChannel        *Decision_SourceChannel `json:"source_channel"`
 	StatementKey         string                  `json:"statement_key"`
 	Ticket               *string                 `json:"ticket"`
+	ToFingerprint        *string                 `json:"to_fingerprint"`
+	ToFingerprintAlgo    *string                 `json:"to_fingerprint_algo"`
 	Validity             *Decision_Validity      `json:"validity"`
 }
 
@@ -1281,6 +1291,9 @@ type Dependency struct {
 
 // DependencyEvidenceLevel defines model for DependencyEvidenceLevel.
 type DependencyEvidenceLevel string
+
+// DependencyGap defines model for DependencyGap.
+type DependencyGap string
 
 // Dimension The axes a query breaks its answer down by; the catalog serves a subset.
 type Dimension string
@@ -1444,11 +1457,11 @@ type FindingCvss struct {
 type FindingDependency struct {
 	Advisory         string                   `json:"advisory"`
 	Classification   *ImpactClassification    `json:"classification"`
-	Ecosystem        *string                  `json:"ecosystem"`
+	Ecosystem        *Ecosystem               `json:"ecosystem"`
 	EvidenceLevel    *DependencyEvidenceLevel `json:"evidence_level"`
 	FixedVersion     *string                  `json:"fixed_version"`
 	Fork             *bool                    `json:"fork"`
-	Gap              *string                  `json:"gap"`
+	Gap              *DependencyGap           `json:"gap"`
 	ImpactArtifact   *string                  `json:"impact_artifact"`
 	InstalledVersion *string                  `json:"installed_version"`
 	Module           string                   `json:"module"`
@@ -2750,6 +2763,7 @@ type TriageInput struct {
 type TriageItem struct {
 	// Finding 3b · one weakness or vulnerability in a repository, identified by fingerprint.
 	Finding   Finding     `json:"finding"`
+	Fork      *bool       `json:"fork,omitempty"`
 	Locations *[]Location `json:"locations,omitempty"`
 
 	// Occurrence A finding as one assessment reported it.
