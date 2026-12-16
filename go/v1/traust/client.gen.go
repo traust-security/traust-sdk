@@ -582,11 +582,11 @@ const (
 
 // Defines values for ReviewItemStatus.
 const (
-	Accepted         ReviewItemStatus = "accepted"
-	ClosedUnreviewed ReviewItemStatus = "closed_unreviewed"
-	Confirmed        ReviewItemStatus = "confirmed"
-	Pending          ReviewItemStatus = "pending"
-	Rejected         ReviewItemStatus = "rejected"
+	ReviewItemStatusAccepted         ReviewItemStatus = "accepted"
+	ReviewItemStatusClosedUnreviewed ReviewItemStatus = "closed_unreviewed"
+	ReviewItemStatusConfirmed        ReviewItemStatus = "confirmed"
+	ReviewItemStatusPending          ReviewItemStatus = "pending"
+	ReviewItemStatusRejected         ReviewItemStatus = "rejected"
 )
 
 // Defines values for ReviewReason.
