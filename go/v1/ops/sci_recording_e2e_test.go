@@ -126,7 +126,10 @@ assets:
 		t.Fatalf("queued scan assessments: %v err=%v", assessments, err)
 	}
 	id := *assessments[0].Id
-	artifacts, err := person.ListAssessmentArtifacts(ctx, id, nil)
+	// Core stages the report with its rendered companion (security-audit.md); the report is the
+	// worker's line.
+	reportKind := "report"
+	artifacts, err := person.ListAssessmentArtifacts(ctx, id, &traust.ListAssessmentArtifactsParams{Kind: &reportKind})
 	if err != nil || len(artifacts) != 1 || artifacts[0].Id == nil {
 		t.Fatalf("scan artifacts: %v err=%v", artifacts, err)
 	}
