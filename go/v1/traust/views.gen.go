@@ -1458,9 +1458,18 @@ type FindingRecordsInsightDecision struct {
 	FindingId            openapi_types.UUID  `json:"finding_id"`
 	FixedRepositoryRefId *openapi_types.UUID `json:"fixed_repository_ref_id"`
 
+	// FromFingerprint The fingerprint the finding had before the move (decision.from_fingerprint); null when no move.
+	FromFingerprint *string `json:"from_fingerprint"`
+
+	// FromFingerprintAlgo A rebaseline move's prior identity recipe (decision.from_fingerprint_algo): set, with the other three move fields, only on the baseline_rewrite decision that confirms a move; null when the decision records no move.
+	FromFingerprintAlgo *string `json:"from_fingerprint_algo"`
+
 	// Id The stored record's (never null: the column is NOT NULL).
-	Id         openapi_types.UUID `json:"id"`
-	OccurredAt time.Time          `json:"occurred_at"`
+	Id openapi_types.UUID `json:"id"`
+
+	// MoveAssessmentId The move's audit (decision.move_assessment_id): the assessment the move was settled from, which tells which side of the move a report was admitted on; null when no move.
+	MoveAssessmentId *openapi_types.UUID `json:"move_assessment_id"`
+	OccurredAt       time.Time           `json:"occurred_at"`
 
 	// Rationale Raw untrusted text; null when none.
 	Rationale *string `json:"rationale"`
@@ -1482,6 +1491,12 @@ type FindingRecordsInsightDecision struct {
 
 	// Ticket Raw; null when none.
 	Ticket *string `json:"ticket"`
+
+	// ToFingerprint The fingerprint the finding takes (decision.to_fingerprint); null when no move.
+	ToFingerprint *string `json:"to_fingerprint"`
+
+	// ToFingerprintAlgo The recipe of the fingerprint the move gives the finding (decision.to_fingerprint_algo); null when no move.
+	ToFingerprintAlgo *string `json:"to_fingerprint_algo"`
 
 	// Validity As recorded, raw (a validity registry value or a historical one); null when the decision states none.
 	Validity *string `json:"validity"`
@@ -1854,6 +1869,9 @@ type FindingsRollupInsightTally struct {
 
 // FindingsRollupInsightTopFinding defines model for FindingsRollupInsightTopFinding.
 type FindingsRollupInsightTopFinding struct {
+	// CvssPublisher The vendor that stated `cvss_score`, as CSAF's `document.publisher` names it (the finding view's `cvss.selected.publisher`): never null when `cvss_source` is `vendor`, always null otherwise.
+	CvssPublisher *FindingRecordsInsightCvssPublisher `json:"cvss_publisher"`
+
 	// CvssScore CVSS base score from 0 to 10 as an exact decimal string. Core emits the shortest fixed-point form, the same from every storage backend (for example "9.8", "10", "0"); the pattern also admits trailing zeros, so compare as decimals. Null when the finding is unscored.
 	CvssScore *string `json:"cvss_score"`
 
@@ -1902,6 +1920,9 @@ type FindingsTrendInsightAcceptedRisk struct {
 
 	// AcceptedBy The principal of that decision, raw; null when none is found.
 	AcceptedBy *string `json:"accepted_by"`
+
+	// CvssPublisher The vendor that stated `cvss_score`, as CSAF's `document.publisher` names it (the finding view's `cvss.selected.publisher`): never null when `cvss_source` is `vendor`, always null otherwise.
+	CvssPublisher *FindingRecordsInsightCvssPublisher `json:"cvss_publisher"`
 
 	// CvssScore CVSS base score from 0 to 10 as an exact decimal string. Core emits the shortest fixed-point form, the same from every storage backend (for example "9.8", "10", "0"); the pattern also admits trailing zeros, so compare as decimals. Null when the finding is unscored.
 	CvssScore *FindingsTrendInsightCvssScore `json:"cvss_score"`
