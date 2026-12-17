@@ -91,30 +91,24 @@ func TestRetiredCvssSourceMatchesOnlyRecordsFromBeforeTheRename(t *testing.T) {
 // constant names, and gains awaiting_base. The CSAF relationship categories carry their type name.
 func TestCvssChallengeStatusAndCategoryKeepTheirTypeNamedConstants(t *testing.T) {
 	var challenge CvssChallenge
-	challenge.Status = CvssChallengeStatusAwaitingBase
-	statuses := map[CvssChallengeStatus]string{
-		CvssChallengeStatusApplied:         "applied",
-		CvssChallengeStatusAwaitingSignoff: "awaiting_signoff",
-		CvssChallengeStatusAwaitingBase:    "awaiting_base",
+	challenge.Status = CvssChallengeStatusAwaitingBase // compiles only if Status is a CvssChallengeStatus
+	cases := []struct {
+		name, got, want string
+	}{
+		{"CvssChallengeStatusApplied", string(CvssChallengeStatusApplied), "applied"},
+		{"CvssChallengeStatusAwaitingSignoff", string(CvssChallengeStatusAwaitingSignoff), "awaiting_signoff"},
+		{"CvssChallengeStatusAwaitingBase", string(challenge.Status), "awaiting_base"},
+		{"CvssProductRelationshipCategoryDefaultComponentOf", string(CvssProductRelationshipCategoryDefaultComponentOf), "default_component_of"},
+		{"CvssProductRelationshipCategoryExternalComponentOf", string(CvssProductRelationshipCategoryExternalComponentOf), "external_component_of"},
+		{"CvssProductRelationshipCategoryInstalledOn", string(CvssProductRelationshipCategoryInstalledOn), "installed_on"},
+		{"CvssProductRelationshipCategoryInstalledWith", string(CvssProductRelationshipCategoryInstalledWith), "installed_with"},
+		{"CvssProductRelationshipCategoryOptionalComponentOf", string(CvssProductRelationshipCategoryOptionalComponentOf), "optional_component_of"},
 	}
-	for status, wire := range statuses {
-		if string(status) != wire {
-			t.Errorf("CvssChallengeStatus %q, want %q", status, wire)
-		}
-	}
-	categories := map[CvssProductRelationshipCategory]string{
-		CvssProductRelationshipCategoryDefaultComponentOf:  "default_component_of",
-		CvssProductRelationshipCategoryExternalComponentOf: "external_component_of",
-		CvssProductRelationshipCategoryInstalledOn:         "installed_on",
-		CvssProductRelationshipCategoryInstalledWith:       "installed_with",
-		CvssProductRelationshipCategoryOptionalComponentOf: "optional_component_of",
-	}
-	for category, wire := range categories {
-		if string(category) != wire {
-			t.Errorf("CvssProductRelationshipCategory %q, want %q", category, wire)
-		}
-	}
-	if challenge.Status != CvssChallengeStatusAwaitingBase {
-		t.Fatal("CvssChallenge.Status is not a CvssChallengeStatus")
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if c.got != c.want {
+				t.Errorf("%s = %q, want %q", c.name, c.got, c.want)
+			}
+		})
 	}
 }
