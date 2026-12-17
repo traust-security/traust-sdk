@@ -306,14 +306,30 @@ func triageNaming(t *testing.T, algo string) []byte {
 // A triage verdict names its finding by an identity traust-core issues: a path recipe (v1, v2,
 // v3) or an advisory-keyed one (exposure-v1), traust-contracts#234.
 func TestTriageVerdictNamesAPathOrAnAdvisoryKeyedIdentity(t *testing.T) {
-	for _, algo := range []string{"v1", "v2", "v3", "exposure-v1"} {
-		if err := Validate("triage", triageNaming(t, algo)); err != nil {
-			t.Errorf("%q: %v", algo, err)
-		}
+	cases := []struct {
+		name  string
+		algo  string
+		valid bool
+	}{
+		{name: "path recipe v1", algo: "v1", valid: true},
+		{name: "path recipe v2", algo: "v2", valid: true},
+		{name: "path recipe v3", algo: "v3", valid: true},
+		{name: "advisory-keyed exposure-v1", algo: "exposure-v1", valid: true},
+		{name: "no exposure-v2 recipe", algo: "exposure-v2"},
+		{name: "no path recipe past v3", algo: "v4"},
+		{name: "trailing newline", algo: "v3\n"},
+		{name: "unversioned exposure", algo: "exposure"},
+		{name: "empty", algo: ""},
 	}
-	for _, algo := range []string{"exposure-v2", "v4", "v3\n", "exposure", ""} {
-		if err := Validate("triage", triageNaming(t, algo)); err == nil {
-			t.Errorf("%q: validated", algo)
-		}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := Validate("triage", triageNaming(t, tc.algo))
+			if tc.valid && err != nil {
+				t.Fatalf("%q refused: %v", tc.algo, err)
+			}
+			if !tc.valid && err == nil {
+				t.Fatalf("%q validated", tc.algo)
+			}
+		})
 	}
 }
