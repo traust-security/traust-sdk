@@ -86,3 +86,31 @@ func TestRetiredCvssSourceMatchesOnlyRecordsFromBeforeTheRename(t *testing.T) {
 		})
 	}
 }
+
+// core#627 named CvssChallenge.status's enum ChallengeStatus; the property keeps its pinned type and
+// constant names, and gains awaiting_base. The CSAF relationship categories carry their type name.
+func TestCvssChallengeStatusAndCategoryKeepTheirTypeNamedConstants(t *testing.T) {
+	var challenge CvssChallenge
+	challenge.Status = CvssChallengeStatusAwaitingBase // compiles only if Status is a CvssChallengeStatus
+	var relationship CvssProductRelationship
+	relationship.Category = CvssProductRelationshipCategoryInstalledOn // and Category a CvssProductRelationshipCategory
+	cases := []struct {
+		name, got, want string
+	}{
+		{"CvssChallengeStatusApplied", string(CvssChallengeStatusApplied), "applied"},
+		{"CvssChallengeStatusAwaitingSignoff", string(CvssChallengeStatusAwaitingSignoff), "awaiting_signoff"},
+		{"CvssChallengeStatusAwaitingBase", string(challenge.Status), "awaiting_base"},
+		{"CvssProductRelationshipCategoryDefaultComponentOf", string(CvssProductRelationshipCategoryDefaultComponentOf), "default_component_of"},
+		{"CvssProductRelationshipCategoryExternalComponentOf", string(CvssProductRelationshipCategoryExternalComponentOf), "external_component_of"},
+		{"CvssProductRelationshipCategoryInstalledOn", string(relationship.Category), "installed_on"},
+		{"CvssProductRelationshipCategoryInstalledWith", string(CvssProductRelationshipCategoryInstalledWith), "installed_with"},
+		{"CvssProductRelationshipCategoryOptionalComponentOf", string(CvssProductRelationshipCategoryOptionalComponentOf), "optional_component_of"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if c.got != c.want {
+				t.Errorf("%s = %q, want %q", c.name, c.got, c.want)
+			}
+		})
+	}
+}
