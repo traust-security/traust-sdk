@@ -176,16 +176,22 @@ const (
 
 // Defines values for DependencyEvidenceLevel.
 const (
-	Binary      DependencyEvidenceLevel = "binary"
-	Manifest    DependencyEvidenceLevel = "manifest"
-	None        DependencyEvidenceLevel = "none"
-	Symbol      DependencyEvidenceLevel = "symbol"
-	SymbolUsage DependencyEvidenceLevel = "symbol-usage"
+	DependencyEvidenceLevelBinary      DependencyEvidenceLevel = "binary"
+	DependencyEvidenceLevelManifest    DependencyEvidenceLevel = "manifest"
+	DependencyEvidenceLevelNone        DependencyEvidenceLevel = "none"
+	DependencyEvidenceLevelSymbol      DependencyEvidenceLevel = "symbol"
+	DependencyEvidenceLevelSymbolUsage DependencyEvidenceLevel = "symbol-usage"
 )
 
 // Defines values for DependencyGap.
 const (
 	DependencyGapUndetermined DependencyGap = "undetermined"
+)
+
+// Defines values for DependencyVia.
+const (
+	DependencyViaDirect     DependencyVia = "direct"
+	DependencyViaTransitive DependencyVia = "transitive"
 )
 
 // Defines values for Dimension.
@@ -265,6 +271,18 @@ const (
 	ExposureDimensionPackage        ExposureDimension = "package"
 	ExposureDimensionProduct        ExposureDimension = "product"
 	ExposureDimensionRepository     ExposureDimension = "repository"
+)
+
+// Defines values for ExposureSort.
+const (
+	ExposureSortAffected       ExposureSort = "affected"
+	ExposureSortCommits        ExposureSort = "commits"
+	ExposureSortCvss           ExposureSort = "cvss"
+	ExposureSortExposed        ExposureSort = "exposed"
+	ExposureSortInconclusive   ExposureSort = "inconclusive"
+	ExposureSortKey            ExposureSort = "key"
+	ExposureSortLikelyAffected ExposureSort = "likely_affected"
+	ExposureSortNotObserved    ExposureSort = "not_observed"
 )
 
 // Defines values for FindingDimension.
@@ -423,14 +441,28 @@ const (
 	SymbolsUsed     ImpactEvidenceSymbolUsageScan = "symbols_used"
 )
 
+// Defines values for ImpactGap.
+const (
+	ImpactGapAnalysis   ImpactGap = "analysis"
+	ImpactGapRepository ImpactGap = "repository"
+	ImpactGapScan       ImpactGap = "scan"
+	ImpactGapTool       ImpactGap = "tool"
+)
+
+// Defines values for ImpactGroupBy.
+const (
+	ImpactGroupByProduct    ImpactGroupBy = "product"
+	ImpactGroupByRepository ImpactGroupBy = "repository"
+)
+
 // Defines values for ImpactState.
 const (
 	ImpactStateAffected           ImpactState = "affected"
 	ImpactStateCoverageUnknown    ImpactState = "coverage_unknown"
 	ImpactStateLikelyAffected     ImpactState = "likely_affected"
 	ImpactStateNoSbom             ImpactState = "no_sbom"
+	ImpactStateNotADependency     ImpactState = "not_a_dependency"
 	ImpactStateNotImported        ImpactState = "not_imported"
-	ImpactStateNotInEcosystem     ImpactState = "not_in_ecosystem"
 	ImpactStateNotObserved        ImpactState = "not_observed"
 	ImpactStateStale              ImpactState = "stale"
 	ImpactStateUndetermined       ImpactState = "undetermined"
@@ -448,6 +480,30 @@ const (
 	ManifestScan   ImpactTier = "manifest_scan"
 	SbomCrossCheck ImpactTier = "sbom_cross_check"
 	SourceScan     ImpactTier = "source_scan"
+)
+
+// Defines values for ImpactVerdict.
+const (
+	ImpactVerdictAffected           ImpactVerdict = "affected"
+	ImpactVerdictNotAffected        ImpactVerdict = "not_affected"
+	ImpactVerdictPartial            ImpactVerdict = "partial"
+	ImpactVerdictUnderInvestigation ImpactVerdict = "under_investigation"
+)
+
+// Defines values for InvestigateAction.
+const (
+	InvestigateActionAnalysis InvestigateAction = "analysis"
+	InvestigateActionNone     InvestigateAction = "none"
+	InvestigateActionScan     InvestigateAction = "scan"
+)
+
+// Defines values for InvestigateReason.
+const (
+	InvestigateReasonEvidenceDue   InvestigateReason = "evidence_due"
+	InvestigateReasonRepositoryGap InvestigateReason = "repository_gap"
+	InvestigateReasonScanDue       InvestigateReason = "scan_due"
+	InvestigateReasonToolGap       InvestigateReason = "tool_gap"
+	InvestigateReasonUpToDate      InvestigateReason = "up_to_date"
 )
 
 // Defines values for LivenessStatus.
@@ -866,6 +922,29 @@ type Advisory struct {
 	UpdatedAt   *time.Time          `json:"updated_at"`
 }
 
+// AdvisoryDependency One of the advisory's packages a commit depends on, at its installed version.
+type AdvisoryDependency struct {
+	Ecosystem Ecosystem `json:"ecosystem"`
+	Name      string    `json:"name"`
+	Version   string    `json:"version"`
+
+	// Via How a ref comes to depend on one of the advisory's packages.
+	Via        *DependencyVia `json:"via,omitempty"`
+	Vulnerable *bool          `json:"vulnerable"`
+}
+
+// AdvisoryFacts How bad the advisory is: every authority's CVSS from the stored build and the one a
+// reader is shown, the source's own word, its links, and what the exploit feeds say.
+type AdvisoryFacts struct {
+	Cvss             *AuthorityCvss  `json:"cvss"`
+	DeclaredSeverity ScannerSeverity `json:"declared_severity"`
+	Exploit          *ExploitSignal  `json:"exploit"`
+	Fixes            *[]PackageFix   `json:"fixes,omitempty"`
+	PublishedAt      *time.Time      `json:"published_at"`
+	References       *[]string       `json:"references,omitempty"`
+	Summary          *string         `json:"summary,omitempty"`
+}
+
 // AdvisoryPackage defines model for AdvisoryPackage.
 type AdvisoryPackage struct {
 	AdvisoryId openapi_types.UUID  `json:"advisory_id"`
@@ -887,6 +966,7 @@ type AdvisoryRecord struct {
 	FixReferences       *[]string           `json:"fix_references,omitempty"`
 	FixedCommits        *[]string           `json:"fixed_commits,omitempty"`
 	Identifier          string              `json:"identifier"`
+	IntroducedCommits   *[]string           `json:"introduced_commits,omitempty"`
 	Malicious           *bool               `json:"malicious,omitempty"`
 	PackageSources      *[]string           `json:"package_sources,omitempty"`
 	PublishedAt         *time.Time          `json:"published_at"`
@@ -923,6 +1003,14 @@ type AffectedSpan struct {
 	Fixed        *string `json:"fixed"`
 	Introduced   string  `json:"introduced"`
 	LastAffected *string `json:"last_affected"`
+}
+
+// AnalyzerStatus One analysis tool claiming the advisory's ecosystems: what `impact_evidence` runs for
+// them. Whether it ran for a branch is that branch's evidence grade, recorded where it ran
+// (the workers) — never the readiness of the process serving the answer.
+type AnalyzerStatus struct {
+	Ecosystems []Ecosystem `json:"ecosystems"`
+	Name       string      `json:"name"`
 }
 
 // Artifact A document an assessment produced (or imported); bytes live at uri.
@@ -993,6 +1081,14 @@ type AssessmentRecordResult struct {
 
 	// Intake Each candidate's finding by its report label, and the findings this intake created.
 	Intake IntakeResult `json:"intake"`
+}
+
+// AuthorityCvss Every authority's statement, the one a reader is shown (by precedence) and whether two
+// authorities disagree on a band: what a finding's and an advisory's CVSS both carry.
+type AuthorityCvss struct {
+	AuthorityScores *[]CvssStatement `json:"authority_scores,omitempty"`
+	Conflict        *bool            `json:"conflict,omitempty"`
+	Selected        *SelectedCvss    `json:"selected"`
 }
 
 // BranchAttachment defines model for BranchAttachment.
@@ -1325,12 +1421,13 @@ type DenyIssue struct {
 
 // Dependency defines model for Dependency.
 type Dependency struct {
-	CreatedAt *time.Time          `json:"created_at"`
-	Direct    bool                `json:"direct"`
-	Id        *openapi_types.UUID `json:"id"`
-	PackageId openapi_types.UUID  `json:"package_id"`
-	SbomId    openapi_types.UUID  `json:"sbom_id"`
-	Version   string              `json:"version"`
+	CreatedAt            *time.Time          `json:"created_at"`
+	Direct               bool                `json:"direct"`
+	Id                   *openapi_types.UUID `json:"id"`
+	PackageId            openapi_types.UUID  `json:"package_id"`
+	ReplacementPackageId *openapi_types.UUID `json:"replacement_package_id"`
+	SbomId               openapi_types.UUID  `json:"sbom_id"`
+	Version              string              `json:"version"`
 }
 
 // DependencyEvidenceLevel defines model for DependencyEvidenceLevel.
@@ -1338,6 +1435,9 @@ type DependencyEvidenceLevel string
 
 // DependencyGap defines model for DependencyGap.
 type DependencyGap string
+
+// DependencyVia How a ref comes to depend on one of the advisory's packages.
+type DependencyVia string
 
 // Dimension The axes a query breaks its answer down by; the catalog serves a subset.
 type Dimension string
@@ -1408,16 +1508,38 @@ type EvidenceItem struct {
 // ExecutivePanel defines model for ExecutivePanel.
 type ExecutivePanel string
 
+// ExploitSignal What EPSS and CISA KEV say about one advisory; None where a feed doesn't list it.
+type ExploitSignal struct {
+	Epss           *float32            `json:"epss"`
+	EpssPercentile *float32            `json:"epss_percentile"`
+	Identifier     string              `json:"identifier"`
+	KevAdded       *openapi_types.Date `json:"kev_added"`
+	KevRansomware  *bool               `json:"kev_ransomware"`
+}
+
 // ExposureDimension defines model for ExposureDimension.
 type ExposureDimension string
 
+// ExposurePage defines model for ExposurePage.
+type ExposurePage struct {
+	Items []ExposureRollup `json:"items"`
+	Total int              `json:"total"`
+}
+
 // ExposureRollup The commits analysed in one group; key is None for commits without that dimension.
+// An advisory row's key is its display name, `names` every name it goes by (D13), and its
+// CVSS the one a reader is shown (`effective`), None where no authority scored it.
 type ExposureRollup struct {
 	Affected         int            `json:"affected"`
 	ByClassification map[string]int `json:"by_classification"`
 	Commits          int            `json:"commits"`
+	CvssBand         *Severity      `json:"cvss_band"`
+	CvssConflict     *bool          `json:"cvss_conflict,omitempty"`
+	CvssScore        *string        `json:"cvss_score"`
+	CvssSource       *CvssSource    `json:"cvss_source"`
 	Exposed          int            `json:"exposed"`
 	Key              *string        `json:"key"`
+	Names            *[]string      `json:"names,omitempty"`
 }
 
 // ExposureSeriesPoint The counts standing at the bucket's end; `analysed` happened within it.
@@ -1429,6 +1551,9 @@ type ExposureSeriesPoint struct {
 	Commits          int            `json:"commits"`
 	Exposed          int            `json:"exposed"`
 }
+
+// ExposureSort defines model for ExposureSort.
+type ExposureSort string
 
 // ExternalRef A thing in another system: a merge request, a commit or a ticket, by URL or key.
 type ExternalRef struct {
@@ -1686,15 +1811,6 @@ type Health struct {
 	Status string `json:"status"`
 }
 
-// HeldPackage One of the advisory's packages a commit's SBOM holds, at its installed version.
-type HeldPackage struct {
-	Carried   *bool     `json:"carried,omitempty"`
-	Ecosystem Ecosystem `json:"ecosystem"`
-	InRange   *bool     `json:"in_range"`
-	Name      string    `json:"name"`
-	Version   string    `json:"version"`
-}
-
 // IdentitySource defines model for IdentitySource.
 type IdentitySource string
 
@@ -1708,19 +1824,34 @@ type ImpactAnalysis struct {
 	RepositoryRefId openapi_types.UUID   `json:"repository_ref_id"`
 }
 
-// ImpactAnswer The whole-fleet answer for one advisory. Rows carry the refs whose SBOM uses the
-// advisory's ecosystems; the judged rest and every gap are counts by state.
+// ImpactAnswer The whole-fleet answer for one advisory, carrying every rollup of the same branches
+// (repositories, products, unassigned) so the client derives its views; `group_by` is
+// reserved and no longer selects.
 type ImpactAnswer struct {
-	AdvisoryId          *openapi_types.UUID `json:"advisory_id"`
-	AsOf                *time.Time          `json:"as_of"`
-	Caveats             *[]string           `json:"caveats,omitempty"`
-	Complete            *bool               `json:"complete,omitempty"`
-	Counts              *map[string]int     `json:"counts,omitempty"`
-	Ecosystems          *[]Ecosystem        `json:"ecosystems,omitempty"`
-	Fixable             *int                `json:"fixable,omitempty"`
-	Identifier          string              `json:"identifier"`
-	Rows                *[]RefImpact        `json:"rows,omitempty"`
-	UnmodeledEcosystems *[]string           `json:"unmodeled_ecosystems,omitempty"`
+	Advisory             *AdvisoryFacts           `json:"advisory"`
+	AdvisoryId           *openapi_types.UUID      `json:"advisory_id"`
+	Aliases              *[]string                `json:"aliases,omitempty"`
+	Analyzers            *[]AnalyzerStatus        `json:"analyzers,omitempty"`
+	AsOf                 *time.Time               `json:"as_of"`
+	Branches             *[]RefImpact             `json:"branches,omitempty"`
+	Caveats              *[]string                `json:"caveats,omitempty"`
+	Complete             *bool                    `json:"complete,omitempty"`
+	Counts               *map[string]int          `json:"counts,omitempty"`
+	Ecosystems           *[]Ecosystem             `json:"ecosystems,omitempty"`
+	Fixable              *int                     `json:"fixable,omitempty"`
+	Gaps                 *map[string]int          `json:"gaps,omitempty"`
+	Identifier           string                   `json:"identifier"`
+	ManualInvestigations *int                     `json:"manual_investigations"`
+	Products             *[]ProductImpactGroup    `json:"products,omitempty"`
+	Repositories         *[]RepositoryImpactGroup `json:"repositories,omitempty"`
+	Unassigned           *UnassignedImpact        `json:"unassigned"`
+	UnmodeledEcosystems  *[]string                `json:"unmodeled_ecosystems,omitempty"`
+
+	// Verdict The answer's headline, VEX-aligned: affected when any branch holds the advisory's
+	// package in range; not affected only when every tracked branch is judged safe; partial
+	// when every remaining gap is one a scan or an analysis can't close (tool, repository);
+	// under investigation otherwise — never "not affected" while a gap stands.
+	Verdict *ImpactVerdict `json:"verdict,omitempty"`
 }
 
 // ImpactClassification defines model for ImpactClassification.
@@ -1744,6 +1875,7 @@ type ImpactEvidence struct {
 	ManifestVersion       *string                            `json:"manifest_version"`
 	NeedsManualTrace      *bool                              `json:"needs_manual_trace"`
 	Notes                 *string                            `json:"notes"`
+	ReplacedBy            *string                            `json:"replaced_by"`
 	SbomScan              *ImpactEvidenceSbomScan            `json:"sbom_scan"`
 	SbomShippedVersion    *string                            `json:"sbom_shipped_version"`
 	SourceImportScan      *ImpactEvidenceSourceImportScan    `json:"source_import_scan"`
@@ -1807,6 +1939,16 @@ type ImpactExportRepo struct {
 	Version         *string             `json:"version"`
 }
 
+// ImpactGap Why a branch can't be judged yet, named by what closes it: a scan (`repo_state` +
+// `manifest_sbom`), an analysis (`impact_evidence` at the head), the analysis tooling
+// itself (no coverage rule, an unorderable version), or the repository (a manifest it
+// must resolve, e.g. a missing lockfile).
+type ImpactGap string
+
+// ImpactGroupBy The rollup an impact answer is grouped by: the engineer's repository view, or the
+// prod-sec product view (products, releases, repositories, branches).
+type ImpactGroupBy string
+
 // ImpactInput One commit against one advisory: what its SBOMs hold of the advisory's packages, and
 // the evidence so far.
 type ImpactInput struct {
@@ -1846,17 +1988,43 @@ type ImpactScopeMember struct {
 }
 
 // ImpactState One tracked ref's outcome for an advisory. The judged states reuse the contracts
-// impact-classification values (affected through not_imported) plus not_in_ecosystem; every
+// impact-classification values (affected through not_imported) plus not_a_dependency; every
 // other state is a gap that says why it can't be judged (never read as "not affected").
 type ImpactState string
 
 // ImpactTier defines model for ImpactTier.
 type ImpactTier string
 
+// ImpactVerdict The answer's headline, VEX-aligned: affected when any branch holds the advisory's
+// package in range; not affected only when every tracked branch is judged safe; partial
+// when every remaining gap is one a scan or an analysis can't close (tool, repository);
+// under investigation otherwise — never "not affected" while a gap stands.
+type ImpactVerdict string
+
 // IntakeResult Each candidate's finding by its report label, and the findings this intake created.
 type IntakeResult struct {
 	Created  *[]openapi_types.UUID         `json:"created,omitempty"`
 	Findings map[string]openapi_types.UUID `json:"findings"`
+}
+
+// InvestigateAction What an Investigate queues for one repository: a scan (`repo_state` + `manifest_sbom`),
+// an analysis (`impact_evidence`), or nothing.
+type InvestigateAction string
+
+// InvestigateReason Why an Investigate chose its action: a scan or analysis is due, or nothing an order
+// closes remains (up to date, or a gap only the tooling or the repository closes).
+type InvestigateReason string
+
+// InvestigateRequest defines model for InvestigateRequest.
+type InvestigateRequest struct {
+	RepositoryIds *[]openapi_types.UUID `json:"repository_ids"`
+}
+
+// InvestigationPlan What an Investigate queued, per repository, and the batch a poll watches (None:
+// nothing queued).
+type InvestigationPlan struct {
+	Batch        *RunBatch         `json:"batch"`
+	Repositories *[]RepositoryPlan `json:"repositories,omitempty"`
 }
 
 // JobResult defines model for JobResult.
@@ -2108,6 +2276,13 @@ type Package struct {
 	UpdatedAt          *time.Time          `json:"updated_at"`
 }
 
+// PackageFix defines model for PackageFix.
+type PackageFix struct {
+	Ecosystem Ecosystem `json:"ecosystem"`
+	Fixed     *[]string `json:"fixed,omitempty"`
+	Name      string    `json:"name"`
+}
+
 // PageAssessment defines model for Page_Assessment_.
 type PageAssessment struct {
 	Items []Assessment `json:"items"`
@@ -2188,6 +2363,13 @@ type PageWorkItem struct {
 
 // PatchEvidenceKind defines model for PatchEvidenceKind.
 type PatchEvidenceKind string
+
+// PendingWork An open order that may change a repository's answer, whoever queued it.
+type PendingWork struct {
+	Asset    string        `json:"asset"`
+	QueuedAt *time.Time    `json:"queued_at"`
+	State    RunOrderState `json:"state"`
+}
 
 // PlannedOrder defines model for PlannedOrder.
 type PlannedOrder struct {
@@ -2270,6 +2452,28 @@ type Product struct {
 	UpdatedAt *time.Time          `json:"updated_at"`
 }
 
+// ProductImpactGroup One product, by release (newest first); counts roll up distinct lines once.
+type ProductImpactGroup struct {
+	AffectedCount int                   `json:"affected_count"`
+	BranchCount   int                   `json:"branch_count"`
+	Name          string                `json:"name"`
+	Releases      *[]ReleaseImpactGroup `json:"releases,omitempty"`
+	Slug          string                `json:"slug"`
+
+	// Status One tracked ref's outcome for an advisory. The judged states reuse the contracts
+	// impact-classification values (affected through not_imported) plus not_a_dependency; every
+	// other state is a gap that says why it can't be judged (never read as "not affected").
+	Status ImpactState `json:"status"`
+}
+
+// ProductMembership A product release shipping a commit: an impact answer's product rollup joins these.
+type ProductMembership struct {
+	Name      string             `json:"name"`
+	ReleaseId openapi_types.UUID `json:"release_id"`
+	Slug      string             `json:"slug"`
+	Version   string             `json:"version"`
+}
+
 // ProgressReport An attempt's end reported from outside a run: merged (the commit it merged as) or
 // abandoned — a run's own statuses come from its report, never this door.
 type ProgressReport struct {
@@ -2301,20 +2505,24 @@ type RefDependency struct {
 	Package    Package    `json:"package"`
 }
 
-// RefImpact One tracked ref's answer for one advisory: its state, why if it can't be judged, what
-// it holds of the advisory's packages, and the products shipping the commit.
+// RefImpact One tracked ref's answer for one advisory: its state, why if it can't be judged (and
+// what closes that gap), what it depends on of the advisory's packages, and the products
+// shipping the commit. A reason also names what a degraded analysis could not observe, so
+// a missing reachability tier is never silent.
 type RefImpact struct {
 	Branch          *string                  `json:"branch"`
+	Dependencies    *[]AdvisoryDependency    `json:"dependencies,omitempty"`
 	Evidence        *DependencyEvidenceLevel `json:"evidence"`
-	Held            *[]HeldPackage           `json:"held,omitempty"`
+	Gap             *ImpactGap               `json:"gap"`
 	ProductSlugs    *[]string                `json:"product_slugs,omitempty"`
 	Reason          *string                  `json:"reason"`
 	RepositoryId    openapi_types.UUID       `json:"repository_id"`
 	RepositoryRefId openapi_types.UUID       `json:"repository_ref_id"`
+	RepositoryUrl   *string                  `json:"repository_url"`
 	Sha             string                   `json:"sha"`
 
 	// State One tracked ref's outcome for an advisory. The judged states reuse the contracts
-	// impact-classification values (affected through not_imported) plus not_in_ecosystem; every
+	// impact-classification values (affected through not_imported) plus not_a_dependency; every
 	// other state is a gap that says why it can't be judged (never read as "not affected").
 	State ImpactState `json:"state"`
 }
@@ -2336,6 +2544,25 @@ type Release struct {
 	ProductId openapi_types.UUID  `json:"product_id"`
 	UpdatedAt *time.Time          `json:"updated_at"`
 	Version   string              `json:"version"`
+}
+
+// ReleaseImpactGroup One release's slice: repositories by id reference (no nested copies), with rollups.
+// `answered_count` of `branch_count` lines carry a judged answer, so a row reads
+// answered x/y without deriving it client-side.
+type ReleaseImpactGroup struct {
+	AffectedCount     int                   `json:"affected_count"`
+	AnsweredCount     int                   `json:"answered_count"`
+	BranchCount       int                   `json:"branch_count"`
+	PinsDefaultBranch *bool                 `json:"pins_default_branch,omitempty"`
+	ReleaseId         openapi_types.UUID    `json:"release_id"`
+	RepositoryIds     *[]openapi_types.UUID `json:"repository_ids,omitempty"`
+	RepositoryRefIds  *[]openapi_types.UUID `json:"repository_ref_ids,omitempty"`
+
+	// Status One tracked ref's outcome for an advisory. The judged states reuse the contracts
+	// impact-classification values (affected through not_imported) plus not_a_dependency; every
+	// other state is a gap that says why it can't be judged (never read as "not affected").
+	Status  ImpactState `json:"status"`
+	Version string      `json:"version"`
 }
 
 // RemediationFindingRequest A finding to schedule, named with the repository it belongs to.
@@ -2457,6 +2684,37 @@ type Repository struct {
 // user-removable only: no automatic recovery, ever - the re-verification is a deliberate
 // act (the verify door, the operator's record path).
 type RepositoryDisposition string
+
+// RepositoryImpactGroup One repository's part of an impact answer: its worst state, its counts, the product
+// releases shipping its commits, and the branch rows that produced them.
+type RepositoryImpactGroup struct {
+	AffectedCount int                  `json:"affected_count"`
+	BranchCount   int                  `json:"branch_count"`
+	Branches      *[]RefImpact         `json:"branches,omitempty"`
+	Pending       *[]PendingWork       `json:"pending,omitempty"`
+	Products      *[]ProductMembership `json:"products,omitempty"`
+	RepositoryId  openapi_types.UUID   `json:"repository_id"`
+
+	// Status One tracked ref's outcome for an advisory. The judged states reuse the contracts
+	// impact-classification values (affected through not_imported) plus not_a_dependency; every
+	// other state is a gap that says why it can't be judged (never read as "not affected").
+	Status            ImpactState         `json:"status"`
+	SuggestedProducts *[]SuggestedProduct `json:"suggested_products,omitempty"`
+	UpstreamId        *openapi_types.UUID `json:"upstream_id"`
+	Url               *string             `json:"url"`
+}
+
+// RepositoryPlan defines model for RepositoryPlan.
+type RepositoryPlan struct {
+	// Action What an Investigate queues for one repository: a scan (`repo_state` + `manifest_sbom`),
+	// an analysis (`impact_evidence`), or nothing.
+	Action InvestigateAction `json:"action"`
+
+	// Reason Why an Investigate chose its action: a scan or analysis is due, or nothing an order
+	// closes remains (up to date, or a gap only the tooling or the repository closes).
+	Reason       InvestigateReason  `json:"reason"`
+	RepositoryId openapi_types.UUID `json:"repository_id"`
+}
 
 // RepositoryRef A commit, optionally on a named branch or tag; a line is (repository_id, name).
 type RepositoryRef struct {
@@ -2737,6 +2995,13 @@ type SubmitRequest struct {
 	Order OrderRequest `json:"order"`
 }
 
+// SuggestedProduct A product the product-definitions registry's repo-url tier names for a repository no
+// recorded release ships: a read-only hint on the unmapped row, never an assignment.
+type SuggestedProduct struct {
+	Name string `json:"name"`
+	Slug string `json:"slug"`
+}
+
 // SymbolConfidence defines model for SymbolConfidence.
 type SymbolConfidence string
 
@@ -2830,6 +3095,15 @@ type TriageRecordResult struct {
 	ArtifactId   openapi_types.UUID `json:"artifact_id"`
 	AssessmentId openapi_types.UUID `json:"assessment_id"`
 	Decisions    []Decision         `json:"decisions"`
+}
+
+// UnassignedImpact Repositories no product release ships, by id reference — never silently dropped from
+// the product view. `upstream_ids` are those a tracked repository forks: an upstream needs
+// no product (its fork is what ships), so it is a link to show, not an assignment gap;
+// `repository_ids` are the rest, an integrity signal (the assignment may be missing).
+type UnassignedImpact struct {
+	RepositoryIds *[]openapi_types.UUID `json:"repository_ids,omitempty"`
+	UpstreamIds   *[]openapi_types.UUID `json:"upstream_ids,omitempty"`
 }
 
 // UrlCorrection defines model for UrlCorrection.
@@ -3065,6 +3339,13 @@ type PrepareAdvisoryImpactsParams struct {
 	RepositoryRefId openapi_types.UUID `form:"repository_ref_id" json:"repository_ref_id"`
 }
 
+// AdvisoryImpactParams defines parameters for AdvisoryImpact.
+type AdvisoryImpactParams struct {
+	GroupBy       *ImpactGroupBy        `form:"group_by,omitempty" json:"group_by,omitempty"`
+	RepositoryIds *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
+	Scoped        *bool                 `form:"scoped,omitempty" json:"scoped,omitempty"`
+}
+
 // ListAssessmentsParams defines parameters for ListAssessments.
 type ListAssessmentsParams struct {
 	RepositoryRefId *openapi_types.UUID   `form:"repository_ref_id,omitempty" json:"repository_ref_id,omitempty"`
@@ -3083,18 +3364,26 @@ type ListAssessmentArtifactsParams struct {
 
 // SummarizeExposureParams defines parameters for SummarizeExposure.
 type SummarizeExposureParams struct {
-	GroupBy    ExposureDimension   `form:"group_by" json:"group_by"`
-	AdvisoryId *openapi_types.UUID `form:"advisory_id,omitempty" json:"advisory_id,omitempty"`
-	Ecosystem  *Ecosystem          `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
-	AsOf       *time.Time          `form:"as_of,omitempty" json:"as_of,omitempty"`
+	GroupBy       ExposureDimension     `form:"group_by" json:"group_by"`
+	Scoped        *bool                 `form:"scoped,omitempty" json:"scoped,omitempty"`
+	Q             *string               `form:"q,omitempty" json:"q,omitempty"`
+	Sort          *ExposureSort         `form:"sort,omitempty" json:"sort,omitempty"`
+	Direction     *SortDirection        `form:"direction,omitempty" json:"direction,omitempty"`
+	Limit         *int                  `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset        *int                  `form:"offset,omitempty" json:"offset,omitempty"`
+	AdvisoryId    *openapi_types.UUID   `form:"advisory_id,omitempty" json:"advisory_id,omitempty"`
+	Ecosystem     *Ecosystem            `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
+	AsOf          *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
+	RepositoryIds *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
 }
 
 // ExposureTimelineParams defines parameters for ExposureTimeline.
 type ExposureTimelineParams struct {
-	Bucket     *TimeBucket         `form:"bucket,omitempty" json:"bucket,omitempty"`
-	AdvisoryId *openapi_types.UUID `form:"advisory_id,omitempty" json:"advisory_id,omitempty"`
-	Ecosystem  *Ecosystem          `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
-	AsOf       *time.Time          `form:"as_of,omitempty" json:"as_of,omitempty"`
+	Bucket        *TimeBucket           `form:"bucket,omitempty" json:"bucket,omitempty"`
+	AdvisoryId    *openapi_types.UUID   `form:"advisory_id,omitempty" json:"advisory_id,omitempty"`
+	Ecosystem     *Ecosystem            `form:"ecosystem,omitempty" json:"ecosystem,omitempty"`
+	AsOf          *time.Time            `form:"as_of,omitempty" json:"as_of,omitempty"`
+	RepositoryIds *[]openapi_types.UUID `form:"repository_ids,omitempty" json:"repository_ids,omitempty"`
 }
 
 // ReadFeedParams defines parameters for ReadFeed.
@@ -3273,6 +3562,9 @@ type ListValidationAttemptsParams struct {
 	Limit        *int                  `form:"limit,omitempty" json:"limit,omitempty"`
 	Cursor       *string               `form:"cursor,omitempty" json:"cursor,omitempty"`
 }
+
+// InvestigateAdvisoryImpactJSONRequestBody defines body for InvestigateAdvisoryImpact for application/json ContentType.
+type InvestigateAdvisoryImpactJSONRequestBody = InvestigateRequest
 
 // RecordAssessmentJSONRequestBody defines body for RecordAssessment for application/json ContentType.
 type RecordAssessmentJSONRequestBody = AssessmentRecordRequest
@@ -4384,10 +4676,12 @@ type ClientInterface interface {
 	PackagesAffected(ctx context.Context, advisoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// AdvisoryImpact request
-	AdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	AdvisoryImpact(ctx context.Context, identifier string, params *AdvisoryImpactParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// FillAdvisoryImpact request
-	FillAdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// InvestigateAdvisoryImpactWithBody request with any body
+	InvestigateAdvisoryImpactWithBody(ctx context.Context, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	InvestigateAdvisoryImpact(ctx context.Context, identifier string, body InvestigateAdvisoryImpactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetArtifact request
 	GetArtifact(ctx context.Context, artifactId openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -4794,8 +5088,8 @@ func (c *RawClient) PackagesAffected(ctx context.Context, advisoryId openapi_typ
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) AdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAdvisoryImpactRequest(c.Server, identifier)
+func (c *RawClient) AdvisoryImpact(ctx context.Context, identifier string, params *AdvisoryImpactParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdvisoryImpactRequest(c.Server, identifier, params)
 	if err != nil {
 		return nil, err
 	}
@@ -4806,8 +5100,20 @@ func (c *RawClient) AdvisoryImpact(ctx context.Context, identifier string, reqEd
 	return c.Client.Do(req)
 }
 
-func (c *RawClient) FillAdvisoryImpact(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewFillAdvisoryImpactRequest(c.Server, identifier)
+func (c *RawClient) InvestigateAdvisoryImpactWithBody(ctx context.Context, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInvestigateAdvisoryImpactRequestWithBody(c.Server, identifier, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *RawClient) InvestigateAdvisoryImpact(ctx context.Context, identifier string, body InvestigateAdvisoryImpactJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewInvestigateAdvisoryImpactRequest(c.Server, identifier, body)
 	if err != nil {
 		return nil, err
 	}
@@ -6492,7 +6798,7 @@ func NewPackagesAffectedRequest(server string, advisoryId openapi_types.UUID) (*
 }
 
 // NewAdvisoryImpactRequest generates requests for AdvisoryImpact
-func NewAdvisoryImpactRequest(server string, identifier string) (*http.Request, error) {
+func NewAdvisoryImpactRequest(server string, identifier string, params *AdvisoryImpactParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -6517,6 +6823,60 @@ func NewAdvisoryImpactRequest(server string, identifier string) (*http.Request, 
 		return nil, err
 	}
 
+	if params != nil {
+		queryValues := queryURL.Query()
+
+		if params.GroupBy != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "group_by", runtime.ParamLocationQuery, *params.GroupBy); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RepositoryIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ids", runtime.ParamLocationQuery, *params.RepositoryIds); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Scoped != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "scoped", runtime.ParamLocationQuery, *params.Scoped); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		queryURL.RawQuery = queryValues.Encode()
+	}
+
 	req, err := http.NewRequest("GET", queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -6525,8 +6885,19 @@ func NewAdvisoryImpactRequest(server string, identifier string) (*http.Request, 
 	return req, nil
 }
 
-// NewFillAdvisoryImpactRequest generates requests for FillAdvisoryImpact
-func NewFillAdvisoryImpactRequest(server string, identifier string) (*http.Request, error) {
+// NewInvestigateAdvisoryImpactRequest calls the generic InvestigateAdvisoryImpact builder with application/json body
+func NewInvestigateAdvisoryImpactRequest(server string, identifier string, body InvestigateAdvisoryImpactJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewInvestigateAdvisoryImpactRequestWithBody(server, identifier, "application/json", bodyReader)
+}
+
+// NewInvestigateAdvisoryImpactRequestWithBody generates requests for InvestigateAdvisoryImpact with any type of body
+func NewInvestigateAdvisoryImpactRequestWithBody(server string, identifier string, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -6541,7 +6912,7 @@ func NewFillAdvisoryImpactRequest(server string, identifier string) (*http.Reque
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/advisories/%s/impact/fill", pathParam0)
+	operationPath := fmt.Sprintf("/v1/advisories/%s/impact/investigate", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -6551,10 +6922,12 @@ func NewFillAdvisoryImpactRequest(server string, identifier string) (*http.Reque
 		return nil, err
 	}
 
-	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	req, err := http.NewRequest("POST", queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -7172,6 +7545,102 @@ func NewSummarizeExposureRequest(server string, params *SummarizeExposureParams)
 			}
 		}
 
+		if params.Scoped != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "scoped", runtime.ParamLocationQuery, *params.Scoped); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Q != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "q", runtime.ParamLocationQuery, *params.Q); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "sort", runtime.ParamLocationQuery, *params.Sort); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Direction != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "direction", runtime.ParamLocationQuery, *params.Direction); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Limit != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "limit", runtime.ParamLocationQuery, *params.Limit); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.Offset != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "offset", runtime.ParamLocationQuery, *params.Offset); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
 		if params.AdvisoryId != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "advisory_id", runtime.ParamLocationQuery, *params.AdvisoryId); err != nil {
@@ -7207,6 +7676,22 @@ func NewSummarizeExposureRequest(server string, params *SummarizeExposureParams)
 		if params.AsOf != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "as_of", runtime.ParamLocationQuery, *params.AsOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RepositoryIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ids", runtime.ParamLocationQuery, *params.RepositoryIds); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -7304,6 +7789,22 @@ func NewExposureTimelineRequest(server string, params *ExposureTimelineParams) (
 		if params.AsOf != nil {
 
 			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "as_of", runtime.ParamLocationQuery, *params.AsOf); err != nil {
+				return nil, err
+			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
+				return nil, err
+			} else {
+				for k, v := range parsed {
+					for _, v2 := range v {
+						queryValues.Add(k, v2)
+					}
+				}
+			}
+
+		}
+
+		if params.RepositoryIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithLocation("form", true, "repository_ids", runtime.ParamLocationQuery, *params.RepositoryIds); err != nil {
 				return nil, err
 			} else if parsed, err := url.ParseQuery(queryFrag); err != nil {
 				return nil, err
@@ -11560,10 +12061,12 @@ type ClientWithResponsesInterface interface {
 	PackagesAffectedWithResponse(ctx context.Context, advisoryId openapi_types.UUID, reqEditors ...RequestEditorFn) (*PackagesAffectedResponse, error)
 
 	// AdvisoryImpactWithResponse request
-	AdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*AdvisoryImpactResponse, error)
+	AdvisoryImpactWithResponse(ctx context.Context, identifier string, params *AdvisoryImpactParams, reqEditors ...RequestEditorFn) (*AdvisoryImpactResponse, error)
 
-	// FillAdvisoryImpactWithResponse request
-	FillAdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*FillAdvisoryImpactResponse, error)
+	// InvestigateAdvisoryImpactWithBodyWithResponse request with any body
+	InvestigateAdvisoryImpactWithBodyWithResponse(ctx context.Context, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InvestigateAdvisoryImpactResponse, error)
+
+	InvestigateAdvisoryImpactWithResponse(ctx context.Context, identifier string, body InvestigateAdvisoryImpactJSONRequestBody, reqEditors ...RequestEditorFn) (*InvestigateAdvisoryImpactResponse, error)
 
 	// GetArtifactWithResponse request
 	GetArtifactWithResponse(ctx context.Context, artifactId openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetArtifactResponse, error)
@@ -12071,10 +12574,10 @@ func (r AdvisoryImpactResponse) StatusCode() int {
 	return 0
 }
 
-type FillAdvisoryImpactResponse struct {
+type InvestigateAdvisoryImpactResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *RunBatch
+	JSON200      *InvestigationPlan
 	JSON401      *Problem
 	JSON403      *Problem
 	JSON404      *Problem
@@ -12082,7 +12585,7 @@ type FillAdvisoryImpactResponse struct {
 }
 
 // Status returns HTTPResponse.Status
-func (r FillAdvisoryImpactResponse) Status() string {
+func (r InvestigateAdvisoryImpactResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -12090,7 +12593,7 @@ func (r FillAdvisoryImpactResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r FillAdvisoryImpactResponse) StatusCode() int {
+func (r InvestigateAdvisoryImpactResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -12405,7 +12908,7 @@ func (r RestateResponse) StatusCode() int {
 type SummarizeExposureResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
-	JSON200      *[]ExposureRollup
+	JSON200      *ExposurePage
 	JSON401      *Problem
 	JSON422      *Problem
 }
@@ -14454,21 +14957,29 @@ func (c *ClientWithResponses) PackagesAffectedWithResponse(ctx context.Context, 
 }
 
 // AdvisoryImpactWithResponse request returning *AdvisoryImpactResponse
-func (c *ClientWithResponses) AdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*AdvisoryImpactResponse, error) {
-	rsp, err := c.AdvisoryImpact(ctx, identifier, reqEditors...)
+func (c *ClientWithResponses) AdvisoryImpactWithResponse(ctx context.Context, identifier string, params *AdvisoryImpactParams, reqEditors ...RequestEditorFn) (*AdvisoryImpactResponse, error) {
+	rsp, err := c.AdvisoryImpact(ctx, identifier, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseAdvisoryImpactResponse(rsp)
 }
 
-// FillAdvisoryImpactWithResponse request returning *FillAdvisoryImpactResponse
-func (c *ClientWithResponses) FillAdvisoryImpactWithResponse(ctx context.Context, identifier string, reqEditors ...RequestEditorFn) (*FillAdvisoryImpactResponse, error) {
-	rsp, err := c.FillAdvisoryImpact(ctx, identifier, reqEditors...)
+// InvestigateAdvisoryImpactWithBodyWithResponse request with arbitrary body returning *InvestigateAdvisoryImpactResponse
+func (c *ClientWithResponses) InvestigateAdvisoryImpactWithBodyWithResponse(ctx context.Context, identifier string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InvestigateAdvisoryImpactResponse, error) {
+	rsp, err := c.InvestigateAdvisoryImpactWithBody(ctx, identifier, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseFillAdvisoryImpactResponse(rsp)
+	return ParseInvestigateAdvisoryImpactResponse(rsp)
+}
+
+func (c *ClientWithResponses) InvestigateAdvisoryImpactWithResponse(ctx context.Context, identifier string, body InvestigateAdvisoryImpactJSONRequestBody, reqEditors ...RequestEditorFn) (*InvestigateAdvisoryImpactResponse, error) {
+	rsp, err := c.InvestigateAdvisoryImpact(ctx, identifier, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseInvestigateAdvisoryImpactResponse(rsp)
 }
 
 // GetArtifactWithResponse request returning *GetArtifactResponse
@@ -15838,22 +16349,22 @@ func ParseAdvisoryImpactResponse(rsp *http.Response) (*AdvisoryImpactResponse, e
 	return response, nil
 }
 
-// ParseFillAdvisoryImpactResponse parses an HTTP response from a FillAdvisoryImpactWithResponse call
-func ParseFillAdvisoryImpactResponse(rsp *http.Response) (*FillAdvisoryImpactResponse, error) {
+// ParseInvestigateAdvisoryImpactResponse parses an HTTP response from a InvestigateAdvisoryImpactWithResponse call
+func ParseInvestigateAdvisoryImpactResponse(rsp *http.Response) (*InvestigateAdvisoryImpactResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &FillAdvisoryImpactResponse{
+	response := &InvestigateAdvisoryImpactResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest RunBatch
+		var dest InvestigationPlan
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -16506,7 +17017,7 @@ func ParseSummarizeExposureResponse(rsp *http.Response) (*SummarizeExposureRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []ExposureRollup
+		var dest ExposurePage
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

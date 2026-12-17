@@ -41,6 +41,11 @@ func LoadEnumMappings(enumsDir string) ([]EnumMapping, error) {
 		if def.Name == "" || len(def.Values) == 0 {
 			continue
 		}
+		// an operational vocabulary can share a value set with a schema's own enum
+		// (advisory-match and external-ref-confidence): only enforced ones type schema sites
+		if def.SchemaEnforced != nil && !*def.SchemaEnforced {
+			continue
+		}
 
 		mappings = append(mappings, EnumMapping{
 			JSONName: def.Name,

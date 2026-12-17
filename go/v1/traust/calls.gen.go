@@ -40,8 +40,8 @@ func (c *Client) AdvisoriesFor(ctx context.Context, findingId openapi_types.UUID
 }
 
 // AdvisoryImpact is GET /v1/advisories/{identifier}/impact: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) AdvisoryImpact(ctx context.Context, identifier string) (*ImpactAnswer, error) {
-	raw, err := c.ClientInterface.AdvisoryImpact(ctx, identifier)
+func (c *Client) AdvisoryImpact(ctx context.Context, identifier string, params *AdvisoryImpactParams) (*ImpactAnswer, error) {
+	raw, err := c.ClientInterface.AdvisoryImpact(ctx, identifier, params)
 	if err != nil {
 		return nil, fmt.Errorf("AdvisoryImpact(%s): %w", identifier, err)
 	}
@@ -356,26 +356,6 @@ func (c *Client) FeedStatuses(ctx context.Context) ([]FeedStatus, error) {
 		return nil, nil
 	}
 	return *found, nil
-}
-
-// FillAdvisoryImpact is POST /v1/advisories/{identifier}/impact/fill: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) FillAdvisoryImpact(ctx context.Context, identifier string) (*RunBatch, error) {
-	raw, err := c.ClientInterface.FillAdvisoryImpact(ctx, identifier)
-	if err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	if err := checkRefusal(raw); err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	response, err := ParseFillAdvisoryImpactResponse(raw)
-	if err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
-	if err != nil {
-		return nil, fmt.Errorf("FillAdvisoryImpact(%s): %w", identifier, err)
-	}
-	return found, nil
 }
 
 // FindAdvisory is GET /v1/advisories: the decoded body, or a *ProblemError when core refuses.
@@ -857,6 +837,26 @@ func (c *Client) Heartbeat(ctx context.Context, orderId openapi_types.UUID, body
 	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
 	if err != nil {
 		return nil, fmt.Errorf("Heartbeat(%s): %w", orderId, err)
+	}
+	return found, nil
+}
+
+// InvestigateAdvisoryImpact is POST /v1/advisories/{identifier}/impact/investigate: the decoded body, or a *ProblemError when core refuses.
+func (c *Client) InvestigateAdvisoryImpact(ctx context.Context, identifier string, body InvestigateAdvisoryImpactJSONRequestBody) (*InvestigationPlan, error) {
+	raw, err := c.ClientInterface.InvestigateAdvisoryImpact(ctx, identifier, body)
+	if err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
+	}
+	if err := checkRefusal(raw); err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
+	}
+	response, err := ParseInvestigateAdvisoryImpactResponse(raw)
+	if err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
+	}
+	found, err := Decode(response.HTTPResponse, response.Body, response.JSON200)
+	if err != nil {
+		return nil, fmt.Errorf("InvestigateAdvisoryImpact(%s): %w", identifier, err)
 	}
 	return found, nil
 }
@@ -2243,7 +2243,7 @@ func (c *Client) Submit(ctx context.Context, body SubmitJSONRequestBody) (*RunOr
 }
 
 // SummarizeExposure is GET /v1/exposure/summary: the decoded body, or a *ProblemError when core refuses.
-func (c *Client) SummarizeExposure(ctx context.Context, params *SummarizeExposureParams) ([]ExposureRollup, error) {
+func (c *Client) SummarizeExposure(ctx context.Context, params *SummarizeExposureParams) (*ExposurePage, error) {
 	raw, err := c.ClientInterface.SummarizeExposure(ctx, params)
 	if err != nil {
 		return nil, fmt.Errorf("SummarizeExposure: %w", err)
@@ -2259,10 +2259,7 @@ func (c *Client) SummarizeExposure(ctx context.Context, params *SummarizeExposur
 	if err != nil {
 		return nil, fmt.Errorf("SummarizeExposure: %w", err)
 	}
-	if found == nil {
-		return nil, nil
-	}
-	return *found, nil
+	return found, nil
 }
 
 // SummarizeFindings is GET /v1/repositories/{repositoryId}/findings/summary: the decoded body, or a *ProblemError when core refuses.

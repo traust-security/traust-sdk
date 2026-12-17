@@ -120,7 +120,9 @@ def normalize_file_downloads(spec: dict) -> None:
 # which lost their prefix when core's enums stopped sharing a value with it; Validity's
 # confirmed beside ReviewItemStatus and ValidationVerdict, whose naming oapi-codegen flipped
 # when the impact schemas joined the spec; ReviewItemStatus's, which lost their prefix when
-# core's enums stopped sharing its values).
+# core's enums stopped sharing its values; ValidationVerdict's, which oapi-codegen flipped
+# again when the impact schemas changed; and the impact enums, pinned before a regen can rename
+# them: DependencyEvidenceLevel, DependencyVia, ImpactVerdict, InvestigateAction, InvestigateReason).
 NAMESPACED = (
     "Ecosystem",
     "SourceType",
@@ -132,6 +134,12 @@ NAMESPACED = (
     "ReportFormat",
     "Validity",
     "ReviewItemStatus",
+    "ValidationVerdict",
+    "DependencyEvidenceLevel",
+    "DependencyVia",
+    "ImpactVerdict",
+    "InvestigateAction",
+    "InvestigateReason",
 )
 
 # The same pinning for an enum declared inline on a property: (schema, property, the type name

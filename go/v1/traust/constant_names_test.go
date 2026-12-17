@@ -114,3 +114,28 @@ func TestCvssChallengeStatusAndCategoryKeepTheirTypeNamedConstants(t *testing.T)
 		})
 	}
 }
+
+// The impact enums and ValidationVerdict carry their type name, so a regen that adds or shares a
+// value never renames a consumer's constants (oapi-codegen flipped ValidationVerdict's naming when
+// the impact schemas changed).
+func TestImpactEnumsAndValidationVerdictKeepTheirTypeNamedConstants(t *testing.T) {
+	cases := []struct {
+		name, got, want string
+	}{
+		{"ValidationVerdictConfirmed", string(ValidationVerdictConfirmed), "confirmed"},
+		{"ValidationVerdictBlockedByScope", string(ValidationVerdictBlockedByScope), "blocked_by_scope"},
+		{"DependencyEvidenceLevelManifest", string(DependencyEvidenceLevelManifest), "manifest"},
+		{"DependencyEvidenceLevelSymbolUsage", string(DependencyEvidenceLevelSymbolUsage), "symbol-usage"},
+		{"DependencyViaDirect", string(DependencyViaDirect), "direct"},
+		{"ImpactVerdictUnderInvestigation", string(ImpactVerdictUnderInvestigation), "under_investigation"},
+		{"InvestigateReasonEvidenceDue", string(InvestigateReasonEvidenceDue), "evidence_due"},
+		{"InvestigateActionScan", string(InvestigateActionScan), "scan"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if c.got != c.want {
+				t.Fatalf("%s = %q, want %q", c.name, c.got, c.want)
+			}
+		})
+	}
+}

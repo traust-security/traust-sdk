@@ -1,4 +1,4 @@
-// Code generated from traust-contracts bf3dd03fe3a12ab0d411e2edab25056a3c47a24e. DO NOT EDIT.
+// Code generated from traust-contracts 6375ba992b6e4877eb85d6e9ea9f8ea313507803. DO NOT EDIT.
 
 package validate
 
@@ -3219,6 +3219,13 @@ var Schemas = map[string]string{
             "null"
           ],
           "description": "True when unsafe/reflect/cgo usage detected that may hide reachability from static analysis."
+        },
+        "replaced_by": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "The module a go.mod or go.work replace directive points this pin at, as written (module path, optionally versioned), when it is another module: the code that builds is that fork, not the declared upstream. Null when the pin is not replaced or a local path replaces it (the declared module's own code)."
         },
         "notes": {
           "type": [

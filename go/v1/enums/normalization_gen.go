@@ -1,10 +1,11 @@
-// Code generated from traust-contracts bf3dd03fe3a12ab0d411e2edab25056a3c47a24e. DO NOT EDIT.
+// Code generated from traust-contracts 6375ba992b6e4877eb85d6e9ea9f8ea313507803. DO NOT EDIT.
 
 package enums
 
 var enumNormalizationRegistry = map[string]map[string]Normalization{
 	"actor_kind":          {},
 	"adr_declared_status": {},
+	"advisory_match":      {},
 	"alias_matched_by":    {},
 	"assessment_kind": {
 		"cloud-config":     {replacements: []EnumValue{{Enum: "assessment_kind", Value: "cloud_config"}}, count: 1},

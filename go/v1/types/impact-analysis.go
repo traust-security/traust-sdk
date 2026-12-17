@@ -1,4 +1,4 @@
-// Code generated from traust-contracts bf3dd03fe3a12ab0d411e2edab25056a3c47a24e. DO NOT EDIT.
+// Code generated from traust-contracts 6375ba992b6e4877eb85d6e9ea9f8ea313507803. DO NOT EDIT.
 
 package types
 
@@ -28,6 +28,7 @@ type Evidence struct {
 	ManifestVersion       interface{}                              `json:"manifest_version,omitempty"`
 	NeedsManualTrace      interface{}                              `json:"needs_manual_trace,omitempty"`
 	Notes                 interface{}                              `json:"notes,omitempty"`
+	ReplacedBy            interface{}                              `json:"replaced_by,omitempty"`
 	SbomScan              *enums.ImpactEvidenceSbomScan            `json:"sbom_scan,omitempty"`
 	SbomShippedVersion    interface{}                              `json:"sbom_shipped_version,omitempty"`
 	SourceImportScan      *enums.ImpactEvidenceSourceImportScan    `json:"source_import_scan,omitempty"`

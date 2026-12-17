@@ -76,3 +76,22 @@ func TestGenerateEnumSuffixesLowercaseCaseVariants(t *testing.T) {
 		}
 	}
 }
+
+func TestOperationalVocabulariesNeverTypeSchemaSites(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, body string) {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("advisory-match.json", `{"name": "advisory_match", "values": ["confirmed", "probable"], "schema_enforced": false}`)
+	write("external-ref-confidence.json", `{"name": "external_ref_confidence", "values": ["confirmed", "probable"]}`)
+	mappings, err := LoadEnumMappings(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := MatchEnum([]string{"confirmed", "probable"}, mappings)
+	if got == nil || got.JSONName != "external_ref_confidence" {
+		t.Fatalf("matched %+v, want external_ref_confidence (advisory_match is operational)", got)
+	}
+}

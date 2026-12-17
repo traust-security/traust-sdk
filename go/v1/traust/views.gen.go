@@ -1542,7 +1542,7 @@ type FindingRecordsInsightDispositionValidity string
 type FindingRecordsInsightFinding struct {
 	AdvisoryId *openapi_types.UUID `json:"advisory_id"`
 
-	// AdvisoryMatch How the finding matched its advisory, raw; null when none.
+	// AdvisoryMatch How the finding matched its advisory. Recorded matches come from the advisory-match registry (confirmed, probable); a historical stored value outside the registry is preserved as it was recorded; null when the finding names no advisory.
 	AdvisoryMatch *string `json:"advisory_match"`
 
 	// Category The finding's first category label, copied by a trigger when it is recorded.

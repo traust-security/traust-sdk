@@ -18,6 +18,9 @@ type enumDef struct {
 	Description string                           `json:"description"`
 	Values      []string                         `json:"values"`
 	Deprecated  map[string]normalizationMetadata `json:"deprecated"`
+	// SchemaEnforced false marks an operational vocabulary (loaded by name at core's intake):
+	// the contracts registry never matches it to a schema site by value set. Absent = true.
+	SchemaEnforced *bool `json:"schema_enforced"`
 }
 
 func generateEnum(srcPath, outDir, contractsRef string) error {
