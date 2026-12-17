@@ -1,6 +1,15 @@
 import unittest
 
-from normalize import OMIT_NULL, RETIRED_RESPONSES, keep_retired_responses, normalize, normalize_problems, omit_nulls
+from normalize import (
+    NAMESPACED_PROPERTIES,
+    OMIT_NULL,
+    RETIRED_RESPONSES,
+    keep_retired_responses,
+    namespace_properties,
+    normalize,
+    normalize_problems,
+    omit_nulls,
+)
 
 
 class ProblemNormalizationTest(unittest.TestCase):
@@ -111,6 +120,60 @@ class OmitNullTest(unittest.TestCase):
         spec = self.spec({"type": "array"}, [])
         with self.assertRaisesRegex(SystemExit, "no longer nullable"):
             omit_nulls(spec)
+
+
+class NamespacedPropertyTest(unittest.TestCase):
+    owner, prop, name = NAMESPACED_PROPERTIES[0]
+
+    def spec(self, status: dict, **schemas: dict) -> dict:
+        # every pinned property present, the one under test as given
+        pinned = {owner: {"properties": {prop: {"type": "string", "enum": ["x"]}}} for owner, prop, _ in NAMESPACED_PROPERTIES}
+        pinned[self.owner]["properties"][self.prop] = status
+        return {"components": {"schemas": {**pinned, **schemas}}}
+
+    def status(self, spec: dict) -> dict:
+        return spec["components"]["schemas"][self.owner]["properties"][self.prop]
+
+    def test_an_inline_enum_keeps_its_namespaced_names(self):
+        spec = self.spec({"type": "string", "enum": ["applied", "awaiting_signoff"]})
+        namespace_properties(spec)
+        self.assertEqual(self.status(spec)["x-enum-varnames"], [self.name + "Applied", self.name + "AwaitingSignoff"])
+        category = spec["components"]["schemas"]["CvssProductRelationship"]["properties"]["category"]
+        self.assertEqual(category["x-enum-varnames"], ["CvssProductRelationshipCategoryX"])
+
+    def test_an_enum_core_moved_to_a_component_is_inlined_under_the_same_names(self):
+        # core 66b32b66 names it ChallengeStatus; inlining keeps the generated type CvssChallengeStatus
+        component = {"type": "string", "enum": ["applied", "awaiting_signoff", "awaiting_base"], "description": "why"}
+        spec = self.spec({"$ref": "#/components/schemas/ChallengeStatus"}, ChallengeStatus=component)
+        namespace_properties(spec)
+        self.assertNotIn("ChallengeStatus", spec["components"]["schemas"])
+        self.assertEqual(self.status(spec)["enum"], ["applied", "awaiting_signoff", "awaiting_base"])
+        self.assertEqual(self.status(spec)["description"], "why")
+        self.assertEqual(
+            self.status(spec)["x-enum-varnames"],
+            [self.name + "Applied", self.name + "AwaitingSignoff", self.name + "AwaitingBase"],
+        )
+
+    def test_a_component_another_schema_references_is_refused(self):
+        component = {"type": "string", "enum": ["applied"]}
+        spec = self.spec(
+            {"$ref": "#/components/schemas/ChallengeStatus"},
+            ChallengeStatus=component,
+            Other={"properties": {"status": {"$ref": "#/components/schemas/ChallengeStatus"}}},
+        )
+        with self.assertRaisesRegex(SystemExit, "referenced elsewhere"):
+            namespace_properties(spec)
+
+    def test_a_component_that_is_not_an_enum_is_refused(self):
+        spec = self.spec({"$ref": "#/components/schemas/ChallengeStatus"}, ChallengeStatus={"type": "string"})
+        with self.assertRaisesRegex(SystemExit, "is gone"):
+            namespace_properties(spec)
+
+    def test_a_property_gone_from_the_spec_is_refused(self):
+        spec = self.spec({})
+        del spec["components"]["schemas"][self.owner]["properties"][self.prop]
+        with self.assertRaisesRegex(SystemExit, "is gone"):
+            namespace_properties(spec)
 
 
 if __name__ == "__main__":

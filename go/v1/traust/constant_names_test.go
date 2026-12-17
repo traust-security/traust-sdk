@@ -86,3 +86,28 @@ func TestRetiredCvssSourceMatchesOnlyRecordsFromBeforeTheRename(t *testing.T) {
 		})
 	}
 }
+
+// CvssChallenge.status became Core's ChallengeStatus component (core 66b32b66); the generator
+// inlines it, so its type and constant names stay. CSAF's relationship categories carry their
+// type name from the start, so a value another enum later shares can never rename them.
+func TestCvssEnumsKeepTheirTypeNamedConstants(t *testing.T) {
+	tests := []struct {
+		name, got, want string
+	}{
+		{"CvssChallengeStatusApplied", string(CvssChallengeStatusApplied), "applied"},
+		{"CvssChallengeStatusAwaitingSignoff", string(CvssChallengeStatusAwaitingSignoff), "awaiting_signoff"},
+		{"CvssChallengeStatusAwaitingBase", string(CvssChallengeStatusAwaitingBase), "awaiting_base"},
+		{"CvssProductRelationshipCategoryDefaultComponentOf", string(CvssProductRelationshipCategoryDefaultComponentOf), "default_component_of"},
+		{"CvssProductRelationshipCategoryExternalComponentOf", string(CvssProductRelationshipCategoryExternalComponentOf), "external_component_of"},
+		{"CvssProductRelationshipCategoryInstalledOn", string(CvssProductRelationshipCategoryInstalledOn), "installed_on"},
+		{"CvssProductRelationshipCategoryInstalledWith", string(CvssProductRelationshipCategoryInstalledWith), "installed_with"},
+		{"CvssProductRelationshipCategoryOptionalComponentOf", string(CvssProductRelationshipCategoryOptionalComponentOf), "optional_component_of"},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if tt.got != tt.want {
+				t.Errorf("%s = %q, want %q", tt.name, tt.got, tt.want)
+			}
+		})
+	}
+}
