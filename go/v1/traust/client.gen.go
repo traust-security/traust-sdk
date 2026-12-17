@@ -107,7 +107,17 @@ const (
 // Defines values for CvssChallengeStatus.
 const (
 	CvssChallengeStatusApplied         CvssChallengeStatus = "applied"
+	CvssChallengeStatusAwaitingBase    CvssChallengeStatus = "awaiting_base"
 	CvssChallengeStatusAwaitingSignoff CvssChallengeStatus = "awaiting_signoff"
+)
+
+// Defines values for CvssProductRelationshipCategory.
+const (
+	CvssProductRelationshipCategoryDefaultComponentOf  CvssProductRelationshipCategory = "default_component_of"
+	CvssProductRelationshipCategoryExternalComponentOf CvssProductRelationshipCategory = "external_component_of"
+	CvssProductRelationshipCategoryInstalledOn         CvssProductRelationshipCategory = "installed_on"
+	CvssProductRelationshipCategoryInstalledWith       CvssProductRelationshipCategory = "installed_with"
+	CvssProductRelationshipCategoryOptionalComponentOf CvssProductRelationshipCategory = "optional_component_of"
 )
 
 // Defines values for CvssSource.
@@ -1078,8 +1088,8 @@ type CredentialConfig struct {
 type CredentialSource string
 
 // CvssChallenge An admitted challenged vector as consumers render it (contracts `cvss_challenge`): the
-// calculator's score and band, whether it applies or awaits a countersign (D17), and what a
-// re-application dropped (D18).
+// calculator's score and band, whether it applies, awaits a countersign (D17) or awaits a
+// published Base (D2), and what a re-application dropped (D18).
 type CvssChallenge struct {
 	// Basis Which source won a finding's severity label: the CVSS band the vector computes, the
 	// scanner's word for an unscored finding, a judgement's re-rating, or nothing.
@@ -1088,15 +1098,47 @@ type CvssChallenge struct {
 	Dropped    *[]map[string]string `json:"dropped,omitempty"`
 	Score      *string              `json:"score"`
 	Severity   Severity             `json:"severity"`
-	Status     CvssChallengeStatus  `json:"status"`
-	Vector     string               `json:"vector"`
+
+	// Status Whether an admitted challenged vector applies, awaits a countersign (D17) or awaits a
+	// published Base (D2): contracts `cvss_challenge.status`.
+	Status CvssChallengeStatus `json:"status"`
+	Vector string              `json:"vector"`
 }
 
-// CvssChallengeStatus defines model for CvssChallenge.Status.
+// CvssChallengeStatus Whether an admitted challenged vector applies, awaits a countersign (D17) or awaits a
+// published Base (D2): contracts `cvss_challenge.status`.
 type CvssChallengeStatus string
 
+// CvssMatchedScope A vendor score's scope as a finding's view shows it (traust-contracts#214): the scored
+// products that matched the finding's package, every product they name, and how many the
+// score covers. The whole scope stays in the stored build.
+type CvssMatchedScope struct {
+	Matched     []string               `json:"matched"`
+	Products    map[string]CvssProduct `json:"products"`
+	ScoredCount int                    `json:"scored_count"`
+}
+
+// CvssProduct One product of a vendor's CSAF product tree as a view shows it: its identifiers, and for
+// a relationship product the relationship that defines it.
+type CvssProduct struct {
+	Cpe          *string                  `json:"cpe"`
+	Purl         *string                  `json:"purl"`
+	Relationship *CvssProductRelationship `json:"relationship"`
+}
+
+// CvssProductRelationship A CSAF relationship: the component (`product_reference`) and what it relates to.
+type CvssProductRelationship struct {
+	Category                  CvssProductRelationshipCategory `json:"category"`
+	ProductReference          string                          `json:"product_reference"`
+	RelatesToProductReference string                          `json:"relates_to_product_reference"`
+}
+
+// CvssProductRelationshipCategory defines model for CvssProductRelationship.Category.
+type CvssProductRelationshipCategory string
+
 // CvssPublisher A vendor that publishes CVSS statements, as CSAF's `document.publisher` names one: the
-// namespace URL identifies it. Declared by the vendor's feed (`feeds.yaml` `publisher`).
+// namespace URL identifies it. Declared by a vendor feed (`feeds.yaml` `publisher`), or by a
+// CSAF document itself (`document.publisher`).
 type CvssPublisher struct {
 	Name      string `json:"name"`
 	Namespace string `json:"namespace"`
@@ -1109,12 +1151,13 @@ type CvssSource string
 // A vendor's names its `publisher` (traust-contracts#214). `product_scope`, the products a
 // vendor's score is for, is always null here: no statement is scoped to products.
 type CvssStatement struct {
-	AcquiredAt *time.Time     `json:"acquired_at"`
-	Band       *Severity      `json:"band"`
-	Document   string         `json:"document"`
-	Publisher  *CvssPublisher `json:"publisher"`
-	Score      *string        `json:"score"`
-	ScoredBy   *string        `json:"scored_by"`
+	AcquiredAt   *time.Time        `json:"acquired_at"`
+	Band         *Severity         `json:"band"`
+	Document     string            `json:"document"`
+	ProductScope *CvssMatchedScope `json:"product_scope"`
+	Publisher    *CvssPublisher    `json:"publisher"`
+	Score        *string           `json:"score"`
+	ScoredBy     *string           `json:"scored_by"`
 
 	// Source Who stated a score, in ranking order.
 	Source  CvssSource           `json:"source"`
@@ -2621,13 +2664,14 @@ type ScheduledEffort struct {
 
 // SelectedCvss The statement a finding's score follows, chosen by precedence: never an unscored one.
 type SelectedCvss struct {
-	AcquiredAt *time.Time     `json:"acquired_at"`
-	Band       Severity       `json:"band"`
-	Document   string         `json:"document"`
-	Publisher  *CvssPublisher `json:"publisher"`
-	Reason     *string        `json:"reason,omitempty"`
-	Score      *string        `json:"score"`
-	ScoredBy   *string        `json:"scored_by"`
+	AcquiredAt   *time.Time        `json:"acquired_at"`
+	Band         Severity          `json:"band"`
+	Document     string            `json:"document"`
+	ProductScope *CvssMatchedScope `json:"product_scope"`
+	Publisher    *CvssPublisher    `json:"publisher"`
+	Reason       *string           `json:"reason,omitempty"`
+	Score        *string           `json:"score"`
+	ScoredBy     *string           `json:"scored_by"`
 
 	// Source Who stated a score, in ranking order.
 	Source  CvssSource          `json:"source"`

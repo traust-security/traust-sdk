@@ -136,8 +136,13 @@ NAMESPACED = (
 
 # The same pinning for an enum declared inline on a property: (schema, property, the type name
 # oapi-codegen gives it). CvssChallenge.status shares awaiting_signoff with ReviewCaseKind,
-# whose bare constant names oapi-codegen prefixed when the challenged vector joined the spec.
-NAMESPACED_PROPERTIES = (("CvssChallenge", "status", "CvssChallengeStatus"),)
+# whose bare constant names oapi-codegen prefixed when the challenged vector joined the spec;
+# CvssProductRelationship.category's CSAF categories are pinned before any other enum takes one
+# (the same pin as traust-sdk#106).
+NAMESPACED_PROPERTIES = (
+    ("CvssChallenge", "status", "CvssChallengeStatus"),
+    ("CvssProductRelationship", "category", "CvssProductRelationshipCategory"),
+)
 
 
 # Problem responses core stopped declaring, kept so their generated JSON<status> fields stay: a
@@ -200,7 +205,13 @@ def main(argv: list[str]) -> int:
             raise SystemExit(f"normalize: namespaced enum {name} is gone from core's spec")
         schema["x-enum-varnames"] = [name + _camel(value) for value in schema["enum"]]
     for owner, prop, name in NAMESPACED_PROPERTIES:
-        schema = spec["components"]["schemas"].get(owner, {}).get("properties", {}).get(prop)
+        properties = spec["components"]["schemas"].get(owner, {}).get("properties", {})
+        schema = properties.get(prop)
+        if schema is not None and "$ref" in schema:
+            # core named the enum (CvssChallenge.status -> ChallengeStatus at core#627): inline
+            # it again so the property keeps its pinned type and constant names.
+            named = spec["components"]["schemas"].get(schema["$ref"].rsplit("/", 1)[-1], {})
+            schema = properties[prop] = {k: v for k, v in named.items() if k != "title"}
         if schema is None or "enum" not in schema:
             raise SystemExit(f"normalize: namespaced enum {owner}.{prop} is gone from core's spec")
         schema["x-enum-varnames"] = [name + _camel(value) for value in schema["enum"]]
