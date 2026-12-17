@@ -92,6 +92,8 @@ func TestRetiredCvssSourceMatchesOnlyRecordsFromBeforeTheRename(t *testing.T) {
 func TestCvssChallengeStatusAndCategoryKeepTheirTypeNamedConstants(t *testing.T) {
 	var challenge CvssChallenge
 	challenge.Status = CvssChallengeStatusAwaitingBase // compiles only if Status is a CvssChallengeStatus
+	var relationship CvssProductRelationship
+	relationship.Category = CvssProductRelationshipCategoryInstalledOn // and Category a CvssProductRelationshipCategory
 	cases := []struct {
 		name, got, want string
 	}{
@@ -100,7 +102,7 @@ func TestCvssChallengeStatusAndCategoryKeepTheirTypeNamedConstants(t *testing.T)
 		{"CvssChallengeStatusAwaitingBase", string(challenge.Status), "awaiting_base"},
 		{"CvssProductRelationshipCategoryDefaultComponentOf", string(CvssProductRelationshipCategoryDefaultComponentOf), "default_component_of"},
 		{"CvssProductRelationshipCategoryExternalComponentOf", string(CvssProductRelationshipCategoryExternalComponentOf), "external_component_of"},
-		{"CvssProductRelationshipCategoryInstalledOn", string(CvssProductRelationshipCategoryInstalledOn), "installed_on"},
+		{"CvssProductRelationshipCategoryInstalledOn", string(relationship.Category), "installed_on"},
 		{"CvssProductRelationshipCategoryInstalledWith", string(CvssProductRelationshipCategoryInstalledWith), "installed_with"},
 		{"CvssProductRelationshipCategoryOptionalComponentOf", string(CvssProductRelationshipCategoryOptionalComponentOf), "optional_component_of"},
 	}
