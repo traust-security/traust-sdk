@@ -56,5 +56,6 @@
   ],
   "remediation_roadmap": [
     {"priority": "p1", "action": "Rotate the credential and move it to the secret store.", "addresses": ["FIXTURE-aaaaaaa-001"]}
-  ]
+  ],
+  "peach_isolation_review": {"applicable": false, "rationale": "A single-tenant settings service; no tenant isolation boundary in scope."}
 }
