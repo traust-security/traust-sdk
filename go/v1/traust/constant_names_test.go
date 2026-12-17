@@ -86,3 +86,35 @@ func TestRetiredCvssSourceMatchesOnlyRecordsFromBeforeTheRename(t *testing.T) {
 		})
 	}
 }
+
+// core#627 named CvssChallenge.status's enum ChallengeStatus; the property keeps its pinned type and
+// constant names, and gains awaiting_base. The CSAF relationship categories carry their type name.
+func TestCvssChallengeStatusAndCategoryKeepTheirTypeNamedConstants(t *testing.T) {
+	var challenge CvssChallenge
+	challenge.Status = CvssChallengeStatusAwaitingBase
+	statuses := map[CvssChallengeStatus]string{
+		CvssChallengeStatusApplied:         "applied",
+		CvssChallengeStatusAwaitingSignoff: "awaiting_signoff",
+		CvssChallengeStatusAwaitingBase:    "awaiting_base",
+	}
+	for status, wire := range statuses {
+		if string(status) != wire {
+			t.Errorf("CvssChallengeStatus %q, want %q", status, wire)
+		}
+	}
+	categories := map[CvssProductRelationshipCategory]string{
+		CvssProductRelationshipCategoryDefaultComponentOf:  "default_component_of",
+		CvssProductRelationshipCategoryExternalComponentOf: "external_component_of",
+		CvssProductRelationshipCategoryInstalledOn:         "installed_on",
+		CvssProductRelationshipCategoryInstalledWith:       "installed_with",
+		CvssProductRelationshipCategoryOptionalComponentOf: "optional_component_of",
+	}
+	for category, wire := range categories {
+		if string(category) != wire {
+			t.Errorf("CvssProductRelationshipCategory %q, want %q", category, wire)
+		}
+	}
+	if challenge.Status != CvssChallengeStatusAwaitingBase {
+		t.Fatal("CvssChallenge.Status is not a CvssChallengeStatus")
+	}
+}
