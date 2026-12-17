@@ -277,3 +277,43 @@ func TestValidateReportFingerprintIsOptional(t *testing.T) {
 		})
 	}
 }
+
+func triageNaming(t *testing.T, algo string) []byte {
+	t.Helper()
+	doc := map[string]any{
+		"triage_completed": "2026-01-02",
+		"triage_context": map[string]any{
+			"environment": "Synthetic test environment", "votes_per_finding": 1,
+			"repo": "repo", "harness_version": "0.1.0",
+		},
+		"summary": map[string]any{
+			"input_count": 1, "true_positives": 1, "hardening": 0, "false_positives": 0,
+			"undetermined": 0, "duplicates": 0,
+			"by_severity": map[string]any{"critical": 0, "high": 1, "medium": 0, "low": 0},
+		},
+		"findings": []any{map[string]any{
+			"id": "f001", "title": "A reported advisory match", "verdict": "true_positive",
+			"fingerprint": strings.Repeat("e", 64), "fingerprint_algo": algo,
+		}},
+	}
+	raw, err := json.Marshal(doc)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return raw
+}
+
+// A triage verdict names its finding by an identity traust-core issues: a path recipe (v1, v2,
+// v3) or an advisory-keyed one (exposure-v1), traust-contracts#234.
+func TestTriageVerdictNamesAPathOrAnAdvisoryKeyedIdentity(t *testing.T) {
+	for _, algo := range []string{"v1", "v2", "v3", "exposure-v1"} {
+		if err := Validate("triage", triageNaming(t, algo)); err != nil {
+			t.Errorf("%q: %v", algo, err)
+		}
+	}
+	for _, algo := range []string{"exposure-v2", "v4", "v3\n", "exposure", ""} {
+		if err := Validate("triage", triageNaming(t, algo)); err == nil {
+			t.Errorf("%q: validated", algo)
+		}
+	}
+}
