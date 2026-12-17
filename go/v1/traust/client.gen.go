@@ -1148,8 +1148,9 @@ type CvssPublisher struct {
 type CvssSource string
 
 // CvssStatement One source's statement as a view shows it: its score with FIRST's band beside it.
-// A vendor's names its `publisher` (traust-contracts#214). `product_scope`, the products a
-// vendor's score is for, is always null here: no statement is scoped to products.
+// A vendor's names its `publisher` (traust-contracts#214); a vendor's CSAF score carries its
+// `product_scope` narrowed to the products that matched the finding's package (D29), null on
+// every other statement.
 type CvssStatement struct {
 	AcquiredAt   *time.Time        `json:"acquired_at"`
 	Band         *Severity         `json:"band"`
